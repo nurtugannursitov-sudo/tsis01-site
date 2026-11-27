@@ -114,10 +114,13 @@ Rules for this log:
   5. Russian pages used the Kazakh spelling "Нұрсейтов" → changed to
      "Нурсейтов Нуртуган";
   6. the mobile hero was too tall (large sigil) → smaller sigil and tighter
-     spacing below 620 px.
+     spacing below 620 px;
+  7. at ~900 px the desktop navigation wrapped onto two lines → the menu
+     collapses below 1024 px, brand and nav labels no longer wrap.
 - **Verification:** re-built and re-checked all 17 pages: zero console
   errors, correct titles, menu opens with `aria-expanded="true"`, language
-  switcher keeps the current page.
+  switcher keeps the current page. `document.fonts.check()` confirms that
+  Inter and Cormorant Garamond cover Kazakh letters (cyrillic-ext subset).
 
 ## E06 — Repository documentation and agent instructions
 
