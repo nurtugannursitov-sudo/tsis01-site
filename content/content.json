@@ -1,0 +1,567 @@
+{
+  "meta": {
+    "domain": "25b031441.freedev.app",
+    "studentId": "25B031441",
+    "email": "nurtugannursitov@gmail.com",
+    "telegram": "nurtu9",
+    "repo": "TODO: add repository URL",
+    "name": {
+      "kk": "Нұрсейтов Нұртуған",
+      "ru": "Нурсейтов Нуртуган",
+      "en": "Nurtugan Nursetov"
+    },
+    "shortName": {
+      "kk": "Нұртуған",
+      "ru": "Нуртуган",
+      "en": "Nurtugan"
+    },
+    "initials": "НН"
+  },
+  "langs": [
+    {
+      "code": "kk",
+      "htmlLang": "kk",
+      "label": "ҚАЗ",
+      "name": "Қазақша",
+      "prefix": "kz",
+      "brandSub": "Ақпараттық жүйелер"
+    },
+    {
+      "code": "ru",
+      "htmlLang": "ru",
+      "label": "РУС",
+      "name": "Русский",
+      "prefix": "ru",
+      "brandSub": "Информационные системы"
+    },
+    {
+      "code": "en",
+      "htmlLang": "en",
+      "label": "ENG",
+      "name": "English",
+      "prefix": "en",
+      "brandSub": "Information Systems"
+    }
+  ],
+  "pages": [
+    "home",
+    "education",
+    "portfolio",
+    "about",
+    "contact"
+  ],
+  "gateway": {
+    "kk": {
+      "title": "Тілді таңдаңыз",
+      "text": "Бұл сайт қазақ, орыс және ағылшын тілдерінде қолжетімді.",
+      "enter": "Кіру"
+    },
+    "ru": {
+      "title": "Выберите язык",
+      "text": "Сайт доступен на казахском, русском и английском языках.",
+      "enter": "Войти"
+    },
+    "en": {
+      "title": "Choose your language",
+      "text": "This website is available in Kazakh, Russian and English.",
+      "enter": "Enter"
+    }
+  },
+  "content": {
+    "kk": {
+      "ui": {
+        "skip": "Негізгі мазмұнға өту",
+        "menu": "Мәзір",
+        "language": "Тіл",
+        "nav": {
+          "home": "Басты бет",
+          "education": "Білім",
+          "portfolio": "Портфолио",
+          "about": "Мен туралы",
+          "contact": "Байланыс"
+        },
+        "footer": {
+          "tagline": "Жеке сайт · AI-driven Software Engineering · TSIS #01",
+          "rights": "Барлық құқықтар қорғалған.",
+          "privacy": "Құпиялылық"
+        }
+      },
+      "pages": {
+        "home": {
+          "title": "Басты бет",
+          "description": "Нұрсейтов Нұртуған — KBTU ақпараттық жүйелер мамандығының студенті. Білімі, портфолиосы, қызығушылықтары және байланыс ақпараты.",
+          "kicker": "Сәлеметсіз бе, мен",
+          "title_big": "Нұртуған",
+          "role": "Ақпараттық жүйелер студенті · KBTU",
+          "lead": "Мен Қызылорда облысы Арал ауданындағы №83 мектепті бітіріп, қазір Қазақстан-Британ техникалық университетінде ақпараттық жүйелер мамандығында оқимын. Технологияға, әсіресе ойындарға және soulslike жанрына қызығамын.",
+          "cta_primary": "Портфолионы көру",
+          "cta_secondary": "Байланысу",
+          "cards": [
+            {
+              "title": "Білім",
+              "text": "№83 орта мектептен бастап KBTU-дегі ақпараттық жүйелер бағдарламасына дейінгі жол.",
+              "link": "education",
+              "link_label": "Толығырақ"
+            },
+            {
+              "title": "Қызығушылық",
+              "text": "Ойындар, әсіресе soulslike жанры, және олардың атмосферасы мен дизайны.",
+              "link": "about",
+              "link_label": "Толығырақ"
+            },
+            {
+              "title": "Жоспарлар",
+              "text": "Оқуды аяқтау, IT саласында тұрақты жұмыс және отбасын құру.",
+              "link": "contact",
+              "link_label": "Толығырақ"
+            }
+          ],
+          "now": {
+            "label": "Қазір",
+            "items": [
+              "KBTU, ақпараттық жүйелер",
+              "TSIS #01 жеке сайт жобасы",
+              "HTML, CSS, JavaScript үйрену"
+            ]
+          }
+        },
+        "education": {
+          "title": "Білім",
+          "description": "Нұртуғанның білім жолы: Арал ауданындағы №83 мектеп және KBTU ақпараттық жүйелер бағдарламасы.",
+          "lead": "Мектептен университетке дейінгі оқу жолым.",
+          "timeline": [
+            {
+              "period": "Мектеп",
+              "title": "№83 орта мектеп",
+              "place": "Қызылорда облысы, Арал ауданы",
+              "text": "Орта білім."
+            },
+            {
+              "period": "2025 — қазір",
+              "title": "Қазақстан-Британ техникалық университеті (KBTU)",
+              "place": "Алматы",
+              "text": "Ақпараттық жүйелер, бакалавриат."
+            }
+          ],
+          "subjects": {
+            "title": "Оқу пәндері",
+            "lead": "Университетте өткен негізгі пәндер.",
+            "items": [
+              "Математикалық талдау",
+              "Алгоритмдер және бағдарламалау негіздері",
+              "Ақпараттық жүйелерге кіріспе",
+              "Ағылшын тілі (кәсіби)",
+              "Қазақстан тарихы"
+            ],
+            "draft": true,
+            "draft_note": "Нақты пән тізімі мен бағаларды студент өзі растауы керек."
+          }
+        },
+        "portfolio": {
+          "title": "Портфолио",
+          "description": "Нұртуғанның жобалары мен дағдылары: үш тілді жеке сайт, HTML, CSS, JavaScript.",
+          "lead": "Жобалар мен практикалық дағдылар.",
+          "projects_title": "Жобалар",
+          "projects": [
+            {
+              "title": "Жеке сайт — TSIS #01",
+              "text": "AI-ассистент көмегімен жасалған үш тілді (қазақша, орысша, ағылшынша) жеке сайт. Таза HTML, CSS және JavaScript, InfinityFree хостингісінде жарияланады.",
+              "tags": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "AI-assisted"
+              ],
+              "link": "",
+              "link_label": ""
+            }
+          ],
+          "skills": {
+            "title": "Дағдылар",
+            "items": [
+              "HTML5 — семантикалық құрылым",
+              "CSS3 — адаптивті вёрстка",
+              "JavaScript — интерактивтілік",
+              "Git — нұсқаларды басқару",
+              "AI-ассистентпен жұмыс"
+            ]
+          }
+        },
+        "about": {
+          "title": "Мен туралы",
+          "description": "Нұртуғанның қызығушылықтары, хоббиі және жоспарлары.",
+          "lead": "Қызығушылықтарым мен бос уақытым.",
+          "blocks": [
+            {
+              "title": "Ойындар және soulslike жанры",
+              "text": "Бос уақытымда ойын ойнағанды ұнатамын. Маған әсіресе soulslike жанры ұнайды: қиын шайқастар, мұқият зерттеу және ерекше атмосфера. Dark Souls, Elden Ring және Sekiro осы жанрдың мысалдары."
+            },
+            {
+              "title": "Технологиялар",
+              "text": "Ойындарға деген қызығушылық мені ақпараттық жүйелерге әкелді. Қазір веб-әзірлеу негіздерін үйреніп, AI құралдарын күнделікті жұмыста қолданамын."
+            }
+          ],
+          "achievements": {
+            "title": "Жетістіктер мен іс-шаралар",
+            "draft": true,
+            "draft_note": "Бұл бөлімді нақты жетістіктермен толықтыру керек.",
+            "items": []
+          }
+        },
+        "contact": {
+          "title": "Байланыс",
+          "description": "Нұртуғанмен байланысу: электрондық пошта және Telegram.",
+          "lead": "Хабарласу үшін электрондық пошта немесе Telegram қолданыңыз.",
+          "plans": {
+            "title": "Болашақ жоспарларым",
+            "items": [
+              "Жүргізуші куәлігін алу",
+              "KBTU-де оқуды аяқтау",
+              "IT саласында тұрақты жұмысқа орналасу",
+              "Отбасын құру"
+            ]
+          },
+          "channels": {
+            "title": "Байланыс арналары",
+            "email_label": "Электрондық пошта",
+            "telegram_label": "Telegram"
+          },
+          "privacy": {
+            "title": "Құпиялылық туралы қысқаша",
+            "text": "Бұл сайтта тек өз қалауыммен жариялаған ақпарат бар: аты-жөнім, оқу орным, қызығушылықтарым және байланыс құралдарым. Телефон нөмірі, мекенжай, бағалар және жеке құжаттар жарияланбайды. Сайт cookie файлдарын пайдаланбайды және аналитика жинамайды. Ақпаратты өшіруді сұрау үшін маған электрондық пошта арқылы жазыңыз."
+          }
+        }
+      }
+    },
+    "ru": {
+      "ui": {
+        "skip": "Перейти к основному содержимому",
+        "menu": "Меню",
+        "language": "Язык",
+        "nav": {
+          "home": "Главная",
+          "education": "Образование",
+          "portfolio": "Портфолио",
+          "about": "Обо мне",
+          "contact": "Контакты"
+        },
+        "footer": {
+          "tagline": "Личный сайт · AI-driven Software Engineering · TSIS #01",
+          "rights": "Все права защищены.",
+          "privacy": "Конфиденциальность"
+        }
+      },
+      "pages": {
+        "home": {
+          "title": "Главная",
+          "description": "Нурсейтов Нуртуган — студент специальности «Информационные системы» в KBTU. Образование, портфолио, интересы и контакты.",
+          "kicker": "Привет, я",
+          "title_big": "Нуртуган",
+          "role": "Студент специальности «Информационные системы» · KBTU",
+          "lead": "Я окончил школу №83 в Аральском районе Кызылординской области и сейчас учусь в Казахстанско-Британском техническом университете на специальности «Информационные системы». Интересуюсь технологиями, особенно играми и жанром soulslike.",
+          "cta_primary": "Смотреть портфолио",
+          "cta_secondary": "Связаться",
+          "cards": [
+            {
+              "title": "Образование",
+              "text": "Путь от школы №83 до программы «Информационные системы» в KBTU.",
+              "link": "education",
+              "link_label": "Подробнее"
+            },
+            {
+              "title": "Интересы",
+              "text": "Игры, особенно жанр soulslike, их атмосфера и дизайн.",
+              "link": "about",
+              "link_label": "Подробнее"
+            },
+            {
+              "title": "Планы",
+              "text": "Закончить учёбу, найти стабильную работу в IT и создать семью.",
+              "link": "contact",
+              "link_label": "Подробнее"
+            }
+          ],
+          "now": {
+            "label": "Сейчас",
+            "items": [
+              "KBTU, информационные системы",
+              "Проект TSIS #01 — личный сайт",
+              "Изучаю HTML, CSS, JavaScript"
+            ]
+          }
+        },
+        "education": {
+          "title": "Образование",
+          "description": "Образование Нуртугана: школа №83 в Аральском районе и программа «Информационные системы» в KBTU.",
+          "lead": "Мой учебный путь от школы до университета.",
+          "timeline": [
+            {
+              "period": "Школа",
+              "title": "Средняя школа №83",
+              "place": "Кызылординская область, Аральский район",
+              "text": "Среднее образование."
+            },
+            {
+              "period": "2025 — сейчас",
+              "title": "Казахстанско-Британский технический университет (KBTU)",
+              "place": "Алматы",
+              "text": "Информационные системы, бакалавриат."
+            }
+          ],
+          "subjects": {
+            "title": "Учебные дисциплины",
+            "lead": "Основные дисциплины, изученные в университете.",
+            "items": [
+              "Математический анализ",
+              "Алгоритмы и основы программирования",
+              "Введение в информационные системы",
+              "Профессиональный английский язык",
+              "История Казахстана"
+            ],
+            "draft": true,
+            "draft_note": "Точный список дисциплин должен подтвердить сам студент."
+          }
+        },
+        "portfolio": {
+          "title": "Портфолио",
+          "description": "Проекты и навыки Нуртугана: трёхъязычный личный сайт, HTML, CSS, JavaScript.",
+          "lead": "Проекты и практические навыки.",
+          "projects_title": "Проекты",
+          "projects": [
+            {
+              "title": "Личный сайт — TSIS #01",
+              "text": "Трёхъязычный (казахский, русский, английский) персональный сайт, созданный с помощью AI-ассистента. Чистые HTML, CSS и JavaScript, публикуется на хостинге InfinityFree.",
+              "tags": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "AI-assisted"
+              ],
+              "link": "",
+              "link_label": ""
+            }
+          ],
+          "skills": {
+            "title": "Навыки",
+            "items": [
+              "HTML5 — семантическая структура",
+              "CSS3 — адаптивная вёрстка",
+              "JavaScript — интерактивность",
+              "Git — контроль версий",
+              "Работа с AI-ассистентом"
+            ]
+          }
+        },
+        "about": {
+          "title": "Обо мне",
+          "description": "Интересы, хобби и планы Нуртугана.",
+          "lead": "Мои интересы и свободное время.",
+          "blocks": [
+            {
+              "title": "Игры и жанр soulslike",
+              "text": "В свободное время люблю играть. Больше всего мне нравится жанр soulslike: сложные бои, внимательное исследование мира и особая атмосфера. Dark Souls, Elden Ring и Sekiro — примеры этого жанра."
+            },
+            {
+              "title": "Технологии",
+              "text": "Интерес к играм привёл меня в информационные системы. Сейчас изучаю основы веб-разработки и использую AI-инструменты в повседневной работе."
+            }
+          ],
+          "achievements": {
+            "title": "Достижения и мероприятия",
+            "draft": true,
+            "draft_note": "Этот раздел нужно заполнить реальными достижениями.",
+            "items": []
+          }
+        },
+        "contact": {
+          "title": "Контакты",
+          "description": "Связаться с Нуртуганом: электронная почта и Telegram.",
+          "lead": "Для связи используйте электронную почту или Telegram.",
+          "plans": {
+            "title": "Планы на будущее",
+            "items": [
+              "Получить водительские права",
+              "Закончить KBTU",
+              "Устроиться на стабильную работу в IT",
+              "Создать семью"
+            ]
+          },
+          "channels": {
+            "title": "Каналы связи",
+            "email_label": "Электронная почта",
+            "telegram_label": "Telegram"
+          },
+          "privacy": {
+            "title": "Кратко о конфиденциальности",
+            "text": "На этом сайте опубликована только та информация, которую я сознательно решил сделать публичной: имя, место учёбы, интересы и способы связи. Номер телефона, адрес, оценки и личные документы не публикуются. Сайт не использует cookie и не собирает аналитику. Чтобы попросить удалить информацию, напишите мне на электронную почту."
+          }
+        }
+      }
+    },
+    "en": {
+      "ui": {
+        "skip": "Skip to main content",
+        "menu": "Menu",
+        "language": "Language",
+        "nav": {
+          "home": "Home",
+          "education": "Education",
+          "portfolio": "Portfolio",
+          "about": "About",
+          "contact": "Contact"
+        },
+        "footer": {
+          "tagline": "Personal website · AI-driven Software Engineering · TSIS #01",
+          "rights": "All rights reserved.",
+          "privacy": "Privacy"
+        }
+      },
+      "pages": {
+        "home": {
+          "title": "Home",
+          "description": "Nurtugan Nursetov — Information Systems student at KBTU. Education, portfolio, interests and contact details.",
+          "kicker": "Hi, I'm",
+          "title_big": "Nurtugan",
+          "role": "Information Systems student · KBTU",
+          "lead": "I graduated from School No. 83 in the Aral district of the Kyzylorda region and now study Information Systems at the Kazakh-British Technical University. I am interested in technology, especially games and the soulslike genre.",
+          "cta_primary": "View portfolio",
+          "cta_secondary": "Get in touch",
+          "cards": [
+            {
+              "title": "Education",
+              "text": "The path from School No. 83 to the Information Systems programme at KBTU.",
+              "link": "education",
+              "link_label": "Read more"
+            },
+            {
+              "title": "Interests",
+              "text": "Games, especially the soulslike genre, and their atmosphere and design.",
+              "link": "about",
+              "link_label": "Read more"
+            },
+            {
+              "title": "Plans",
+              "text": "Finish my studies, find a stable job in IT and start a family.",
+              "link": "contact",
+              "link_label": "Read more"
+            }
+          ],
+          "now": {
+            "label": "Now",
+            "items": [
+              "KBTU, Information Systems",
+              "TSIS #01 personal website project",
+              "Learning HTML, CSS and JavaScript"
+            ]
+          }
+        },
+        "education": {
+          "title": "Education",
+          "description": "Nurtugan's education: School No. 83 in the Aral district and the Information Systems programme at KBTU.",
+          "lead": "My learning path from school to university.",
+          "timeline": [
+            {
+              "period": "School",
+              "title": "Secondary School No. 83",
+              "place": "Kyzylorda region, Aral district",
+              "text": "Secondary education."
+            },
+            {
+              "period": "2025 — present",
+              "title": "Kazakh-British Technical University (KBTU)",
+              "place": "Almaty",
+              "text": "Information Systems, BSc."
+            }
+          ],
+          "subjects": {
+            "title": "Coursework",
+            "lead": "Core courses taken at the university.",
+            "items": [
+              "Mathematical Analysis",
+              "Algorithms and Programming Fundamentals",
+              "Introduction to Information Systems",
+              "Professional English",
+              "History of Kazakhstan"
+            ],
+            "draft": true,
+            "draft_note": "The exact course list must be confirmed by the student."
+          }
+        },
+        "portfolio": {
+          "title": "Portfolio",
+          "description": "Nurtugan's projects and skills: a trilingual personal website, HTML, CSS, JavaScript.",
+          "lead": "Projects and practical skills.",
+          "projects_title": "Projects",
+          "projects": [
+            {
+              "title": "Personal website — TSIS #01",
+              "text": "A trilingual (Kazakh, Russian, English) personal website built with an AI assistant. Plain HTML, CSS and JavaScript, deployed on InfinityFree hosting.",
+              "tags": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "AI-assisted"
+              ],
+              "link": "",
+              "link_label": ""
+            }
+          ],
+          "skills": {
+            "title": "Skills",
+            "items": [
+              "HTML5 — semantic structure",
+              "CSS3 — responsive layout",
+              "JavaScript — interactivity",
+              "Git — version control",
+              "Working with an AI assistant"
+            ]
+          }
+        },
+        "about": {
+          "title": "About",
+          "description": "Nurtugan's interests, hobbies and plans.",
+          "lead": "My interests and free time.",
+          "blocks": [
+            {
+              "title": "Games and the soulslike genre",
+              "text": "In my free time I enjoy playing games. I especially like the soulslike genre: demanding combat, careful exploration and a distinctive atmosphere. Dark Souls, Elden Ring and Sekiro are examples of this genre."
+            },
+            {
+              "title": "Technology",
+              "text": "My interest in games led me to information systems. I am currently learning the basics of web development and use AI tools in my everyday work."
+            }
+          ],
+          "achievements": {
+            "title": "Achievements and activities",
+            "draft": true,
+            "draft_note": "This section must be filled with real achievements.",
+            "items": []
+          }
+        },
+        "contact": {
+          "title": "Contact",
+          "description": "Contact Nurtugan: email and Telegram.",
+          "lead": "Reach me by email or Telegram.",
+          "plans": {
+            "title": "Future plans",
+            "items": [
+              "Get a driver's licence",
+              "Graduate from KBTU",
+              "Find a stable job in IT",
+              "Start a family"
+            ]
+          },
+          "channels": {
+            "title": "Contact channels",
+            "email_label": "Email",
+            "telegram_label": "Telegram"
+          },
+          "privacy": {
+            "title": "Privacy at a glance",
+            "text": "This website publishes only the information I deliberately chose to make public: my name, place of study, interests and contact methods. My phone number, address, grades and personal documents are not published. The site does not use cookies and does not collect analytics. To request removal of any information, email me."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# Build artefacts and local files
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local preview helpers that must never be deployed
+public/_preview.html
+public/_*.html
+
+# Editor and OS files
+.vscode/
+.idea/

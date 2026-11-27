@@ -1,0 +1,561 @@
+--- PAGE 1 ---
+AI-driven
+Software Engineering
+Teacher Supervised Individual Study #01
+
+--- PAGE 2 ---
+
+--- PAGE 3 ---
+Agenda:
+TSIS #01 - AI-driven Software Engineering
+1
+Teacher Supervised Individual Study #01
+2
+References
+3
+Submission details
+4
+Q & A
+
+--- PAGE 4 ---
+Agenda:
+TSIS #01 - AI-driven Software Engineering
+1
+Teacher Supervised Individual Study #01
+2
+References
+3
+Submission details
+4
+Q & A
+
+--- PAGE 5 ---
+●
+Requirements
+●
+Design
+●
+Coding
+●
+Testing
+●
+Launch
+Teacher-Supervised Individual Study #01
+Vibe-Coded Personal Website
+
+--- PAGE 6 ---
+●
+Build and publish an original personal website through a 
+documented vibe-coding workﬂow.
+●
+Apply requirements analysis, software design, coding, testing, 
+review and launch as one traceable engineering process.
+continues …
+Teacher-Supervised Individual Study #01
+Assignment details
+
+--- PAGE 7 ---
+●
+Language Support: The completed website must support Kazakh, 
+Russian, and English and be fully functional on both desktop and 
+mobile devices.
+continues …
+Teacher-Supervised Individual Study #01
+Assignment details
+
+--- PAGE 8 ---
+●
+Additional Languages: Support for languages such as Japanese, 
+Chinese, French, Turkish, or Italian is encouraged but not 
+required.
+●
+Native Language Option: Students whose native language is 
+neither Kazakh nor Russian may use their mother tongue (e.g., 
+German, Tatar, Karakalpak, Ukrainian, Uyghur, Uzbek, etc. ).
+continues …
+Teacher-Supervised Individual Study #01
+Assignment details
+
+--- PAGE 9 ---
+Work individually! 
+You remain responsible for every requirement, design choice, 
+claim and line of submitted code.
+Do not copy! Both authors of Identical/very similar personal 
+websites will be failed from course.
+Teacher-Supervised Individual Study #01
+Assignment details
+
+--- PAGE 10 ---
+Present your education (KBTU), major in KBTU, previous high 
+school, interests, achievements, completed subjects, extracurricular 
+activities and future plans.
+Use truthful information, but disclose only details you are 
+comfortable publishing. Do not publish private identiﬁers, home 
+address, phone number, grades or documents.
+continues …
+Teacher-Supervised Individual Study #01
+Project brief and boundaries
+
+--- PAGE 11 ---
+●
+Authentication (optional): If implemented, ensure secure 
+authentication with a clearly deﬁned threat model. Cosmetic 
+login pages without real access control receive no credit.
+●
+Restricted Content: Store private photos or sensitive content in 
+authenticated areas only.
+●
+Enhancements: Animations are encouraged and can improve user 
+experience.
+Teacher-Supervised Individual Study #01
+Project brief and boundaries
+
+--- PAGE 12 ---
+Teacher-Supervised Individual Study #01
+Project brief and boundaries
+●
+InﬁnityFree service provides free hosting and free subdomains. 
+It allows students to bring a separately registered domain, but it 
+does not provide free custom-domain registration.
+●
+Use InﬁnityFree hosting and a free InﬁnityFree subdomain. A 
+separately registered custom domain is optional.
+Do not buy any host or domain!
+
+--- PAGE 13 ---
+Teacher-Supervised Individual Study #01
+Project brief and boundaries
+●
+Domains: Use of an InﬁnityFree subdomain (e.g., 
+YourStudentID.freedev.app) is acceptable.
+●
+CSS Frameworks: Any CSS framework may be used on an 
+InﬁnityFree domain, including Bootstrap, Tailwind CSS, Bulma, 
+and Materialize.
+
+--- PAGE 14 ---
+
+--- PAGE 15 ---
+
+--- PAGE 16 ---
+Teacher-Supervised Individual Study #01
+
+--- PAGE 17 ---
+1. Requirements baseline and Agile plan
+2. Content, privacy and ethical review
+3. Software design and UML models
+4. Vibe-coded implementation
+5. Multilingual and accessible experience
+6. Testing, security and quality improvement
+7. Repository, AI workﬂow and agentic code review
+8. Deployment, launch evidence and reﬂection
+Teacher-Supervised Individual Study #01
+Eight assessed tasks
+
+--- PAGE 18 ---
+●
+Deﬁne the target audience, user goals, project scope, constraints, 
+risks and exclusions before generating code.
+●
+Write at least 8 functional requirements and 6 non-functional 
+requirements. Include responsiveness, usability, accessibility, 
+privacy, security, performance and maintainability.
+continues …
+Teacher-Supervised Individual Study #01
+T1. Requirements baseline and Agile plan
+
+--- PAGE 19 ---
+●
+Create at least 6 user stories with Given / When / Then 
+acceptance criteria. Assign stable IDs such as FR-01, NFR-01, 
+US-01 and AC-01.
+●
+Prepare a small prioritized backlog and use at least two 
+iterations. Record what changed after each teacher supervision 
+checkpoint.
+Teacher-Supervised Individual Study #01
+T1. Requirements baseline and Agile plan
+
+--- PAGE 20 ---
+●
+Prepare a content inventory for all three languages. Identify the 
+source and owner of every photograph, icon, certiﬁcate or 
+external item.
+●
+Classify each personal detail as public, private or omitted. Obtain 
+permission before publishing information or photographs about 
+another person.
+continues …
+Teacher-Supervised Individual Study #01
+Task #02 | Content, privacy and ethics
+
+--- PAGE 21 ---
+●
+Write a short privacy and ethical risk assessment covering 
+oversharing, copyright, false claims, bias in generated text and 
+account security.
+●
+Provide a clear contact method that does not expose unnecessary 
+personal data.
+Teacher-Supervised Individual Study #01
+Task #02 | Content, privacy and ethics
+
+--- PAGE 22 ---
+●
+Create a sitemap and low-ﬁdelity wireframes for desktop and 
+mobile layouts.
+●
+Submit one use-case or sequence diagram and one component or 
+class diagram in editable PlantUML or Mermaid source.
+continues …
+Teacher-Supervised Individual Study #01
+Task #03 | Software design and UML
+
+--- PAGE 23 ---
+●
+Explain the architecture, page or component structure, 
+navigation, language-switching mechanism and storage approach.
+●
+Document at least two design decisions and their trade-oﬀs. 
+Apply reuse where useful, but identify and license every reused 
+component.
+Teacher-Supervised Individual Study #01
+Task #03 | Software design and UML
+
+--- PAGE 24 ---
+●
+Use an AI coding assistant to generate a ﬁrst version from your 
+requirements and design. Save the exact initial prompt and the 
+ﬁrst usable output.
+●
+Build semantic HTML, maintainable CSS and appropriate 
+JavaScript or PHP. Keep content separate from presentation 
+where practical.
+continues …
+Teacher-Supervised Individual Study #01
+Task #04 | Vibe-coded implementation
+
+--- PAGE 25 ---
+●
+Use a repository with meaningful commits. Include README.md 
+and AGENTS.md or an equivalent instruction ﬁle describing scope, 
+commands, conventions and acceptance criteria.
+Repository can be in GitHub or in Vibe Coding platform
+●
+Inspect generated ﬁles and dependencies. Remove unused code, 
+placeholder text, fabricated claims, exposed secrets and 
+unnecessary packages.
+Teacher-Supervised Individual Study #01
+Task #04 | Vibe-coded implementation
+
+--- PAGE 26 ---
+●
+Provide complete Kazakh, Russian and English versions of all 
+essential content, navigation labels, buttons, validation messages 
+and page metadata.
+●
+A visitor must be able to switch languages from every main page 
+without becoming lost. Use consistent structure and terminology 
+across translations.
+continues …
+Teacher-Supervised Individual Study #01
+Task #05 | Three-language experience
+
+--- PAGE 27 ---
+●
+Declare the page language correctly and use UTF-8. Check Kazakh 
+and Cyrillic characters on the deployed website.
+●
+Review translations yourself. Automated translation may assist, 
+but untranslated or misleading text counts as an incomplete 
+requirement.
+Teacher-Supervised Individual Study #01
+Task #05 | Three-language experience
+
+--- PAGE 28 ---
+●
+Create a requirements traceability table that maps every 
+acceptance criterion to a test and its result.
+●
+Execute at least 12 tests: navigation, three-language switching, 
+responsive layouts, links, forms, accessibility, browser 
+compatibility, error handling and deployed-site checks.
+continues …
+Teacher-Supervised Individual Study #01
+Task #06 | Testing, security and quality
+
+--- PAGE 29 ---
+●
+Run automated checks where suitable, then perform manual user 
+testing with at least one other person. Record evidence, defects 
+and corrections.
+●
+Review security and dependability: HTTPS, input validation, secret 
+handling, authentication if used, graceful failure and backup of 
+source ﬁles.
+Teacher-Supervised Individual Study #01
+Task #06 | Testing, security and quality
+
+--- PAGE 30 ---
+●
+Preserve at least 6 meaningful AI exchanges covering planning, 
+implementation, testing, debugging, refactoring and review. 
+Record tool and model names when visible.
+●
+Use context engineering: provide requirements, repository map, 
+constraints and relevant ﬁles instead of relying on vague 
+prompts.
+continues …
+Teacher-Supervised Individual Study #01
+Task #07 | AI workﬂow & agentic review
+
+--- PAGE 31 ---
+●
+Ask an agent to review the code against requirements, security, 
+accessibility and maintainability. Verify every important ﬁnding 
+yourself.
+●
+Document at least 3 accepted suggestions, 1 corrected 
+suggestion and 1 rejected suggestion with your reasons and 
+evidence.
+Teacher-Supervised Individual Study #01
+Task #07 | AI workﬂow & agentic review
+
+--- PAGE 32 ---
+●
+Create an InﬁnityFree account and free subdomain, upload the 
+release through the File Manager or FTP, and use the HTTPS 
+version of the subdomain.
+●
+Test the public URL after deployment. Check every language, 
+navigation path, asset, form and mobile layout in the hosted 
+environment.
+continues …
+Teacher-Supervised Individual Study #01
+Task #08 | Deployment and launch
+
+--- PAGE 33 ---
+●
+Tag or archive the submitted release. Record the public URL, ﬁnal 
+commit identiﬁer, launch date, screenshots and any hosting 
+limitations.
+●
+Write a 400–600 word reﬂection on what changed from ﬁrst 
+prompt to launch, what you veriﬁed, remaining limitations and 
+the next improvement.
+Teacher-Supervised Individual Study #01
+Task #08 | Deployment and launch
+
+--- PAGE 34 ---
+●
+Home page with a short introduction and clear language selector
+●
+Education: KBTU, major, and previous high school
+●
+Completed subjects or selected learning portfolio with accurate 
+descriptions
+●
+Hobbies, achievements and extracurricular activities
+continues …
+Teacher-Supervised Individual Study #01
+Required website content
+
+--- PAGE 35 ---
+●
+Projects or evidence of skills, with links only when safe to publish
+●
+Future study or career plans
+●
+Contact or professional links and a short privacy statement
+●
+Accessible navigation, meaningful page titles, alternative text and 
+responsive layout
+Teacher-Supervised Individual Study #01
+Required website content
+
+--- PAGE 36 ---
+●
+Samples
+○
+Mihail Eric: https://www.mihaileric.com/
+○
+Study how a concise professional identity connects teaching, 
+engineering and current work.
+○
+(Our “the modern software developer” course author)
+Teacher-Supervised Individual Study #01
+Design references
+
+--- PAGE 37 ---
+Teacher-Supervised Individual Study #01
+
+--- PAGE 38 ---
+●
+Samples
+○
+Lex Fridman: https://www.lexfridman.com 
+○
+Study simple navigation, topic grouping and direct links to 
+work and interests.
+Teacher-Supervised Individual Study #01
+Design references
+
+--- PAGE 39 ---
+Teacher-Supervised Individual Study #01
+
+--- PAGE 40 ---
+●
+Samples
+○
+Andrej Karpathy: https://karpathy.ai 
+○
+Study chronological storytelling, restrained visual design and 
+clear links to projects.
+○
+Author of vibe coding word
+Teacher-Supervised Individual Study #01
+Design references
+
+--- PAGE 41 ---
+Teacher-Supervised Individual Study #01
+
+--- PAGE 42 ---
+Agenda:
+TSIS #01 - AI-driven Software Engineering
+1
+Teacher Supervised Individual Study #01
+2
+References
+3
+Submission details
+4
+Q & A
+
+--- PAGE 43 ---
+●
+01_Report.pdf: requirements, backlog, ethics, design decisions, 
+diagrams, traceability, test evidence, launch evidence and 
+reﬂection
+●
+02_Source or repository link: complete source, README, 
+repository instructions, diagram source and license information
+(GitHub or Vibe Coding Platform repository link).
+continues …
+References
+Submission package
+
+--- PAGE 44 ---
+●
+03_AI_Evidence.pdf: exact prompts and complete responses for 
+at least 6 meaningful exchanges, plus your evaluation
+●
+04_Demo.txt: public HTTPS URL, ﬁnal commit identiﬁer, test 
+credentials only if a login is required, and known limitations
+Do not submit passwords for personal accounts, hosting 
+accounts, email accounts or private repositories.
+References
+Submission package
+
+--- PAGE 45 ---
+Agenda:
+TSIS #01 - AI-driven Software Engineering
+1
+Teacher Supervised Individual Study #01
+2
+References
+3
+Submission details
+4
+Q & A
+
+--- PAGE 46 ---
+●
+Use any vibe coding platform, including Bolt.New
+●
+Do not buy any subscriptions from vibe coding platform
+●
+Use your free tokens 
+in vibe coding 
+platform eﬀectively
+Submission details
+Vibe coding platform indication
+
+--- PAGE 47 ---
+Please indicate vibe coding platform name you have used 
+AI-use record
+●
+Include the tool and date, prompt summary, output used, 
+problems found, changes made, and veriﬁcation sources.
+Submission details
+Vibe coding platform indication
+
+--- PAGE 48 ---
+●
+Checkpoint #01 | Requirements approval: scope, public/private 
+content, stories, criteria and backlog
+●
+Checkpoint #02 | Design approval: sitemap, wireframes, UML, 
+architecture and multilingual plan
+●
+Checkpoint #03 | Prototype review: ﬁrst deployed or local 
+version, repository structure and identiﬁed risks
+●
+Checkpoint #04 | Quality review: traceability, executed tests, 
+defects, agentic review and corrections
+●
+Checkpoint #05 | Launch review: public URL, ﬁnal evidence, 
+reﬂection and short demonstration
+Submission details
+Teacher supervision checkpoints
+
+--- PAGE 49 ---
+●
+The public website opens through HTTPS and contains no broken 
+essential links or missing assets.
+●
+Kazakh, Russian and English content is complete, consistent and 
+usable on desktop and mobile screens.
+continues …
+Submission details
+Deﬁnition of done
+
+--- PAGE 50 ---
+●
+Submitted evidence traces requirements through design, code, 
+tests, review and deployment.
+●
+The student can explain the code, architecture, AI-assisted 
+decisions, security choices and remaining limitations during the 
+demonstration.
+●
+A website that exists without veriﬁable engineering evidence is 
+incomplete.
+Submission details
+Deﬁnition of done
+
+--- PAGE 51 ---
+Please send to TSIS #01 in AI-driven Software Engineering - Fall 
+2026 [WED18-21]  class
+Submission details
+Submission details
+
+--- PAGE 52 ---
+DEADLINE: December 06, 2026 23:59:59
+Submission details
+Submission details
+
+--- PAGE 53 ---
+Submissions that do not adhere to the required formatting guidelines 
+will be rejected, regardless of whether the work itself is fully 
+completed. Please note that resubmission will not be permitted if the 
+incorrect format is used.
+TSIS #01 work must be completed in its entirety, 
+as the opportunity to resubmit will not be provided 
+if it remains incomplete.
+Submission details
+Submission details
+
+--- PAGE 54 ---
+Agenda:
+TSIS #01 - AI-driven Software Engineering
+Q & A
