@@ -261,13 +261,6 @@ def page_education(lang: dict) -> str:
           </div>
         </li>"""
         )
-    subjects = data["subjects"]
-    chips = "".join(f"\n            <li>{esc(item)}</li>" for item in subjects["items"])
-    note = ""
-    if subjects.get("draft"):
-        todo.append(f"[{lang['code']}] education.subjects is a draft: {subjects['draft_note']}")
-        note = f"""
-      <!-- TODO(content): {subjects["draft_note"]} -->"""
     return f"""    <header class="page-head">
       <p class="kicker" aria-hidden="true">01</p>
       <h1 class="page-title">{esc(data["title"])}</h1>
@@ -277,13 +270,6 @@ def page_education(lang: dict) -> str:
     <ol class="timeline">
 {chr(10).join(steps)}
     </ol>
-
-    <section class="section" aria-labelledby="subjects-title">
-      <h2 class="section-title" id="subjects-title">{esc(subjects["title"])}</h2>
-      <p class="section-lead">{esc(subjects["lead"])}</p>
-      <ul class="chips">{chips}
-      </ul>{note}
-    </section>
 """
 
 
@@ -336,9 +322,9 @@ def page_about(lang: dict) -> str:
         </article>"""
         for block in data["blocks"]
     )
-    achievements = data["achievements"]
+    achievements = data.get("achievements")
     extra = ""
-    if achievements["items"]:
+    if achievements and achievements.get("items"):
         items = "".join(f"\n            <li>{esc(item)}</li>" for item in achievements["items"])
         extra = f"""
     <section class="section" aria-labelledby="achievements-title">
@@ -346,10 +332,6 @@ def page_about(lang: dict) -> str:
       <ul class="chips">{items}
       </ul>
     </section>"""
-    else:
-        todo.append(
-            f"[{lang['code']}] about.achievements is empty: {achievements['draft_note']}"
-        )
 
     plans = "".join(f"\n            <li>{esc(item)}</li>" for item in data["plans"]["items"])
     plans_section = f"""

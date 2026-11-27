@@ -57,9 +57,11 @@ studies and how to contact him** — on a phone, in any of the three languages.
 | C-06 | Only free AI tooling; the vibe-coding platform name must be disclosed. |
 | C-07 | No third-party runtime requests (privacy + performance). |
 
-Assumption A-01: the author provides the real course list and achievements
-before launch. Assumption A-02: the subdomain will be
-`25b031441.freedev.app` (to be confirmed after registration).
+Assumption A-01: the author confirmed the start year (2025) and chose not to
+publish a course list or personal achievements; the "learning portfolio"
+content requirement is covered by the project list on the Portfolio page.
+Assumption A-02: the subdomain will be `25b031441.freedev.app` (to be
+confirmed after registration).
 
 ## 5. Risks
 
@@ -82,9 +84,9 @@ before launch. Assumption A-02: the subdomain will be
 | FR-01 | Every page offers a language switcher (KZ / RU / EN) that opens **the same page** in the chosen language. | Must |
 | FR-02 | The chosen language is remembered and used when the visitor opens the site root. | Should |
 | FR-03 | The Home page shows the author's name, role (Information Systems student, KBTU) and a short introduction, with links to Portfolio and Contact. | Must |
-| FR-04 | The Education page shows KBTU, the major, the previous school (No. 83, Aral district, Kyzylorda region) and completed subjects. | Must |
+| FR-04 | The Education page shows KBTU, the major, the previous school (No. 83, Aral district, Kyzylorda region) and the start year (2025). | Must |
 | FR-05 | The Portfolio page lists projects with a short description, the technologies used and a list of skills. | Must |
-| FR-06 | The About page describes interests (games, soulslike genre), future plans, and achievements / extracurricular activities. | Must |
+| FR-06 | The About page describes interests (games, soulslike genre) and future plans. | Must |
 | FR-07 | The Contact page lists an email link and a Telegram link, plus a privacy statement. | Must |
 | FR-08 | Email and Telegram links are functional (`mailto:`, `https://t.me/...`); external links open safely (`rel="noopener"`). | Must |
 | FR-09 | On screens narrower than 860 px the navigation collapses into a toggleable menu that closes on Escape, on link activation and on outside click. | Must |
@@ -133,8 +135,8 @@ language.*
 
 - **AC-05** Given the Education page, when it loads, then it lists the
   previous school with region and the university with major and start year.
-- **AC-06** Given the Education page, when the course list is available, then
-  every course is shown in all three languages.
+- **AC-06** Given the Education page, when it loads, then the university entry
+  states the major (Information Systems) and the start year (2025).
 
 ### US-04 — Review projects and skills
 *As a reviewer, I want to see what the author can build.*
@@ -191,9 +193,9 @@ Iteration 1 = foundation and content; Iteration 2 = quality, metadata and launch
 |---|---|---|---|---|---|
 | 1 | Content model and build pipeline | FR-01, NFR-04 | M | 1 | Done |
 | 2 | Home page with hero and language switcher | FR-01, FR-03 | M | 1 | Done |
-| 3 | Education page | FR-04 | M | 1 | Draft content |
-| 4 | Portfolio page | FR-05 | M | 1 | Done (1 project) |
-| 5 | About page (interests, plans, achievements) | FR-06 | M | 1 | Draft content |
+| 3 | Education page | FR-04 | M | 1 | Done |
+| 4 | Portfolio page | FR-05 | M | 1 | Done (3 projects) |
+| 5 | About page (interests, plans) | FR-06 | M | 1 | Done |
 | 6 | Contact page + privacy statement | FR-07, FR-12 | M | 1 | Done |
 | 7 | Responsive layout and mobile menu | FR-09, NFR-02 | M | 1 | Done |
 | 8 | Three-language parity | FR-01, NFR-06 | M | 1 | Done |
@@ -201,7 +203,7 @@ Iteration 1 = foundation and content; Iteration 2 = quality, metadata and launch
 | 10 | Metadata, canonical, hreflang, sitemap | FR-10, NFR-08 | S | 2 | Done |
 | 11 | Accessibility pass (skip link, focus, contrast) | NFR-01 | M | 2 | Partial |
 | 12 | Custom 404 page | NFR-09 | C | 2 | Done |
-| 13 | Real course list and achievements | FR-04, FR-06 | M | 2 | Blocked: needs author data |
+| 13 | Course list and achievements | FR-04, FR-06 | — | — | Dropped by the author; learning portfolio covered by the Portfolio page |
 | 14 | Automated + manual testing (≥ 12 tests) | T6 | M | 2 | Not started |
 | 15 | Deploy to InfinityFree, HTTPS check | FR-11 | M | 2 | Not started |
 | 16 | Reflection and submission package | T8 | M | 2 | Not started |

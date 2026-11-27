@@ -191,6 +191,29 @@ Rules for this log:
 
 ---
 
+## E09 — Removing unverified content after author decision
+
+- **Date:** 2026-11-27
+- **Stage:** Content review
+- **User prompt (verbatim):** "да я поступил 2025 а остольное не нужно"
+- **Assistant action:** confirmed the 2025 start year (already shown in the
+  timeline), removed the invented course list from Education and the empty
+  achievements block from About in all three languages, and deleted the
+  corresponding code paths and now-unused CSS (`.section-lead`, `.note`).
+- **Problem found:** the course list had been written by the assistant as a
+  plausible example and was never confirmed by the author. Publishing it would
+  violate the "no fabricated claims" rule, so it was removed rather than left
+  as a draft.
+- **Effect on requirements:** FR-04 and FR-06 were narrowed; AC-06 now checks
+  the major and the start year. The assignment item "completed subjects or
+  selected learning portfolio" is satisfied by the Portfolio page, which
+  describes three real projects.
+- **Verification:** `py -3 tools/build.py` reports no remaining drafts;
+  `check_links.py` passes; the Education page renders as a two-step timeline
+  and the About page as interests plus plans.
+
+---
+
 ## Pending exchanges (to be added)
 
 - Requirements baseline review with the teacher (Checkpoint #1).

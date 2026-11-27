@@ -142,20 +142,7 @@
               "place": "Алматы",
               "text": "Ақпараттық жүйелер, бакалавриат."
             }
-          ],
-          "subjects": {
-            "title": "Оқу пәндері",
-            "lead": "Университетте өткен негізгі пәндер.",
-            "items": [
-              "Математикалық талдау",
-              "Алгоритмдер және бағдарламалау негіздері",
-              "Ақпараттық жүйелерге кіріспе",
-              "Ағылшын тілі (кәсіби)",
-              "Қазақстан тарихы"
-            ],
-            "draft": true,
-            "draft_note": "Нақты пән тізімі мен бағаларды студент өзі растауы керек."
-          }
+          ]
         },
         "portfolio": {
           "title": "Портфолио",
@@ -226,12 +213,6 @@
               "text": "Ойындарға деген қызығушылық мені ақпараттық жүйелерге әкелді. Қазір веб-әзірлеу негіздерін үйреніп, AI құралдарын күнделікті жұмыста қолданамын."
             }
           ],
-          "achievements": {
-            "title": "Жетістіктер мен іс-шаралар",
-            "draft": true,
-            "draft_note": "Бұл бөлімді нақты жетістіктермен толықтыру керек.",
-            "items": []
-          },
           "plans": {
             "title": "Болашақ жоспарларым",
             "items": [
@@ -332,20 +313,7 @@
               "place": "Алматы",
               "text": "Информационные системы, бакалавриат."
             }
-          ],
-          "subjects": {
-            "title": "Учебные дисциплины",
-            "lead": "Основные дисциплины, изученные в университете.",
-            "items": [
-              "Математический анализ",
-              "Алгоритмы и основы программирования",
-              "Введение в информационные системы",
-              "Профессиональный английский язык",
-              "История Казахстана"
-            ],
-            "draft": true,
-            "draft_note": "Точный список дисциплин должен подтвердить сам студент."
-          }
+          ]
         },
         "portfolio": {
           "title": "Портфолио",
@@ -416,12 +384,6 @@
               "text": "Интерес к играм привёл меня в информационные системы. Сейчас изучаю основы веб-разработки и использую AI-инструменты в повседневной работе."
             }
           ],
-          "achievements": {
-            "title": "Достижения и мероприятия",
-            "draft": true,
-            "draft_note": "Этот раздел нужно заполнить реальными достижениями.",
-            "items": []
-          },
           "plans": {
             "title": "Планы на будущее",
             "items": [
@@ -522,20 +484,7 @@
               "place": "Almaty",
               "text": "Information Systems, BSc."
             }
-          ],
-          "subjects": {
-            "title": "Coursework",
-            "lead": "Core courses taken at the university.",
-            "items": [
-              "Mathematical Analysis",
-              "Algorithms and Programming Fundamentals",
-              "Introduction to Information Systems",
-              "Professional English",
-              "History of Kazakhstan"
-            ],
-            "draft": true,
-            "draft_note": "The exact course list must be confirmed by the student."
-          }
+          ]
         },
         "portfolio": {
           "title": "Portfolio",
@@ -606,12 +555,6 @@
               "text": "My interest in games led me to information systems. I am currently learning the basics of web development and use AI tools in my everyday work."
             }
           ],
-          "achievements": {
-            "title": "Achievements and activities",
-            "draft": true,
-            "draft_note": "This section must be filled with real achievements.",
-            "items": []
-          },
           "plans": {
             "title": "Future plans",
             "items": [
