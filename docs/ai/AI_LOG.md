@@ -136,6 +136,24 @@ Rules for this log:
 - **Verification:** every command in the README was executed in this session
   (`build.py`, `http.server`).
 
+## E07 — Content structure change after author feedback
+
+- **Date:** 2026-11-27
+- **Stage:** Refactoring / content iteration
+- **User prompt (verbatim):** "планы на будущее который в контактах я бы поставил
+  обо мне"
+- **Assistant action:** moved the "future plans" block from the Contact page to
+  the About page in all three languages, replaced the third home-page card
+  ("Plans") with an "About me" card, updated FR-06/FR-07 and the backlog in
+  `docs/01_Requirements.md`.
+- **Problem found:** the third home card linked to the page that no longer
+  contains the plans; leaving it would have created a misleading navigation
+  path.
+- **Correction:** the card now points to About and its text mentions interests
+  and plans; Contact keeps only contact channels and the privacy statement.
+- **Verification:** rebuilt the site, `check_links.py` reports 0 problems, the
+  Contact page contains no `plans-title` section and the About page does.
+
 ---
 
 ## Pending exchanges (to be added)

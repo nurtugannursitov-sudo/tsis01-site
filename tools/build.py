@@ -350,6 +350,15 @@ def page_about(lang: dict) -> str:
         todo.append(
             f"[{lang['code']}] about.achievements is empty: {achievements['draft_note']}"
         )
+
+    plans = "".join(f"\n            <li>{esc(item)}</li>" for item in data["plans"]["items"])
+    plans_section = f"""
+    <section class="section" aria-labelledby="plans-title">
+      <h2 class="section-title" id="plans-title">{esc(data["plans"]["title"])}</h2>
+      <ol class="plan-list">{plans}
+      </ol>
+    </section>"""
+
     return f"""    <header class="page-head">
       <p class="kicker" aria-hidden="true">03</p>
       <h1 class="page-title">{esc(data["title"])}</h1>
@@ -360,24 +369,17 @@ def page_about(lang: dict) -> str:
       <div class="prose">
 {blocks}
       </div>
-    </section>{extra}
+    </section>{plans_section}{extra}
 """
 
 
 def page_contact(lang: dict) -> str:
     data = lang["pages"]["contact"]
-    plans = "".join(f"\n            <li>{esc(item)}</li>" for item in data["plans"]["items"])
     return f"""    <header class="page-head">
       <p class="kicker" aria-hidden="true">04</p>
       <h1 class="page-title">{esc(data["title"])}</h1>
       <p class="lead">{esc(data["lead"])}</p>
     </header>
-
-    <section class="section" aria-labelledby="plans-title">
-      <h2 class="section-title" id="plans-title">{esc(data["plans"]["title"])}</h2>
-      <ol class="plan-list">{plans}
-      </ol>
-    </section>
 
     <section class="section" aria-labelledby="channels-title">
       <h2 class="section-title" id="channels-title">{esc(data["channels"]["title"])}</h2>

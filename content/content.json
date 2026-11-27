@@ -110,9 +110,9 @@
               "link_label": "Толығырақ"
             },
             {
-              "title": "Жоспарлар",
-              "text": "Оқуды аяқтау, IT саласында тұрақты жұмыс және отбасын құру.",
-              "link": "contact",
+              "title": "Мен туралы",
+              "text": "Қызығушылықтарым, soulslike ойындары және болашақ жоспарларым.",
+              "link": "about",
               "link_label": "Толығырақ"
             }
           ],
@@ -206,12 +206,7 @@
             "draft": true,
             "draft_note": "Бұл бөлімді нақты жетістіктермен толықтыру керек.",
             "items": []
-          }
-        },
-        "contact": {
-          "title": "Байланыс",
-          "description": "Нұртуғанмен байланысу: электрондық пошта және Telegram.",
-          "lead": "Хабарласу үшін электрондық пошта немесе Telegram қолданыңыз.",
+          },
           "plans": {
             "title": "Болашақ жоспарларым",
             "items": [
@@ -220,7 +215,12 @@
               "IT саласында тұрақты жұмысқа орналасу",
               "Отбасын құру"
             ]
-          },
+          }
+        },
+        "contact": {
+          "title": "Байланыс",
+          "description": "Нұртуғанмен байланысу: электрондық пошта және Telegram.",
+          "lead": "Хабарласу үшін электрондық пошта немесе Telegram қолданыңыз.",
           "channels": {
             "title": "Байланыс арналары",
             "email_label": "Электрондық пошта",
@@ -275,9 +275,9 @@
               "link_label": "Подробнее"
             },
             {
-              "title": "Планы",
-              "text": "Закончить учёбу, найти стабильную работу в IT и создать семью.",
-              "link": "contact",
+              "title": "Обо мне",
+              "text": "Мои интересы, жанр soulslike и планы на будущее.",
+              "link": "about",
               "link_label": "Подробнее"
             }
           ],
@@ -371,12 +371,7 @@
             "draft": true,
             "draft_note": "Этот раздел нужно заполнить реальными достижениями.",
             "items": []
-          }
-        },
-        "contact": {
-          "title": "Контакты",
-          "description": "Связаться с Нуртуганом: электронная почта и Telegram.",
-          "lead": "Для связи используйте электронную почту или Telegram.",
+          },
           "plans": {
             "title": "Планы на будущее",
             "items": [
@@ -385,7 +380,12 @@
               "Устроиться на стабильную работу в IT",
               "Создать семью"
             ]
-          },
+          }
+        },
+        "contact": {
+          "title": "Контакты",
+          "description": "Связаться с Нуртуганом: электронная почта и Telegram.",
+          "lead": "Для связи используйте электронную почту или Telegram.",
           "channels": {
             "title": "Каналы связи",
             "email_label": "Электронная почта",
@@ -440,9 +440,9 @@
               "link_label": "Read more"
             },
             {
-              "title": "Plans",
-              "text": "Finish my studies, find a stable job in IT and start a family.",
-              "link": "contact",
+              "title": "About me",
+              "text": "My interests, the soulslike genre and my future plans.",
+              "link": "about",
               "link_label": "Read more"
             }
           ],
@@ -536,12 +536,7 @@
             "draft": true,
             "draft_note": "This section must be filled with real achievements.",
             "items": []
-          }
-        },
-        "contact": {
-          "title": "Contact",
-          "description": "Contact Nurtugan: email and Telegram.",
-          "lead": "Reach me by email or Telegram.",
+          },
           "plans": {
             "title": "Future plans",
             "items": [
@@ -550,7 +545,12 @@
               "Find a stable job in IT",
               "Start a family"
             ]
-          },
+          }
+        },
+        "contact": {
+          "title": "Contact",
+          "description": "Contact Nurtugan: email and Telegram.",
+          "lead": "Reach me by email or Telegram.",
           "channels": {
             "title": "Contact channels",
             "email_label": "Email",

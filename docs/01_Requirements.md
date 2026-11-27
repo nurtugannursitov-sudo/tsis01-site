@@ -84,8 +84,8 @@ before launch. Assumption A-02: the subdomain will be
 | FR-03 | The Home page shows the author's name, role (Information Systems student, KBTU) and a short introduction, with links to Portfolio and Contact. | Must |
 | FR-04 | The Education page shows KBTU, the major, the previous school (No. 83, Aral district, Kyzylorda region) and completed subjects. | Must |
 | FR-05 | The Portfolio page lists projects with a short description, the technologies used and a list of skills. | Must |
-| FR-06 | The About page describes interests (games, soulslike genre) and achievements / extracurricular activities. | Must |
-| FR-07 | The Contact page lists future plans, an email link and a Telegram link, plus a privacy statement. | Must |
+| FR-06 | The About page describes interests (games, soulslike genre), future plans, and achievements / extracurricular activities. | Must |
+| FR-07 | The Contact page lists an email link and a Telegram link, plus a privacy statement. | Must |
 | FR-08 | Email and Telegram links are functional (`mailto:`, `https://t.me/...`); external links open safely (`rel="noopener"`). | Must |
 | FR-09 | On screens narrower than 860 px the navigation collapses into a toggleable menu that closes on Escape, on link activation and on outside click. | Must |
 | FR-10 | Every page has a unique `<title>`, meta description, canonical URL and `hreflang` alternates for all three languages. | Should |
@@ -142,6 +142,12 @@ language.*
 - **AC-07** Given the Portfolio page, when it loads, then at least one project
   is shown with a description and technology tags, plus a skills list.
 
+### US-04b — Understand the author's plans
+*As a visitor, I want to know what the author is aiming for.*
+
+- **AC-07a** Given the About page, when it loads, then the future plans are
+  listed in the same language as the rest of the page.
+
 ### US-05 — Contact the author
 *As a visitor, I want to contact the author without searching for contacts.*
 
@@ -187,7 +193,7 @@ Iteration 1 = foundation and content; Iteration 2 = quality, metadata and launch
 | 2 | Home page with hero and language switcher | FR-01, FR-03 | M | 1 | Done |
 | 3 | Education page | FR-04 | M | 1 | Draft content |
 | 4 | Portfolio page | FR-05 | M | 1 | Done (1 project) |
-| 5 | About page | FR-06 | M | 1 | Draft content |
+| 5 | About page (interests, plans, achievements) | FR-06 | M | 1 | Draft content |
 | 6 | Contact page + privacy statement | FR-07, FR-12 | M | 1 | Done |
 | 7 | Responsive layout and mobile menu | FR-09, NFR-02 | M | 1 | Done |
 | 8 | Three-language parity | FR-01, NFR-06 | M | 1 | Done |
