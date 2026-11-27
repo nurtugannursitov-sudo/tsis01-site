@@ -314,7 +314,7 @@ def page_portfolio(lang: dict) -> str:
 
     <section class="section" aria-labelledby="projects-title">
       <h2 class="section-title" id="projects-title">{esc(data["projects_title"])}</h2>
-      <div class="cards cards-2">
+      <div class="cards">
 {chr(10).join(projects)}
       </div>
     </section>

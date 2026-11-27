@@ -24,7 +24,11 @@ PUBLIC = ROOT / "public"
 CONTENT = ROOT / "content" / "content.json"
 
 SITE_DOMAIN = "https://" + json.loads(CONTENT.read_text(encoding="utf-8"))["meta"]["domain"]
-ALLOWED_EXTERNAL = ("https://t.me/", SITE_DOMAIN)
+ALLOWED_EXTERNAL = (
+    "https://t.me/",
+    SITE_DOMAIN,
+    "https://github.com/nurtugannursitov-sudo/",  # author's public repositories
+)
 
 PHONE_PATTERN = re.compile(r"\+7[\s(]?\d{3}")
 TODO_PATTERN = re.compile(r"\bTODO\b")

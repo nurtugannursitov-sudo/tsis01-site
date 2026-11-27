@@ -174,6 +174,30 @@
               ],
               "link": "",
               "link_label": ""
+            },
+            {
+              "title": "Snake ойыны: деңгейлер мен рекордтар",
+              "text": "Pygame негізіндегі жаңартылған Snake ойыны: деңгейлер, кедергілер, уақытша бонустар, визуалды эффектілер, ойыншы есімін енгізу, жеке рекорд, көшбасшылар тақтасы және баптаулар. Модульдік құрылым: entities, screens, data. PP2 курсының жобасы.",
+              "tags": [
+                "Python",
+                "Pygame",
+                "JSON",
+                "Game"
+              ],
+              "link": "https://github.com/nurtugannursitov-sudo/NNA1/tree/main/TSIS4",
+              "link_label": "Кодты ашу"
+            },
+            {
+              "title": "Шексіз жарыс ойыны",
+              "text": "Python және Pygame кітапханасымен жасалған 2D шексіз жарыс: ойыншы көлігі, кептеліс, жол кедергілері, монеталар, нитро, қалқан және жөндеу бонустары, күрделіліктің өсуі, көшбасшылар тақтасы мен баптаулар. Деректер JSON файлдарында сақталады. PP2 курсының жобасы.",
+              "tags": [
+                "Python",
+                "Pygame",
+                "JSON",
+                "Game"
+              ],
+              "link": "https://github.com/nurtugannursitov-sudo/NNA1/tree/main/TSIS3",
+              "link_label": "Кодты ашу"
             }
           ],
           "skills": {
@@ -183,7 +207,8 @@
               "CSS3 — адаптивті вёрстка",
               "JavaScript — интерактивтілік",
               "Git — нұсқаларды басқару",
-              "AI-ассистентпен жұмыс"
+              "AI-ассистентпен жұмыс",
+              "Python + Pygame — 2D ойындар"
             ]
           }
         },
@@ -339,6 +364,30 @@
               ],
               "link": "",
               "link_label": ""
+            },
+            {
+              "title": "Игра «Змейка»: уровни и рекорды",
+              "text": "Обновлённая «Змейка» на Pygame: уровни, препятствия, временные бонусы, визуальные эффекты, ввод имени игрока, личный рекорд, таблица лидеров и настройки. Модульная структура: entities, screens, data. Проект по курсу PP2.",
+              "tags": [
+                "Python",
+                "Pygame",
+                "JSON",
+                "Game"
+              ],
+              "link": "https://github.com/nurtugannursitov-sudo/NNA1/tree/main/TSIS4",
+              "link_label": "Открыть код"
+            },
+            {
+              "title": "Бесконечная гонка",
+              "text": "2D-игра «бесконечная гонка» на Python и Pygame: машина игрока, трафик, препятствия на дороге, монеты, бонусы «нитро», «щит» и «ремонт», рост сложности, таблица лидеров и настройки. Данные хранятся в JSON-файлах. Проект по курсу PP2.",
+              "tags": [
+                "Python",
+                "Pygame",
+                "JSON",
+                "Game"
+              ],
+              "link": "https://github.com/nurtugannursitov-sudo/NNA1/tree/main/TSIS3",
+              "link_label": "Открыть код"
             }
           ],
           "skills": {
@@ -348,7 +397,8 @@
               "CSS3 — адаптивная вёрстка",
               "JavaScript — интерактивность",
               "Git — контроль версий",
-              "Работа с AI-ассистентом"
+              "Работа с AI-ассистентом",
+              "Python + Pygame — 2D-игры"
             ]
           }
         },
@@ -504,6 +554,30 @@
               ],
               "link": "",
               "link_label": ""
+            },
+            {
+              "title": "Snake with levels and records",
+              "text": "A reworked Snake game on Pygame: levels, obstacles, timed power-ups, visual effects, username entry, personal best, leaderboard and settings. Modular structure: entities, screens, data. Course project for PP2.",
+              "tags": [
+                "Python",
+                "Pygame",
+                "JSON",
+                "Game"
+              ],
+              "link": "https://github.com/nurtugannursitov-sudo/NNA1/tree/main/TSIS4",
+              "link_label": "View code"
+            },
+            {
+              "title": "Endless racing game",
+              "text": "A 2D endless racer built with Python and Pygame: player car, traffic, road obstacles, coins, nitro, shield and repair power-ups, rising difficulty, leaderboard and settings. Data is stored in JSON files. Course project for PP2.",
+              "tags": [
+                "Python",
+                "Pygame",
+                "JSON",
+                "Game"
+              ],
+              "link": "https://github.com/nurtugannursitov-sudo/NNA1/tree/main/TSIS3",
+              "link_label": "View code"
             }
           ],
           "skills": {
@@ -513,7 +587,8 @@
               "CSS3 — responsive layout",
               "JavaScript — interactivity",
               "Git — version control",
-              "Working with an AI assistant"
+              "Working with an AI assistant",
+              "Python + Pygame — 2D games"
             ]
           }
         },

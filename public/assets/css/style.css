@@ -518,10 +518,6 @@ ol {
   gap: 20px;
 }
 
-.cards-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .card {
   display: flex;
   flex-direction: column;
@@ -1090,7 +1086,6 @@ ol {
   }
 
   .cards,
-  .cards-2,
   .contact-grid {
     grid-template-columns: 1fr;
   }

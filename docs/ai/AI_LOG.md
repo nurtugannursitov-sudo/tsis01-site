@@ -156,6 +156,41 @@ Rules for this log:
 
 ---
 
+## E08 — Portfolio projects added from the author's GitHub repository
+
+- **Date:** 2026-11-27
+- **Stage:** Content / implementation
+- **User prompt (verbatim):** "вот тебе две ссылки на мой проекты из репозиторий
+  гит хаб 1 это https://github.com/nurtugannursitov-sudo/NNA1/tree/main/TSIS3
+  вторая https://github.com/nurtugannursitov-sudo/NNA1/tree/main/TSIS4 они
+  создавались для ендки пп2"
+- **Assistant action:** first attempt returned HTTP 404 — the repository was
+  private and the public profile contained only an empty `nna` repository. The
+  assistant reported the problem and asked the author to make the repository
+  public. After that, `TSIS3` and `TSIS4` were read through the GitHub API
+  (file tree + source), and two project cards were added to the Portfolio page
+  in all three languages.
+- **What was read:** `main.py`, `game_objects.py`, `ui.py`, `constants.py`
+  (TSIS3) and `main.py`, `entities.py`, `screens.py`, `data.py`,
+  `constants.py` (TSIS4). Descriptions mention only features that exist in the
+  source: traffic, obstacles, coins, nitro/shield/repair power-ups, difficulty
+  levels, leaderboard, JSON storage (TSIS3); levels, obstacles, timed
+  power-ups, effects, username screen, personal best, leaderboard, modular
+  structure (TSIS4).
+- **Problem found:** the first portfolio version used a two-column grid; with
+  three projects it left a hole. Changed to the three-column grid and removed
+  the now-unused `.cards-2` rule.
+- **Second problem:** the link checker rejected the GitHub URLs as unexpected
+  external hosts. The author's own public repository prefix was added to the
+  allow-list (not a blanket "any external URL" exception).
+- **Verification:** both GitHub URLs return HTTP 200; `check_links.py` reports
+  0 problems; the cards render in three columns at 1280 px and one column at
+  360 px.
+- **Open question:** "ендки пп2" is rendered as "PP2 course project" until the
+  author confirms the exact course name.
+
+---
+
 ## Pending exchanges (to be added)
 
 - Requirements baseline review with the teacher (Checkpoint #1).
