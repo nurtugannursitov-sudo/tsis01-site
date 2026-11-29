@@ -4,7 +4,8 @@ A trilingual (Kazakh / Russian / English) personal website built as the
 Teacher-Supervised Individual Study #01 for **AI-driven Software Engineering**
 (Fall 2026, KBTU).
 
-**Live site:** https://25b031441.freedev.app *(InfinityFree, HTTPS)*
+**Live site:** _not deployed yet — InfinityFree account pending; the planned
+address is `https://25b031441.freedev.app`_
 **Author:** Nurtugan Nursetov (Нұрсейтов Нұртуған), student ID 25B031441
 **Stack:** plain HTML5, CSS3, vanilla JavaScript. No frameworks, no runtime dependencies.
 
@@ -16,8 +17,14 @@ Teacher-Supervised Individual Study #01 for **AI-driven Software Engineering**
 |---|---|
 | `content/content.json` | Single source of truth for all three languages |
 | `tools/build.py` | Static site generator (Python 3, standard library only) |
-| `public/` | Generated, deployable website (upload **this folder** to `htdocs`) |
+| `public/` | Generated, deployable website (upload the **contents** of this folder to `htdocs`) |
 | `docs/` | Assignment brief, requirements, design, tests, AI evidence |
+| `docs/01_Requirements.md` | T1 — requirements, user stories, backlog |
+| `docs/02_Content_Privacy_Ethics.md` | T2 — content inventory, data classification, risks |
+| `docs/03_Design.md` | T3 — sitemap, wireframes, diagrams, design decisions |
+| `docs/04_Test_Plan.md` | T6 — test cases, results, defects |
+| `docs/05_Traceability.md` | T6 — acceptance criteria → test → result |
+| `docs/06_Launch.md` | T8 — deployment procedure and release record |
 | `docs/ai/AI_LOG.md` | AI-use record: prompts, outputs, problems, verification |
 
 `public/` is generated output. Do not edit it by hand — change
@@ -53,8 +60,8 @@ kz/  ru/  en/          one folder per language, five pages each
   index.html           Home
   education.html       Education
   portfolio.html       Projects and skills
-  about.html           Interests and hobbies
-  contact.html         Plans, contacts, privacy statement
+  about.html           Interests, plans
+  contact.html         Contact channels and privacy statement
 assets/css/style.css   design tokens, layout, responsive rules
 assets/css/fonts.css   self-hosted @font-face declarations
 assets/fonts/          Inter + Cormorant Garamond (woff2, latin/cyrillic subsets)
@@ -83,10 +90,27 @@ Nothing in the site requires PHP, a database or server configuration.
 
 ## Content status
 
-Some content is still a draft and is flagged by `tools/build.py`:
+All published facts come from the author and are confirmed. The build prints a
+warning for every item marked `"draft": true` in `content/content.json`; there
+are currently **none**.
 
-- `education.subjects` — the real course list must be confirmed by the author.
-- `about.achievements` — must be filled with real achievements and activities.
+The course list and the achievements block were removed on the author's
+request; the "learning portfolio" part of the assignment is covered by the
+Portfolio page.
+
+## Quality checks
+
+```powershell
+py -3 tools/check_links.py
+```
+
+Verifies that every local reference exists, every page has one `h1`, a title,
+a description, a `lang` and three `hreflang` alternates, and that no phone
+number, visible `TODO` or unexpected external host appears in the output.
+
+Latest results: 17 pages, 0 problems; Lighthouse 1.00 accessibility /
+best practices / SEO on all 15 content pages; no horizontal overflow at 360,
+768 and 1280 px.
 
 ## License
 

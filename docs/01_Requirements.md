@@ -89,7 +89,7 @@ confirmed after registration).
 | FR-06 | The About page describes interests (games, soulslike genre) and future plans. | Must |
 | FR-07 | The Contact page lists an email link and a Telegram link, plus a privacy statement. | Must |
 | FR-08 | Email and Telegram links are functional (`mailto:`, `https://t.me/...`); external links open safely (`rel="noopener"`). | Must |
-| FR-09 | On screens narrower than 860 px the navigation collapses into a toggleable menu that closes on Escape, on link activation and on outside click. | Must |
+| FR-09 | On screens narrower than 1181 px the navigation collapses into a toggleable menu that closes on Escape, on link activation and on outside click; with JavaScript disabled the navigation stays visible as a list. | Must |
 | FR-10 | Every page has a unique `<title>`, meta description, canonical URL and `hreflang` alternates for all three languages. | Should |
 | FR-11 | The site is deployable as static files and works over HTTPS without any server-side runtime. | Must |
 | FR-12 | The published content never contains the author's phone number, home address, grades or personal documents. | Must |
@@ -201,12 +201,12 @@ Iteration 1 = foundation and content; Iteration 2 = quality, metadata and launch
 | 8 | Three-language parity | FR-01, NFR-06 | M | 1 | Done |
 | 9 | Self-hosted fonts, no third parties | NFR-03, NFR-05 | S | 2 | Done |
 | 10 | Metadata, canonical, hreflang, sitemap | FR-10, NFR-08 | S | 2 | Done |
-| 11 | Accessibility pass (skip link, focus, contrast) | NFR-01 | M | 2 | Partial |
+| 11 | Accessibility pass (skip link, focus, contrast) | NFR-01 | M | 2 | Done (Lighthouse 1.00 × 15) |
 | 12 | Custom 404 page | NFR-09 | C | 2 | Done |
 | 13 | Course list and achievements | FR-04, FR-06 | — | — | Dropped by the author; learning portfolio covered by the Portfolio page |
-| 14 | Automated + manual testing (≥ 12 tests) | T6 | M | 2 | Not started |
-| 15 | Deploy to InfinityFree, HTTPS check | FR-11 | M | 2 | Not started |
-| 16 | Reflection and submission package | T8 | M | 2 | Not started |
+| 14 | Automated + manual testing (≥ 12 tests) | T6 | M | 2 | Automated part done (16/19); manual test with a second person pending |
+| 15 | Deploy to InfinityFree, HTTPS check | FR-11 | M | 2 | Blocked: hosting account not registered |
+| 16 | Reflection and submission package | T8 | M | 2 | Drafted (`docs/06_Launch.md`); final after launch |
 
 ## 10. Changes after supervision checkpoints
 

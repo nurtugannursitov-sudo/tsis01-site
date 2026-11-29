@@ -116,7 +116,7 @@ Rules for this log:
   6. the mobile hero was too tall (large sigil) → smaller sigil and tighter
      spacing below 620 px;
   7. at ~900 px the desktop navigation wrapped onto two lines → the menu
-     collapses below 1024 px, brand and nav labels no longer wrap.
+     collapses below 1180 px, brand and nav labels no longer wrap.
 - **Verification:** re-built and re-checked all 17 pages: zero console
   errors, correct titles, menu opens with `aria-expanded="true"`, language
   switcher keeps the current page. `document.fonts.check()` confirms that
@@ -214,9 +214,138 @@ Rules for this log:
 
 ---
 
+## E10 — Content, privacy and design documentation (T2 / T3)
+
+- **Date:** 2026-11-29
+- **Stage:** Documentation / design
+- **Prompt:** "продолжай рик сделай все в лучшем виде" (continue and do
+  everything to the highest standard).
+- **Assistant action:** wrote `docs/02_Content_Privacy_Ethics.md` (content
+  inventory for three languages, asset licences, public/private/omitted
+  classification, 12 privacy risks) and `docs/03_Design.md` (sitemap,
+  desktop/mobile wireframes, language-switch sequence diagram, component
+  diagram, architecture, storage model, five design decisions with
+  trade-offs, reuse table).
+- **Problem found:** the assistant cannot know the provenance of an asset by
+  looking at it. Instead of guessing, every asset was traced to a file in the
+  repository and to a licence (OFL for fonts, MIT for everything created
+  here); anything that could not be traced was not claimed.
+- **Verification:** every diagram was rendered from the Mermaid source; every
+  file path mentioned in the documents exists in the repository; the
+  inventory was cross-checked against `content/content.json`.
+
+## E11 — Lighthouse audit and the defects it produced
+
+- **Date:** 2026-11-29
+- **Stage:** Testing / debugging
+- **Prompt:** continuation — run the accessibility and SEO audit and fix what
+  it finds.
+- **Assistant action:** ran Lighthouse on all 15 content pages.
+- **Findings and fixes:**
+  1. `label-content-name-mismatch` — the brand link had
+     `aria-label="Name — Home"` while its visible text was different. The
+     attribute was removed and the "— Home" part became visually hidden text.
+  2. `heading-order` — Home cards and Education timeline items were `h3`
+     directly after the `h1`. They are `h2` now; styling is class-based, so
+     nothing moved visually.
+  3. `color-contrast` — the contact labels used `#7d7588` on `#15121b`
+     (4.2:1). The `--text-dim` token was raised to `#948ca3` (5.77:1 on
+     surfaces, 6.15:1 on the page background).
+- **Problem found in the verification itself:** the first re-run still
+  reported the old failures because the browser served the previous
+  stylesheet and HTML from its cache. A second origin (`localhost` instead of
+  `127.0.0.1`) produced the true result. Lesson recorded: after a CSS change,
+  never trust a cached audit.
+- **Result:** accessibility, best practices and SEO = 1.00 on all 15 pages.
+
+## E12 — Font instance bug (faux bold)
+
+- **Date:** 2026-11-29
+- **Stage:** Refactoring / quality
+- **Prompt:** continuation — check the self-hosted fonts.
+- **Assistant action:** compared the MD5 hashes of the twelve woff2 files.
+  `inter-400-*`, `inter-500-*` and `inter-600-*` were byte-identical, because
+  Google Fonts answers a multi-weight request with one variable file.
+  `fetch_fonts.py` now requests each weight separately, which returns a real
+  static instance per weight.
+- **Verification:** all twelve hashes differ; `document.fonts.check('400 16px
+  Inter')` and `document.fonts.check('600 16px Inter')` are both true; 12
+  faces load with no console errors; the total font payload is 174 KB for all
+  subsets.
+- **Note:** the browser now downloads only the subsets a page needs (an English
+  page loads the latin files plus the Cyrillic ones used by the "НН" monogram).
+
+## E13 — Navigation with JavaScript disabled
+
+- **Date:** 2026-11-29
+- **Stage:** Testing / progressive enhancement
+- **Prompt:** continuation — write the test plan and execute it.
+- **Problem found:** while writing the "JavaScript disabled" test case, the
+  assistant realised the claim was false: below 1181 px the navigation was
+  hidden with `display: none` and only the JS toggle could reveal it. A visitor
+  with JS disabled had no navigation on a phone.
+- **Fix:** an inline script adds a `js` class to `<html>` before the stylesheet
+  loads; the drawer rules are scoped to `.js`, and without it the navigation
+  renders as a normal list. Three lines of CSS, no extra request.
+- **Verification:** at 360, 768 and 1280 px the navigation is visible without
+  the class (320 px tall list at 360 px), the toggle is hidden, and there is no
+  horizontal overflow; with the class the drawer behaves exactly as before
+  (`aria-expanded`, Escape, focus return).
+
+## E14 — Placeholder URL caught by the link checker
+
+- **Date:** 2026-11-29
+- **Stage:** Review / privacy
+- **Assistant action:** added the public repository to the Person structured
+  data (`sameAs`). The value in `content.json` was still
+  `TODO: add repository URL`, which `check_links.py` immediately reported as a
+  visible TODO on the three home pages.
+- **Fix:** the real URL `https://github.com/nurtugannursitov-sudo/NNA1` was
+  written into `content.json`; the build was repeated and the checker passed.
+- **Why it matters:** the placeholder would have shipped inside the JSON-LD
+  block, where it is invisible on screen but visible to search engines.
+
+## E15 — Intermediate-width overflow found in the final audit
+
+- **Date:** 2026-11-29
+- **Stage:** Testing / debugging
+- **Assistant action:** re-ran the full page audit after the CSS changes and
+  noticed that the Russian pages reported `scrollWidth > innerWidth` at the
+  browser's current width (1108 px).
+- **Root cause:** the desktop navigation needs about 1167 px for the Russian
+  labels ("Образование", "Портфолио", "Контакты") plus the brand and the
+  language switcher, but the drawer only started below 1024 px. The 1025–1167
+  px range therefore overflowed by up to 35 px — a range that the earlier
+  360/768/1280 matrix never touched.
+- **Fix:** the collapse breakpoint was raised to 1180 px in `style.css` and in
+  the `resize` handler of `main.js`.
+- **Verification:** re-measured at 360, 768, 1025, 1108, 1180, 1181, 1280 and
+  1440 px on the Russian pages: no horizontal overflow; the drawer appears up
+  to 1180 px and the inline navigation from 1181 px. The same measurements
+  were repeated for Kazakh and English.
+- **Lesson:** testing only the three "official" widths hid a defect. The
+  breakpoint itself has to be probed from both sides.
+
+---
+
+## Review decisions (Task 7)
+
+| # | Suggestion | Decision | Reason / evidence |
+|---|---|---|---|
+| 1 | Generate the site from one JSON content file instead of three hand-written trees | **Accepted** | Guarantees structural parity; verified by the build producing 15 pages with identical key sets |
+| 2 | Self-host the fonts instead of using the Google Fonts CDN | **Accepted** | Keeps the "no third-party requests" promise; verified with the network panel (1 host) |
+| 3 | Delete the invented course list and achievements instead of keeping them as drafts | **Accepted** | The author confirmed he does not want them; publishing them would be a false claim (E09) |
+| 4 | Keep the `aria-label` on the brand link and ignore Lighthouse | **Rejected** | The visible text was not part of the accessible name; the label was removed and the text made explicit instead (E11) |
+| 5 | Switch languages with a cookie and a single page tree | **Rejected** | Breaks shareable URLs and `hreflang`; the path-based trees were kept (D-02) |
+| 6 | Use Bootstrap for speed | **Rejected** | 30–300 KB and a toolchain for five simple pages; plain CSS with tokens was enough (D-04) |
+| 7 | Claim in the README that the site was already deployed | **Corrected** | No hosting account exists; the claim was replaced with a "to be filled after launch" line (E06) |
+| 8 | Keep the three identical Inter files and rely on synthetic bold | **Corrected** | Faux bold is a visible quality defect; each weight is now downloaded separately (E12) |
+
+---
+
 ## Pending exchanges (to be added)
 
-- Requirements baseline review with the teacher (Checkpoint #1).
-- Agentic code review against the acceptance criteria (Task 7).
-- Lighthouse accessibility/SEO audit and the fixes it produces.
-- Deployment to InfinityFree and post-deployment checks (Task 8).
+- Manual test with a second person (assignment T6) — requires a human.
+- Firefox / Safari smoke test — not installed on this machine.
+- Deployment to InfinityFree and the post-deployment checks (T8).
+- Final reflection (400–600 words) after the real launch.
