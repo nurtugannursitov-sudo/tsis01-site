@@ -303,7 +303,7 @@ body
   language, never to the home page.
 - Below 1181 px the navigation becomes a drawer: `aria-expanded` is toggled,
   the menu closes on `Escape` (focus returns to the button), on link
-  activation, on an outside click, and when the viewport grows past 1024 px.
+  activation, on an outside click, and when the viewport grows past 1180 px.
 - The footer repeats the contact links and the privacy link.
 
 ### 5.5 Language mechanism

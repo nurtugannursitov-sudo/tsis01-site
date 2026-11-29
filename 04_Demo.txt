@@ -1,0 +1,40 @@
+TSIS #01 — Vibe-Coded Personal Website
+AI-driven Software Engineering, Fall 2026 — Nurtugan Nursetov, 25B031441
+
+PUBLIC URL
+  PENDING — the InfinityFree account has not been registered yet.
+  Planned address: https://25b031441.freedev.app
+  Replace this line with the real HTTPS URL before submission.
+
+FINAL COMMIT ID
+  PENDING — take it from `git rev-parse HEAD` after the last commit
+  and after the deployment build is uploaded.
+
+LAUNCH DATE
+  PENDING
+
+TEST CREDENTIALS
+  None. The site has no authentication, no accounts and no private area,
+  so there is nothing to log in to.
+
+LANGUAGES
+  Kazakh  — /kz/   (lang="kk")
+  Russian — /ru/   (lang="ru")
+  English — /en/   (lang="en")
+  The root "/" is a language gateway; "/?choose=1" always shows it.
+
+HOW TO VERIFY LOCALLY
+  1. py -3 tools/build.py
+  2. py -3 tools/check_links.py
+  3. cd public && py -3 -m http.server 8123
+  4. Open http://127.0.0.1:8123/
+
+KNOWN LIMITATIONS
+  - Not deployed yet: no public HTTPS URL exists at the time of writing.
+  - The manual usability test with a second person is still pending
+    (docs/04_Test_Plan.md, TC-18).
+  - Firefox and Safari were not available on the author's machine;
+    Chrome 158 and Edge 158 were used (TC-17).
+  - The subdomain in canonical/hreflang/sitemap is the planned one and
+    must match the subdomain actually assigned by InfinityFree.
+  - No contact form by design: e-mail and Telegram only, no server code.

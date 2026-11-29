@@ -25,6 +25,7 @@ address is `https://25b031441.freedev.app`_
 | `docs/04_Test_Plan.md` | T6 — test cases, results, defects |
 | `docs/05_Traceability.md` | T6 — acceptance criteria → test → result |
 | `docs/06_Launch.md` | T8 — deployment procedure and release record |
+| `docs/07_Submission_Checklist.md` | What to submit and what is still pending |
 | `docs/ai/AI_LOG.md` | AI-use record: prompts, outputs, problems, verification |
 
 `public/` is generated output. Do not edit it by hand — change
