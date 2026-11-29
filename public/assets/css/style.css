@@ -16,7 +16,7 @@
 
   --text: #ece7f2;
   --text-muted: #a49cae;
-  --text-dim: #7d7588;
+  --text-dim: #948ca3;
 
   --accent: #e0a86a;
   --accent-strong: #f4c893;
@@ -1012,12 +1012,32 @@ ol {
   }
 }
 
-@media (max-width: 1024px) {
-  .nav-toggle {
-    display: inline-flex;
+@media (max-width: 1180px) {
+  /* Without JavaScript the navigation stays visible as a plain list,
+     so every page remains reachable; the drawer is a JS enhancement. */
+  .header-inner {
+    position: relative;
+    flex-wrap: wrap;
+    row-gap: 0;
   }
 
   .nav {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 2px;
+    padding: 4px 0 12px;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .js .nav-toggle {
+    display: inline-flex;
+  }
+
+  .js .nav {
     position: absolute;
     top: var(--header-h);
     right: 0;
@@ -1034,7 +1054,7 @@ ol {
     box-shadow: 0 24px 40px -30px #000;
   }
 
-  .nav.is-open {
+  .js .nav.is-open {
     display: flex;
   }
 
@@ -1055,10 +1075,6 @@ ol {
     padding: 12px 0 0;
     border-top: 1px solid var(--border);
     border-left: 0;
-  }
-
-  .header-inner {
-    position: relative;
   }
 }
 

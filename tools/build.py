@@ -76,6 +76,7 @@ def render_head(
   <meta name="description" content="{esc(description)}">
   <meta name="author" content="{esc(lang["meta_name"])}">
   <meta name="color-scheme" content="dark">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="canonical" href="{canonical}">
 {alternates}
     <link rel="alternate" hreflang="x-default" href="https://{domain}/">
@@ -110,12 +111,13 @@ def render_header(lang: dict, page: str, langs: list[dict]) -> str:
     return f"""  <a class="skip-link" href="#main">{esc(ui["skip"])}</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="{esc(lang["meta_name"])} — {esc(ui["nav"]["home"])}">
+      <a class="brand" href="index.html">
         <span class="brand-mark" aria-hidden="true">{esc(lang["initials"])}</span>
         <span class="brand-text">
           <span class="brand-name">{esc(lang["meta_name"])}</span>
           <span class="brand-sub">KBTU · {esc(lang["brand_sub"])}</span>
         </span>
+        <span class="visually-hidden">— {esc(ui["nav"]["home"])}</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"
               aria-label="{esc(ui["menu"])}" data-nav-toggle>
@@ -198,7 +200,7 @@ def page_home(lang: dict) -> str:
     for card in data["cards"]:
         cards.append(
             f"""        <article class="card">
-          <h3 class="card-title">{esc(card["title"])}</h3>
+          <h2 class="card-title">{esc(card["title"])}</h2>
           <p class="card-text">{esc(card["text"])}</p>
           <a class="card-link" href="{FILE_NAMES[card["link"]]}">{esc(card["link_label"])}<span aria-hidden="true"> →</span></a>
         </article>"""
@@ -255,7 +257,7 @@ def page_education(lang: dict) -> str:
           <span class="timeline-index" aria-hidden="true">{index:02d}</span>
           <div class="timeline-body">
             <p class="timeline-period">{esc(item["period"])}</p>
-            <h3 class="timeline-title">{esc(item["title"])}</h3>
+            <h2 class="timeline-title">{esc(item["title"])}</h2>
             <p class="timeline-place">{esc(item["place"])}</p>
             <p class="timeline-text">{esc(item["text"])}</p>
           </div>
@@ -512,7 +514,10 @@ def render_json_ld(meta: dict) -> str:
             "@type": "CollegeOrUniversity",
             "name": "Kazakh-British Technical University",
         },
-        "sameAs": [f"https://t.me/{meta['telegram']}"],
+        "sameAs": [
+            f"https://t.me/{meta['telegram']}",
+            meta["repo"],
+        ],
     }
     return (
         '  <script type="application/ld+json">\n'

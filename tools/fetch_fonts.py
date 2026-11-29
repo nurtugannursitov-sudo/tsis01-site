@@ -27,10 +27,12 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 )
 
-# family query, local slug, weights to keep
+# Google Fonts answers a multi-weight request with a single variable file
+# (the same bytes for every weight), so each weight is requested on its own
+# to get a real static instance. family query, local slug, weights to keep.
 FAMILIES = [
-    ("Cormorant+Garamond:wght@600", "cormorant", {"600"}),
-    ("Inter:wght@400;500;600", "inter", {"400", "500", "600"}),
+    ("Cormorant+Garamond", "cormorant", ["600"]),
+    ("Inter", "inter", ["400", "500", "600"]),
 ]
 # Kazakh letters (ә, ғ, қ, ң, ө, ү, һ) live in the cyrillic-ext range,
 # so both Cyrillic subsets are required.
@@ -50,16 +52,16 @@ def main() -> int:
 
     blocks: list[str] = []
     for family, slug, weights in FAMILIES:
-        url = f"https://fonts.googleapis.com/css2?family={family}&display=swap"
-        css = fetch(url).decode("utf-8")
-        for subset, block in re.findall(r"/\* ([a-z-]+) \*/\s*(@font-face \{[^}]*\})", css):
-            weight = re.search(r"font-weight: (\d+)", block).group(1)
-            if subset not in SUBSETS or weight not in weights:
-                continue
-            source = re.search(r"url\((https://[^)]+)\)", block).group(1)
-            name = f"{slug}-{weight}-{subset}.woff2"
-            (FONT_DIR / name).write_bytes(fetch(source))
-            blocks.append(block.replace(source, f"../fonts/{name}"))
+        for weight in weights:
+            url = f"https://fonts.googleapis.com/css2?family={family}:wght@{weight}&display=swap"
+            css = fetch(url).decode("utf-8")
+            for subset, block in re.findall(r"/\* ([a-z-]+) \*/\s*(@font-face \{[^}]*\})", css):
+                if subset not in SUBSETS:
+                    continue
+                source = re.search(r"url\((https://[^)]+)\)", block).group(1)
+                name = f"{slug}-{weight}-{subset}.woff2"
+                (FONT_DIR / name).write_bytes(fetch(source))
+                blocks.append(block.replace(source, f"../fonts/{name}"))
 
     CSS_FILE.write_text("\n".join(blocks) + "\n", encoding="utf-8")
     files = sorted(FONT_DIR.glob("*.woff2"))
