@@ -39,7 +39,8 @@ real URL and date.
 3. Delete the default `htdocs/index2.html` placeholder.
 4. Upload the **contents** of `public/` into `htdocs/` (not the `public`
    folder itself): `index.html`, `404.html`, `kz/`, `ru/`, `en/`, `assets/`,
-   `sitemap.xml`, `robots.txt`.
+   `sitemap.xml`, `robots.txt` and the hidden **`.htaccess`** (it enables
+   UTF-8, the custom 404 page, compression and cache headers).
 5. Enable the free SSL certificate and wait for it to become active.
 6. Force HTTPS (control panel option or `.htaccess` redirect) so that the
    canonical URL and the `hreflang` targets are the HTTPS ones.

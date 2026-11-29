@@ -70,6 +70,7 @@ assets/js/main.js      mobile navigation, language memory, gateway redirect
 assets/img/            favicon and avatar (SVG, no photos)
 index.html             language gateway
 404.html               custom error page
+.htaccess              Apache config: UTF-8, custom 404, compression, caching
 robots.txt sitemap.xml
 ```
 
