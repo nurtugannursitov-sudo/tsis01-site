@@ -204,15 +204,25 @@ Iteration 1 = foundation and content; Iteration 2 = quality, metadata and launch
 | 11 | Accessibility pass (skip link, focus, contrast) | NFR-01 | M | 2 | Done (Lighthouse 1.00 × 15) |
 | 12 | Custom 404 page | NFR-09 | C | 2 | Done |
 | 13 | Course list and achievements | FR-04, FR-06 | — | — | Dropped by the author; learning portfolio covered by the Portfolio page |
-| 14 | Automated + manual testing (≥ 12 tests) | T6 | M | 2 | 20 tests defined: 18 PASS, 2 partial/pending (TC-17 Firefox/Safari; TC-18 second person) |
-| 15 | Deploy to InfinityFree, HTTPS check | FR-11 | M | 2 | Done 29 November 2026 — <https://25b031441.freedev.app/> (TC-19, TC-20) |
+| 14 | Automated + manual testing (≥ 12 tests) | T6 | M | 2 | 19 tests defined: 17 PASS, 2 partial (TC-17 Firefox/Safari; TC-18 real device passed, no second person) |
+| 15 | Deploy to InfinityFree, HTTPS check | FR-11 | M | 2 | Done 29 November 2026 — <https://25b031441.freedev.app/> (TC-19, TC-18) |
 | 16 | Reflection and submission package | T8 | M | 2 | Reflection written (`docs/06_Launch.md` §6); PDF exports remain |
 
 ## 10. Changes after supervision checkpoints
 
 | Checkpoint | Date | What changed |
 |---|---|---|
-| #1 Requirements approval | _pending_ | _to be recorded after the meeting_ |
+| #1 Requirements approval | not held | Self-review instead. The baseline was written from the brief; the scope was then trimmed on the author's decision — the invented course list and achievements block were removed and the learning-portfolio requirement was mapped to the Portfolio page (assumption A-01, backlog item 13) |
+| #2 Design approval | not held | Self-review instead. Sitemap, desktop/mobile wireframes and the two Mermaid diagrams were produced before coding; path-based language trees were chosen over a cookie/JS dictionary (decision D-02), which later fixed the shareable-URL and `hreflang` requirements |
+| #3 Prototype review | not held | Self-review instead. The first build was opened locally and then uploaded; the nested `public/` folder upload was found and corrected in the file manager, and the custom 404 page was added after checking an unknown URL |
+| #4 Quality review | not held | Self-review instead. Lighthouse ran on all 15 pages; its findings and the manual audit produced defects D-01 … D-08 (accessible name, heading order, contrast token, real font weights, no-JS navigation, placeholder URL, iteration-1 visual issues, intermediate-width overflow). All were fixed and re-tested |
+| #5 Launch review | not held | Self-review instead. The site went live over HTTPS on 29 November; the review of the deployed site found the gateway flash, which was fixed on 30 November (E17), and produced the live checks, the screenshots and the compliance matrix |
+
+The assignment expects recorded feedback from five supervision checkpoints. No
+checkpoint meetings were held, so the table states that plainly and records what
+changed at each stage through self-review instead of inventing dates or
+comments. If a meeting does take place before 06.12.2026, its date and outcome
+belong in this table.
 
 ## 11. Traceability seed
 

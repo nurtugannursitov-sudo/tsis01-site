@@ -51,7 +51,7 @@ proves it and the result. Test IDs refer to `docs/04_Test_Plan.md`.
 | NFR | Requirement | Evidence | Status |
 |---|---|---|---|
 | NFR-01 | WCAG 2.1 AA targets | Skip link, landmarks, one `h1`, focus styles, contrast 16.25/7.00/5.77/8.80; Lighthouse accessibility 1.00 × 15 pages | MET |
-| NFR-02 | Responsive 320–1920 px | 45 measurements at 360/768/1280, no overflow; the author's own phone check (TC-20) | MET |
+| NFR-02 | Responsive 320–1920 px | 45 measurements at 360/768/1280, no overflow; a 390 px live render (`docs/evidence/07-mobile-390.png`) and the author's phone (TC-18) | MET |
 | NFR-03 | No third-party requests, ≤ 600 KB first page | 1 host only; 145 KB cold load of the English home page | MET |
 | NFR-04 | One content source, no duplicated strings, tokens in CSS | `content/content.json` + generator; `:root` tokens | MET |
 | NFR-05 | HTTPS, no cookies/analytics, no secrets, `rel="noopener"` | Live HTTPS certificate, privacy statement, resource list, repository scan | MET (HTTP→HTTPS redirect is a panel setting, still open) |
@@ -81,7 +81,7 @@ proves it and the result. Test IDs refer to `docs/04_Test_Plan.md`.
 | Acceptance criteria | 16 | 16 | 0 |
 | Functional requirements | 12 | 12 | 0 |
 | Non-functional requirements | 10 | 8 | 2 (HTTP→HTTPS redirect; Firefox/Safari) |
-| Test cases | 20 | 18 | 2 (TC-17 partial: no Firefox/Safari; TC-18 not conducted: no second person) |
+| Test cases | 19 | 17 | 2 (TC-17 partial: no Firefox/Safari; TC-18 partial: real device passed, no second person) |
 
 No requirement is silently unmet: everything that is not yet verified is
 listed with its blocker in `docs/04_Test_Plan.md` §8.

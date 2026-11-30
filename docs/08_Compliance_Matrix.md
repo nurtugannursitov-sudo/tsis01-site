@@ -15,7 +15,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 
 | Requirement | Status | Evidence / reason |
 |---|---|---|
-| Kazakh, Russian and English, fully functional on desktop and mobile | MET | Three path trees (`kz/`, `ru/`, `en/`), 15 content pages, switcher in the header of every page; TC-05 (45 width measurements), TC-20 (real phone) |
+| Kazakh, Russian and English, fully functional on desktop and mobile | MET | Three path trees (`kz/`, `ru/`, `en/`), 15 content pages, switcher in the header of every page; TC-05 (45 width measurements), TC-18 (real phone) |
 | Extra languages (Japanese, Chinese, French, Turkish, Italian) are encouraged, not required | N/A | Not implemented by choice; the content model in `content/content.json` accepts a fourth language without code changes (`docs/01_Requirements.md` A-01) |
 | Native-language option for students whose language is neither Kazakh nor Russian | N/A | The author's languages are Kazakh and Russian; both are required and both are present |
 | Work is individual; the author is responsible for every claim and line of code | MET | Single-author Git history; `docs/ai/AI_LOG.md` records what the assistant produced and what was verified by hand |
@@ -39,7 +39,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | ≥ 6 user stories with Given/When/Then acceptance criteria and stable IDs | MET | 8 stories, 16 criteria AC-01 … AC-15 (AC-07a) (`docs/01_Requirements.md` §8) |
 | Small prioritised backlog | MET | 16 items with M/S/C priority and status (`docs/01_Requirements.md` §9) |
 | At least two iterations | MET | Iteration 1 (foundation and content) and iteration 2 (quality, metadata, launch) in the backlog table; D-07 records the iteration-1 fixes |
-| Record what changed after each supervision checkpoint | **OPEN** | Table exists (`docs/01_Requirements.md` §10) but the entries are `pending` — they need the real dates/decisions from the checkpoints |
+| Record what changed after each supervision checkpoint | MET (adapted) | `docs/01_Requirements.md` §10: no checkpoint meeting was held, so each of #1–#5 is recorded as "not held — self-review" with what changed at that stage |
 
 ---
 
@@ -106,7 +106,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | Traceability table mapping every acceptance criterion to a test and its result | MET | `docs/05_Traceability.md` §1 (16/16 criteria), §2 (12 FR), §3 (10 NFR) |
 | ≥ 12 executed tests: navigation, three-language switching, responsive layouts, links, forms, accessibility, browser compatibility, error handling, deployed site | MET | 20 tests in `docs/04_Test_Plan.md` §5; all named areas covered (forms are N/A, documented) |
 | Automated checks where suitable | MET | `tools/check_links.py` (every build), scripted Chromium measurements, Lighthouse on 15 pages |
-| Manual user testing with at least one other person | **NOT CONDUCTED** | No second person was available. The author tested the live site on his own phone (TC-20, PASS) and reports no issues; the gap is disclosed in `docs/04_Test_Plan.md` §8 and `docs/06_Launch.md` §7, not recorded as a pass |
+| Manual user testing with at least one other person | **PARTIAL** | The author opened the live site on his own phone and found no issues (TC-18, real-device part PASS). No second person was available, so the "another person" part is disclosed in `docs/04_Test_Plan.md` §8 and `docs/06_Launch.md` §7 instead of being claimed |
 | Record evidence, defects and corrections | MET | 8 defects D-01 … D-08 with fix and re-test; Lighthouse table; responsive matrix |
 | Security and dependability: HTTPS, input validation, secret handling, authentication if used, graceful failure, backup | MET | `docs/04_Test_Plan.md` §7; HTTPS live, no input, no secrets, no auth by design, 404 + no-JS fallback + `try/catch`, Git history + tag |
 
@@ -170,7 +170,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | Criterion | Status | Evidence |
 |---|---|---|
 | Public website opens over HTTPS with no broken essential links or missing assets | MET | TC-19: 15/15 pages, 12 fonts, 0 console errors, custom 404 served |
-| KZ/RU/EN content complete, consistent and usable on desktop and mobile | MET | Parity by build; TC-05; TC-19; TC-20 |
+| KZ/RU/EN content complete, consistent and usable on desktop and mobile | MET | Parity by build; TC-05; TC-18; TC-19 |
 | Evidence traces requirements through design, code, tests, review and deployment | MET | `docs/05_Traceability.md` and this matrix |
 | The student can explain the code, architecture, AI decisions, security choices and limitations | MET (prepared) | `docs/03_Design.md`, `docs/06_Launch.md` §7, `docs/ai/AI_LOG.md` — the demo talk track is in `docs/07_Submission_Checklist.md` |
 | A website without verifiable engineering evidence is incomplete | MET | This matrix exists precisely to keep that promise |
@@ -181,26 +181,25 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 
 | Checkpoint | Status | Note |
 |---|---|---|
-| #1 Requirements approval | **OPEN** | `docs/01_Requirements.md` §10 waits for the real date and feedback |
-| #2 Design approval | **OPEN** | Design is complete (`docs/03_Design.md`); feedback not recorded |
-| #3 Prototype review | **OPEN** | Prototype was deployed on 29 November; feedback not recorded |
-| #4 Quality review | **OPEN** | Tests and the agentic review are complete; feedback not recorded |
-| #5 Launch review | **OPEN** | Launch evidence is complete; the review itself is the defence |
+| #1 Requirements approval | NOT HELD | Self-review; scope trimmed and baseline written (`docs/01_Requirements.md` §10) |
+| #2 Design approval | NOT HELD | Self-review; sitemap, wireframes, diagrams and decisions D-01…D-05 (`docs/01_Requirements.md` §10) |
+| #3 Prototype review | NOT HELD | Self-review; local build, upload fix, custom 404 (`docs/01_Requirements.md` §10) |
+| #4 Quality review | NOT HELD | Self-review; Lighthouse, defects D-01…D-08, re-tests (`docs/01_Requirements.md` §10) |
+| #5 Launch review | NOT HELD | Self-review; live HTTPS site, gateway fix, screenshots (`docs/01_Requirements.md` §10) |
 
-The four `OPEN` rows are the same gap: the checkpoint table needs the dates and
-the decisions that came out of the supervision meetings. If a checkpoint was
-not held, the honest entry is "not held — self-review instead", which is also
-acceptable evidence of process awareness.
+No checkpoint meeting was held. The honest entry is "not held — self-review
+instead", which is what `docs/01_Requirements.md` §10 records, together with
+what changed at each stage. If a meeting happens before 06.12.2026, add its
+date and outcome there and here.
 
 ---
 
 ## 14. Open items, in priority order
 
-1. **TC-18 — one other person on a phone** — **not conducted**: no second
-   person was available. The author's own phone check is TC-20 (PASS), and the
-   gap is disclosed rather than marked as a pass. If anyone is available before
-   06.12.2026, the five-task script in `docs/04_Test_Plan.md` §8 takes two
-   minutes.
+1. **TC-18 — "another person" part** — the real-device part passed on the
+   author's phone; no second person was available for the remaining part. If
+   anyone is free before 06.12.2026, the five-task script in
+   `docs/04_Test_Plan.md` §8 takes two minutes.
 2. **`03_AI_Evidence.pdf`** — paste ≥ 6 full request/response pairs from the
    OpenCode session next to E01–E18 and add the evaluation.
 3. **`01_Report.pdf`** — assemble `docs/00`–`docs/08` into the required order
@@ -208,8 +207,8 @@ acceptable evidence of process awareness.
    launch, reflection).
 4. **HTTP→HTTPS redirect** — switch on "force HTTPS" in the InfinityFree panel,
    then re-run check 10 in `docs/06_Launch.md`.
-5. **Checkpoint entries** — fill `docs/01_Requirements.md` §10 with the real
-   dates or mark them as not held.
+5. **Checkpoint entries** — recorded as "not held — self-review" in
+   `docs/01_Requirements.md` §10; update only if a meeting actually happens.
 
-Items 4 and 5 are a hosting setting and paperwork; items 1–3 are the remaining
-work before 06.12.2026 23:59:59.
+Items 4 and 5 are a hosting setting and a table that is already filled; items
+1–3 are the remaining work before 06.12.2026 23:59:59.

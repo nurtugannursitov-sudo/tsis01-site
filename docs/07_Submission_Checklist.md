@@ -72,12 +72,11 @@ required by the assignment.
 - [ ] Run the remaining post-deployment checks in `docs/06_Launch.md` §4 (item 10).
 - [x] Capture the T8 screenshots (gateway, desktop pages, phone-width render,
       404) into `docs/evidence/`; listed in `docs/06_Launch.md` §5.
-- [ ] Ask one other person to use the site on their phone (TC-18) — **not
-      conducted**, no second person available. The author's own phone check is
-      recorded as TC-20 (PASS). If someone is available before 06.12, run the
-      five-task script in `docs/04_Test_Plan.md` §8.
-- [ ] Fill the supervision checkpoint table in `docs/01_Requirements.md` §10
-      (dates and what changed, or "not held — self-review").
+- [ ] Run the "another person" part of TC-18 if someone is available before
+      06.12 — the real-device part already passed on the author's phone.
+      Five tasks, two minutes; record the result in `docs/04_Test_Plan.md`.
+- [x] Fill the supervision checkpoint table in `docs/01_Requirements.md` §10
+      (recorded as "not held — self-review", with what changed at each stage).
 - [ ] Finalise the reflection (400–600 words) and export `01_Report.pdf`.
 - [ ] Export `03_AI_Evidence.pdf` with the full answers.
 - [x] Update `04_Demo.txt` with the real URL, commit ID and date.
@@ -89,5 +88,5 @@ required by the assignment.
 ## Current state in one line
 
 The site is **live over HTTPS**, all automated and live checks pass, and the
-documentation is complete; **the second-person test (not conducted), the
-HTTP→HTTPS redirect and the two PDF exports** are the only remaining items.
+documentation is complete; **the second-person part of TC-18, the HTTP→HTTPS
+redirect and the two PDF exports** are the only remaining items.

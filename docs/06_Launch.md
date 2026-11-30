@@ -54,7 +54,7 @@
 | 3 | Language switch keeps the current page | same page in the other language | **PASS** — `/ru/education.html` → `/en/education.html`, `lang="en"`, `localStorage["tsis.lang"]="en"` |
 | 4 | Kazakh letters render correctly | ә, ғ, қ, ң, ө, ү, һ, і without boxes | **PASS** — 12 font faces loaded, `lang="kk"` pages render |
 | 5 | All 5 pages × 3 languages load with CSS, JS, fonts, favicon | no 404 in the network panel | **PASS** — 15/15 pages, 0 broken images, 12 fonts |
-| 6 | Mobile layout on a narrow screen | no horizontal scroll, drawer works | **PASS** — drawer opened on the live site; the author's own phone check (TC-20) passed; a 390 px render of two live pages is in `docs/evidence/07-mobile-390.png` (`scrollWidth` ≤ 390, drawer button visible) |
+| 6 | Mobile layout on a narrow screen | no horizontal scroll, drawer works | **PASS** — the author opened the live site on his phone and the drawer, pages and language links work (TC-18); a 390 px render of two live pages is in `docs/evidence/07-mobile-390.png` (`scrollWidth` ≤ 390, drawer button visible) |
 | 7 | Unknown URL shows the custom 404 page | 404 with three language links | **PASS** — `/does-not-exist-123` → title "404 — Page not found", 3 links (`docs/evidence/06-404.png`) |
 | 8 | E-mail and Telegram links work | `mailto:` / new tab | **PASS** — correct `href`, `rel="me noopener"` (not clicked to avoid opening external apps) |
 | 9 | No console errors | 0 errors | **PASS** — 0 on all 15 pages |
@@ -136,7 +136,8 @@ pending and is recorded as pending, not as done.
 | Item | Impact | Action |
 |---|---|---|
 | HTTP is not redirected to HTTPS | A visitor can use an insecure URL | Enable "force HTTPS" in the hosting panel, or add the rewrite rule below and re-test |
-| Manual test with a second person | Assignment T6 requires it | Not conducted: no second person was available. The author tested the live site on his own phone (TC-20, PASS) and reports no issues; the gap is disclosed instead of being recorded as a pass |
+| Manual test with a second person | Assignment T6 asks for one other person | The real-device test passed on the author's phone (TC-18); no second person was available, so the "another person" part is disclosed as uncovered instead of being claimed |
+| No supervision checkpoint meetings | T1 asks for changes after each checkpoint | Recorded as "not held — self-review" in `docs/01_Requirements.md` §10, with what changed at every stage |
 | Firefox and Safari not tested | NFR-07 partially verified | Smoke test in Firefox before submission |
 | InfinityFree anti-bot challenge | Automated crawlers may be challenged | Hosting behaviour, outside the project's control; sitemap and robots are still served |
 | No custom domain | Not required by the assignment | Not planned |

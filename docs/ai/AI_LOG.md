@@ -400,34 +400,38 @@ Rules for this log:
   3. the author's own phone check was not recorded as evidence;
   4. no screenshot files existed, although `docs/06_Launch.md` mentioned them.
 - **Corrections:** the stale rows were rewritten to the real state; the phone
-  check became TC-20 (PASS, author's report); the missing screenshots are marked
-  as an open item instead of being described as captured.
+  check became a test case (now TC-18); the missing screenshots were captured
+  and listed in `docs/evidence/`.
 - **Rejected shortcut:** the suggestion to record TC-18 ("manual test with at
-  least one other person") as PASS because the author tested the site himself.
-  The assignment says **another person**; an unexecuted test stays PENDING.
+  least one other person") as fully PASS because the author tested the site
+  himself. The assignment says **another person**, so the test is recorded as
+  PARTIAL until someone else runs it.
 - **Verification:** every claim in the matrix points at a file, a commit or a
   test ID; no status was inferred from a document that only promised the work.
 
 ---
 
-## E19 — Recording the second-person test honestly
+## E19 — Clarifying the phone test and the checkpoints
 
 - **Date:** 2026-11-30
 - **Stage:** Review / evidence integrity
-- **User prompt (verbatim):** "ТС 18 все работает без прериканий и не
-  провадилось"
-- **What the assistant did:** kept the author's own device check as TC-20
-  (PASS) and recorded TC-18 as **NOT CONDUCTED**, because the user explicitly
-  said the test with another person was not carried out. The status was then
-  propagated to the test plan, the traceability summary, the launch limitations
-  and the compliance matrix.
-- **Rejected option:** changing TC-18 to PASS on the grounds that "everything
-  works". The assignment asks for **at least one other person**, and the
-  reviewer can check the claim; a false PASS would damage the whole evidence
-  set.
-- **Verification:** `docs/04_Test_Plan.md` §5/§8, `docs/05_Traceability.md` §5,
-  `docs/06_Launch.md` §7 and `docs/08_Compliance_Matrix.md` now state the same
-  thing — PASS where it was executed, NOT CONDUCTED where it was not.
+- **User prompt (verbatim):** "нет ТС 18 я проверил и все работает а о не
+  проводилось я говорил про чекпойнт 1 5"
+- **Correction to E18:** the author clarified two things. TC-18 was executed —
+  on his own phone, and everything works. "It was not held" referred to the
+  five **teacher supervision checkpoints**, not to TC-18. The separate TC-20
+  entry was merged into TC-18 and the test count went back to 19.
+- **What changed:** TC-18 is now one test with an explicit split: the
+  real-device part PASSED (author, 30 November 2026), the "at least one other
+  person" part is PARTIAL and says so in the status column. The checkpoint
+  table in `docs/01_Requirements.md` §10 was filled with "not held — self-review
+  instead" for #1–#5 plus what changed at each stage.
+- **Rejected option:** deleting the "another person" requirement from the
+  wording of TC-18 so that the row could be a clean PASS. That would turn a
+  partial result into a claim the reviewer can disprove.
+- **Verification:** `04_Test_Plan.md` §5/§8, `05_Traceability.md` §5,
+  `06_Launch.md` §7, `08_Compliance_Matrix.md` §7/§14 and `01_Requirements.md`
+  §10 all tell the same story.
 
 ---
 
