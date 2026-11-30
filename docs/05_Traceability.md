@@ -34,7 +34,7 @@ proves it and the result. Test IDs refer to `docs/04_Test_Plan.md`.
 | FR | Requirement | Implemented by | Verified by | Status |
 |---|---|---|---|---|
 | FR-01 | Language switcher on every page, same page in the chosen language | `render_header`, `href_for` | TC-03, TC-04 | MET |
-| FR-02 | Chosen language remembered at the site root | `main.js: initLanguageMemory`, `initGateway` | TC-13 | MET |
+| FR-02 | Chosen language remembered at the site root | Inline gateway script in `render_gateway` + `main.js: initLanguageMemory` | TC-13 | MET |
 | FR-03 | Home shows name, role, intro, links to Portfolio and Contact | `page_home` | TC-03 | MET |
 | FR-04 | Education shows KBTU, major, school No. 83, region, start year 2025 | `page_education` | AC-05, AC-06 | MET |
 | FR-05 | Portfolio lists projects with descriptions, technologies and a skills list | `page_portfolio` | AC-07 | MET |
@@ -51,7 +51,7 @@ proves it and the result. Test IDs refer to `docs/04_Test_Plan.md`.
 | NFR | Requirement | Evidence | Status |
 |---|---|---|---|
 | NFR-01 | WCAG 2.1 AA targets | Skip link, landmarks, one `h1`, focus styles, contrast 16.25/7.00/5.77/8.80; Lighthouse accessibility 1.00 × 15 pages | MET |
-| NFR-02 | Responsive 320–1920 px | 45 measurements at 360/768/1280, no overflow | MET |
+| NFR-02 | Responsive 320–1920 px | 45 measurements at 360/768/1280, no overflow; the author's own phone check (TC-20) | MET |
 | NFR-03 | No third-party requests, ≤ 600 KB first page | 1 host only; 145 KB cold load of the English home page | MET |
 | NFR-04 | One content source, no duplicated strings, tokens in CSS | `content/content.json` + generator; `:root` tokens | MET |
 | NFR-05 | HTTPS, no cookies/analytics, no secrets, `rel="noopener"` | Live HTTPS certificate, privacy statement, resource list, repository scan | MET (HTTP→HTTPS redirect is a panel setting, still open) |
@@ -81,7 +81,7 @@ proves it and the result. Test IDs refer to `docs/04_Test_Plan.md`.
 | Acceptance criteria | 16 | 16 | 0 |
 | Functional requirements | 12 | 12 | 0 |
 | Non-functional requirements | 10 | 8 | 2 (HTTP→HTTPS redirect; Firefox/Safari) |
-| Test cases | 19 | 17 | 2 (TC-17, TC-18) |
+| Test cases | 20 | 18 | 2 (TC-17, TC-18) |
 
 No requirement is silently unmet: everything that is not yet verified is
 listed with its blocker in `docs/04_Test_Plan.md` §8.

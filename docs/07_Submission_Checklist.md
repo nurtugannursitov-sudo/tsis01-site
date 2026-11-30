@@ -21,10 +21,11 @@ reflection.
 | Design, sitemap, wireframes, diagrams | `docs/03_Design.md` (Mermaid source, editable) | ready |
 | Test plan, results, defects | `docs/04_Test_Plan.md` | ready (2 tests pending) |
 | Traceability | `docs/05_Traceability.md` | ready |
-| Launch evidence | `docs/06_Launch.md` | **blocked** — needs a real URL |
-| Reflection (400–600 words) | `docs/06_Launch.md` §6 | draft, finalise after launch |
+| Requirement-to-evidence audit | `docs/08_Compliance_Matrix.md` | ready |
+| Launch evidence | `docs/06_Launch.md` | ready (live); screenshots in `docs/evidence/` |
+| Reflection (400–600 words) | `docs/06_Launch.md` §6 | ready (544 words) |
 
-**To produce the PDF:** open the six documents in any editor that exports PDF
+**To produce the PDF:** open the seven documents in any editor that exports PDF
 (Word, Google Docs, Typora) in the order above, or print the repository's
 Markdown preview to PDF. The Mermaid blocks render in GitHub, GitLab, Obsidian,
 Typora and VS Code (Mermaid extension); they are the editable diagram sources
@@ -41,7 +42,7 @@ required by the assignment.
 
 ## 3. `03_AI_Evidence.pdf`
 
-- Source: `docs/ai/AI_LOG.md` — 15 exchanges (E01–E15), each with the exact
+- Source: `docs/ai/AI_LOG.md` — 18 exchanges (E01–E18), each with the exact
   user prompt, what the assistant produced, what was wrong, how it was
   verified.
 - It also contains the Task 7 review table (accepted / corrected / rejected
@@ -69,8 +70,13 @@ required by the assignment.
 - [x] Enable HTTPS and open the live site.
 - [ ] Enable the HTTP→HTTPS redirect (panel setting) and re-test.
 - [ ] Run the remaining post-deployment checks in `docs/06_Launch.md` §4 (item 10).
+- [x] Capture the T8 screenshots (gateway, desktop pages, phone-width render,
+      404) into `docs/evidence/`; listed in `docs/06_Launch.md` §5.
 - [ ] Ask one other person to use the site on their phone (TC-18); record what
-      they found and fix anything blocking.
+      they found and fix anything blocking. The author's own phone check is
+      already recorded as TC-20 (PASS).
+- [ ] Fill the supervision checkpoint table in `docs/01_Requirements.md` §10
+      (dates and what changed, or "not held — self-review").
 - [ ] Finalise the reflection (400–600 words) and export `01_Report.pdf`.
 - [ ] Export `03_AI_Evidence.pdf` with the full answers.
 - [x] Update `04_Demo.txt` with the real URL, commit ID and date.
@@ -82,5 +88,5 @@ required by the assignment.
 ## Current state in one line
 
 The site is **live over HTTPS**, all automated and live checks pass, and the
-documentation is complete; **the second-person test, the HTTP→HTTPS redirect
-and the PDF exports** are the only remaining work.
+documentation is complete; **the second-person test, the T8 screenshots, the
+HTTP→HTTPS redirect and the PDF exports** are the only remaining work.

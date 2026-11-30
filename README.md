@@ -25,6 +25,7 @@ Teacher-Supervised Individual Study #01 for **AI-driven Software Engineering**
 | `docs/05_Traceability.md` | T6 — acceptance criteria → test → result |
 | `docs/06_Launch.md` | T8 — deployment procedure and release record |
 | `docs/07_Submission_Checklist.md` | What to submit and what is still pending |
+| `docs/08_Compliance_Matrix.md` | Every assignment bullet → evidence → status |
 | `docs/ai/AI_LOG.md` | AI-use record: prompts, outputs, problems, verification |
 
 `public/` is generated output. Do not edit it by hand — change
@@ -65,7 +66,7 @@ kz/  ru/  en/          one folder per language, five pages each
 assets/css/style.css   design tokens, layout, responsive rules
 assets/css/fonts.css   self-hosted @font-face declarations
 assets/fonts/          Inter + Cormorant Garamond (woff2, latin/cyrillic subsets)
-assets/js/main.js      mobile navigation, language memory, gateway redirect
+assets/js/main.js      mobile navigation, remembered language choice
 assets/img/            favicon and avatar (SVG, no photos)
 index.html             language gateway
 404.html               custom error page
@@ -79,6 +80,8 @@ Each language has its own URL prefix (`/kz/`, `/ru/`, `/en/`) and a real
 `<html lang>` value. Language switching is a plain link to the same page in
 another language, so it works without JavaScript and preserves the visitor's
 place. `hreflang` alternates and a canonical URL are emitted for every page.
+The gateway redirects in an inline script before the chooser is painted, so a
+returning visitor never sees the language page flash.
 
 ## Deployment (InfinityFree)
 

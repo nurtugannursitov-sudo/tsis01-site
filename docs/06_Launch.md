@@ -54,18 +54,20 @@
 | 3 | Language switch keeps the current page | same page in the other language | **PASS** — `/ru/education.html` → `/en/education.html`, `lang="en"`, `localStorage["tsis.lang"]="en"` |
 | 4 | Kazakh letters render correctly | ә, ғ, қ, ң, ө, ү, һ, і without boxes | **PASS** — 12 font faces loaded, `lang="kk"` pages render |
 | 5 | All 5 pages × 3 languages load with CSS, JS, fonts, favicon | no 404 in the network panel | **PASS** — 15/15 pages, 0 broken images, 12 fonts |
-| 6 | Mobile layout on a narrow screen | no horizontal scroll, drawer works | **PASS** — drawer opened on the live site; 360/768/1280 px verified locally with the same files |
-| 7 | Unknown URL shows the custom 404 page | 404 with three language links | **PASS** — `/does-not-exist-123` → title "404 — Page not found", 3 links |
+| 6 | Mobile layout on a narrow screen | no horizontal scroll, drawer works | **PASS** — drawer opened on the live site; the author's own phone check (TC-20) passed; a 390 px render of two live pages is in `docs/evidence/07-mobile-390.png` (`scrollWidth` ≤ 390, drawer button visible) |
+| 7 | Unknown URL shows the custom 404 page | 404 with three language links | **PASS** — `/does-not-exist-123` → title "404 — Page not found", 3 links (`docs/evidence/06-404.png`) |
 | 8 | E-mail and Telegram links work | `mailto:` / new tab | **PASS** — correct `href`, `rel="me noopener"` (not clicked to avoid opening external apps) |
 | 9 | No console errors | 0 errors | **PASS** — 0 on all 15 pages |
 | 10 | HTTPS is enforced (`http://` redirects) | 301/302 to `https://` | **NOT ENABLED** — `http://` still answers 200; needs the hosting "force HTTPS" setting or a rewrite rule (§7) |
 | 11 | `sitemap.xml` and `robots.txt` reachable | 200, correct domain | **PASS** — both served, sitemap uses the real domain |
+| 12 | Returning visitor is redirected without a flash | stored choice wins, chooser not painted | **PASS** — re-checked live on 30 November: with `tsis.lang=en` the root landed directly on `/en/index.html` (`lang="en"`), and the inline script + `.redirecting` rule are present in the served files |
 
 Root behaviour: opening `/` with an empty storage redirects to the browser's
 language (`/ru/index.html` in the test browser); `/?choose=1` always shows the
 chooser. Since the 2026-11-30 redeploy the redirect runs from a small inline
 script in the gateway's `<head>`, so the chooser is not painted first and no
-flash is visible.
+flash is visible. Re-checked on the live site on 30 November: with
+`localStorage["tsis.lang"]="en"` the root opened `/en/index.html` directly.
 
 ## 5. Release record
 
@@ -76,7 +78,7 @@ flash is visible.
 | Release tag | `v1.0` (points at the release commit above) |
 | Launch date | 2026-11-29; redeployed 2026-11-30 with the gateway fix |
 | Hosting limitations observed | no SSH; the file manager is the only upload path; InfinityFree answers non-browser clients with a JavaScript challenge (`aes.js`), so automated HTTP checks must use a real browser; HTTP is not redirected to HTTPS by default |
-| Screenshots | captured during the live verification (gateway, KZ/RU/EN pages, 404, mobile drawer) |
+| Screenshots | `docs/evidence/` — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in `docs/evidence/README.md` |
 
 ## 6. Reflection
 

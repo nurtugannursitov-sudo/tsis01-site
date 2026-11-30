@@ -204,9 +204,9 @@ Iteration 1 = foundation and content; Iteration 2 = quality, metadata and launch
 | 11 | Accessibility pass (skip link, focus, contrast) | NFR-01 | M | 2 | Done (Lighthouse 1.00 × 15) |
 | 12 | Custom 404 page | NFR-09 | C | 2 | Done |
 | 13 | Course list and achievements | FR-04, FR-06 | — | — | Dropped by the author; learning portfolio covered by the Portfolio page |
-| 14 | Automated + manual testing (≥ 12 tests) | T6 | M | 2 | Automated part done (16/19); manual test with a second person pending |
-| 15 | Deploy to InfinityFree, HTTPS check | FR-11 | M | 2 | Blocked: hosting account not registered |
-| 16 | Reflection and submission package | T8 | M | 2 | Drafted (`docs/06_Launch.md`); final after launch |
+| 14 | Automated + manual testing (≥ 12 tests) | T6 | M | 2 | 20 tests defined: 18 PASS, 2 partial/pending (TC-17 Firefox/Safari; TC-18 second person) |
+| 15 | Deploy to InfinityFree, HTTPS check | FR-11 | M | 2 | Done 29 November 2026 — <https://25b031441.freedev.app/> (TC-19, TC-20) |
+| 16 | Reflection and submission package | T8 | M | 2 | Reflection written (`docs/06_Launch.md` §6); PDF exports remain |
 
 ## 10. Changes after supervision checkpoints
 

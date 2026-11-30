@@ -384,6 +384,32 @@ Rules for this log:
 
 ---
 
+## E18 — Requirement-by-requirement audit before submission
+
+- **Date:** 2026-11-30
+- **Stage:** Review / compliance
+- **User prompt (verbatim):** "давай пройдемся по требованиям к тсис и что мы
+  сделали и я проверил сайт исправно работает на телефоне"
+- **Assistant action:** walked through the 54-slide brief and the four submission
+  items, compared every bullet with the repository, and produced
+  `docs/08_Compliance_Matrix.md` (requirement → evidence → status). The audit
+  found four things that the documents overstated or did not yet contain:
+  1. `docs/04_Test_Plan.md` §7 still said HTTPS was "pending — no hosting yet";
+  2. the backlog in `docs/01_Requirements.md` still showed deployment as
+     "blocked";
+  3. the author's own phone check was not recorded as evidence;
+  4. no screenshot files existed, although `docs/06_Launch.md` mentioned them.
+- **Corrections:** the stale rows were rewritten to the real state; the phone
+  check became TC-20 (PASS, author's report); the missing screenshots are marked
+  as an open item instead of being described as captured.
+- **Rejected shortcut:** the suggestion to record TC-18 ("manual test with at
+  least one other person") as PASS because the author tested the site himself.
+  The assignment says **another person**; an unexecuted test stays PENDING.
+- **Verification:** every claim in the matrix points at a file, a commit or a
+  test ID; no status was inferred from a document that only promised the work.
+
+---
+
 ## Review decisions (Task 7)
 
 | # | Suggestion | Decision | Reason / evidence |
@@ -394,7 +420,7 @@ Rules for this log:
 | 4 | Keep the `aria-label` on the brand link and ignore Lighthouse | **Rejected** | The visible text was not part of the accessible name; the label was removed and the text made explicit instead (E11) |
 | 5 | Switch languages with a cookie and a single page tree | **Rejected** | Breaks shareable URLs and `hreflang`; the path-based trees were kept (D-02) |
 | 6 | Use Bootstrap for speed | **Rejected** | 30–300 KB and a toolchain for five simple pages; plain CSS with tokens was enough (D-04) |
-| 7 | Claim in the README that the site was already deployed | **Corrected** | No hosting account exists; the claim was replaced with a "to be filled after launch" line (E06) |
+| 7 | Claim in the README that the site was already deployed | **Corrected** | At that moment no hosting account existed; the claim became a "to be filled after launch" line and was replaced by the real URL only after the 29 November deployment (E06, E16) |
 | 8 | Keep the three identical Inter files and rely on synthetic bold | **Corrected** | Faux bold is a visible quality defect; each weight is now downloaded separately (E12) |
 
 ---
