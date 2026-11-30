@@ -2,16 +2,20 @@ TSIS #01 — Vibe-Coded Personal Website
 AI-driven Software Engineering, Fall 2026 — Nurtugan Nursetov, 25B031441
 
 PUBLIC URL
-  PENDING — the InfinityFree account has not been registered yet.
-  Planned address: https://25b031441.freedev.app
-  Replace this line with the real HTTPS URL before submission.
+  https://25b031441.freedev.app/
+  HTTPS with a valid certificate, free InfinityFree subdomain, nothing purchased.
+  The root "/" is a language gateway; "/?choose=1" always shows it.
 
 FINAL COMMIT ID
-  PENDING — take it from `git rev-parse HEAD` after the last commit
-  and after the deployment build is uploaded.
+  252448ff2bcd0ed336b34c512ed6c7b5645cc3f8  (short: 252448f)
+  Release tag: v1.0 — the same commit.
+  It is the release commit: all site code and all documentation. The only commit
+  after it records these final values in this file and in docs/06_Launch.md.
 
 LAUNCH DATE
-  PENDING
+  2026-11-29 — first public deployment.
+  2026-11-30 — redeployed with the gateway fix (the language chooser no longer
+  flashes before the automatic redirect).
 
 TEST CREDENTIALS
   None. The site has no authentication, no accounts and no private area,
@@ -21,7 +25,8 @@ LANGUAGES
   Kazakh  — /kz/   (lang="kk")
   Russian — /ru/   (lang="ru")
   English — /en/   (lang="en")
-  The root "/" is a language gateway; "/?choose=1" always shows it.
+  Every page has the switcher; the choice is remembered in localStorage
+  ("tsis.lang") and the next visit to "/" goes straight to that language.
 
 HOW TO VERIFY LOCALLY
   1. py -3 tools/build.py
@@ -30,11 +35,13 @@ HOW TO VERIFY LOCALLY
   4. Open http://127.0.0.1:8123/
 
 KNOWN LIMITATIONS
-  - Not deployed yet: no public HTTPS URL exists at the time of writing.
   - The manual usability test with a second person is still pending
     (docs/04_Test_Plan.md, TC-18).
   - Firefox and Safari were not available on the author's machine;
     Chrome 158 and Edge 158 were used (TC-17).
-  - The subdomain in canonical/hreflang/sitemap is the planned one and
-    must match the subdomain actually assigned by InfinityFree.
+  - HTTP is not redirected to HTTPS yet: the free host answers http:// with 200
+    and the "force HTTPS" option is set in the hosting panel
+    (docs/06_Launch.md, check 10 and §7).
+  - InfinityFree answers non-browser clients with a JavaScript challenge, so
+    automated checks must open the site in a real browser.
   - No contact form by design: e-mail and Telegram only, no server code.

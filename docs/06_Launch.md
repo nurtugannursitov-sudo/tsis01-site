@@ -63,16 +63,18 @@
 
 Root behaviour: opening `/` with an empty storage redirects to the browser's
 language (`/ru/index.html` in the test browser); `/?choose=1` always shows the
-chooser.
+chooser. Since the 2026-11-30 redeploy the redirect runs from a small inline
+script in the gateway's `<head>`, so the chooser is not painted first and no
+flash is visible.
 
 ## 5. Release record
 
 | Field | Value |
 |---|---|
 | Public URL | <https://25b031441.freedev.app/> |
-| Final commit ID | see the `v1.0` tag in the repository (`git rev-parse v1.0`) |
-| Release tag | `v1.0` |
-| Launch date | 2026-11-29 |
+| Final commit ID | `252448ff2bcd0ed336b34c512ed6c7b5645cc3f8` (`252448f`) |
+| Release tag | `v1.0` (points at the release commit above) |
+| Launch date | 2026-11-29; redeployed 2026-11-30 with the gateway fix |
 | Hosting limitations observed | no SSH; the file manager is the only upload path; InfinityFree answers non-browser clients with a JavaScript challenge (`aes.js`), so automated HTTP checks must use a real browser; HTTP is not redirected to HTTPS by default |
 | Screenshots | captured during the live verification (gateway, KZ/RU/EN pages, 404, mobile drawer) |
 

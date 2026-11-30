@@ -54,9 +54,11 @@ required by the assignment.
 ## 4. `04_Demo.txt`
 
 - File: `04_Demo.txt` in the repository root.
-- Public URL, final commit ID and launch date are marked **PENDING** and must
-  be filled in after deployment.
+- Public URL, final commit ID and launch date are filled in: the release commit
+  is `252448f` and the `v1.0` tag points at it.
 - No test credentials are needed: the site has no authentication.
+- After every redeployment, re-upload `index.html`, `assets/js/main.js` and
+  `assets/css/style.css` — the gateway fix lives in those three files.
 
 ---
 
@@ -71,7 +73,7 @@ required by the assignment.
       they found and fix anything blocking.
 - [ ] Finalise the reflection (400–600 words) and export `01_Report.pdf`.
 - [ ] Export `03_AI_Evidence.pdf` with the full answers.
-- [ ] Update `04_Demo.txt` with the real URL, commit ID and date.
+- [x] Update `04_Demo.txt` with the real URL, commit ID and date.
 - [ ] Do **not** include passwords, hosting credentials, e-mail passwords or
       private repository links.
 - [ ] Check the submission format: exactly the four required items, PDF where
