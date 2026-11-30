@@ -81,7 +81,7 @@ proves it and the result. Test IDs refer to `docs/04_Test_Plan.md`.
 | Acceptance criteria | 16 | 16 | 0 |
 | Functional requirements | 12 | 12 | 0 |
 | Non-functional requirements | 10 | 8 | 2 (HTTP→HTTPS redirect; Firefox/Safari) |
-| Test cases | 20 | 18 | 2 (TC-17, TC-18) |
+| Test cases | 20 | 18 | 2 (TC-17 partial: no Firefox/Safari; TC-18 not conducted: no second person) |
 
 No requirement is silently unmet: everything that is not yet verified is
 listed with its blocker in `docs/04_Test_Plan.md` §8.

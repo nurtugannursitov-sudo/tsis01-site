@@ -72,9 +72,10 @@ required by the assignment.
 - [ ] Run the remaining post-deployment checks in `docs/06_Launch.md` §4 (item 10).
 - [x] Capture the T8 screenshots (gateway, desktop pages, phone-width render,
       404) into `docs/evidence/`; listed in `docs/06_Launch.md` §5.
-- [ ] Ask one other person to use the site on their phone (TC-18); record what
-      they found and fix anything blocking. The author's own phone check is
-      already recorded as TC-20 (PASS).
+- [ ] Ask one other person to use the site on their phone (TC-18) — **not
+      conducted**, no second person available. The author's own phone check is
+      recorded as TC-20 (PASS). If someone is available before 06.12, run the
+      five-task script in `docs/04_Test_Plan.md` §8.
 - [ ] Fill the supervision checkpoint table in `docs/01_Requirements.md` §10
       (dates and what changed, or "not held — self-review").
 - [ ] Finalise the reflection (400–600 words) and export `01_Report.pdf`.
@@ -88,5 +89,5 @@ required by the assignment.
 ## Current state in one line
 
 The site is **live over HTTPS**, all automated and live checks pass, and the
-documentation is complete; **the second-person test, the T8 screenshots, the
-HTTP→HTTPS redirect and the PDF exports** are the only remaining work.
+documentation is complete; **the second-person test (not conducted), the
+HTTP→HTTPS redirect and the two PDF exports** are the only remaining items.

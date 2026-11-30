@@ -52,13 +52,14 @@ hosting-specific behaviour (HTTPS certificate, 404 handling, compression).
   warnings.
 - **Exit (met):** every automated test passes, Lighthouse accessibility ≥ 0.95
   on all pages, no open severity-1/2 defects.
-- **Exit (not met yet):** manual test with a second person and the
-  post-deployment test pass — both are blocked by external factors (§8).
+- **Exit (not met):** the manual test with a second person was not conducted
+  (§8). The post-deployment pass is complete (`docs/06_Launch.md` §4).
 
 ## 5. Test cases and results
 
-Status: **PASS** = executed with the stated result; **PENDING** = not yet
-executable.
+Status: **PASS** = executed with the stated result; **PARTIAL** = executed with a
+known gap; **PENDING** = planned but not executable in this environment;
+**NOT CONDUCTED** = the test was not performed and the gap is disclosed.
 
 | ID | Area | Covers | What was done | Expected | Actual | Status |
 |---|---|---|---|---|---|---|
@@ -79,7 +80,7 @@ executable.
 | TC-15 | Console and network | NFR-03, NFR-09 | Read the console and resource list on every page | 0 errors, 1 host only | 0 errors, 0 warnings; all requests to the site's own origin | PASS |
 | TC-16 | Performance budget | NFR-03 | Cold load of `/en/index.html` (fresh origin) | ≤ 600 KB transferred | 145 KB total (HTML 7 KB, CSS 27 KB, JS 4 KB, 5 font files) | PASS |
 | TC-17 | Cross-browser | NFR-07 | Chrome and Edge (same Chromium engine) | Identical rendering | Identical rendering, no console errors | PARTIAL — Firefox and Safari not available on this machine |
-| TC-18 | Manual test with another person | T6 (assignment) | A second person uses the site on their own phone and reports issues | No blocking issue found | **Not executed yet** | PENDING |
+| TC-18 | Manual test with another person | T6 (assignment) | A second person uses the site on their own phone and reports issues | No blocking issue found | **Not conducted** — no second person was available before submission; the author re-checked the live site on his own phone and reports that everything works, which is TC-20, not TC-18 | NOT CONDUCTED |
 | TC-19 | Deployed-site checks | T8, FR-11 | Opened the live HTTPS site: gateway, 15 pages, language switch, 404, sitemap, robots, console | Same results over HTTPS | 15/15 pages with correct `lang`/titles, 12 fonts, 0 console errors; 404 and sitemap served; root redirects to the browser language | PASS |
 | TC-20 | Real phone check by the author | T8, AC-10, AC-11, NFR-02 | The author opened the live HTTPS site on his own phone and used the pages and the menu | Readable, navigable, no blocking defect | The author reports the site "works properly on the phone"; pages, menu and language links usable. Reported 30 November 2026 | PASS (author's report) |
 
@@ -151,7 +152,7 @@ No severity-1 (blocking) defect is open.
 
 | Test | Blocker | Plan |
 |---|---|---|
-| TC-18 — manual test with a second person | Requires a human volunteer; the author is alone in this session | One classmate opens the site on a phone, performs five tasks (find education, switch language, open a project, contact, read privacy), notes issues; results and fixes recorded here before submission. TC-20 (the author's own phone check) is already PASS, but the assignment asks for a **different** person |
+| TC-18 — manual test with a second person | No second person was available. The author tested the live site on his own phone (TC-20, PASS) and found no issues. | If a classmate, friend or relative is available before 06.12.2026, one of them opens the site on a phone, performs five tasks (find education, switch language, open a project, contact, read privacy) and the result is recorded here. Otherwise the gap stays disclosed in the report, the launch document and §7 of this plan — the assignment asks for a **different** person, so the author's own check cannot replace it |
 | TC-17 — Firefox / Safari | Not installed on this machine | Optional: repeat the smoke test in Firefox before submission |
 
 TC-19 (deployed-site checks) was executed on 29 November 2026 and passed; the

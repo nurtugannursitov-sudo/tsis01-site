@@ -410,6 +410,27 @@ Rules for this log:
 
 ---
 
+## E19 — Recording the second-person test honestly
+
+- **Date:** 2026-11-30
+- **Stage:** Review / evidence integrity
+- **User prompt (verbatim):** "ТС 18 все работает без прериканий и не
+  провадилось"
+- **What the assistant did:** kept the author's own device check as TC-20
+  (PASS) and recorded TC-18 as **NOT CONDUCTED**, because the user explicitly
+  said the test with another person was not carried out. The status was then
+  propagated to the test plan, the traceability summary, the launch limitations
+  and the compliance matrix.
+- **Rejected option:** changing TC-18 to PASS on the grounds that "everything
+  works". The assignment asks for **at least one other person**, and the
+  reviewer can check the claim; a false PASS would damage the whole evidence
+  set.
+- **Verification:** `docs/04_Test_Plan.md` §5/§8, `docs/05_Traceability.md` §5,
+  `docs/06_Launch.md` §7 and `docs/08_Compliance_Matrix.md` now state the same
+  thing — PASS where it was executed, NOT CONDUCTED where it was not.
+
+---
+
 ## Review decisions (Task 7)
 
 | # | Suggestion | Decision | Reason / evidence |

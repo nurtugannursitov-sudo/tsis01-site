@@ -136,7 +136,7 @@ pending and is recorded as pending, not as done.
 | Item | Impact | Action |
 |---|---|---|
 | HTTP is not redirected to HTTPS | A visitor can use an insecure URL | Enable "force HTTPS" in the hosting panel, or add the rewrite rule below and re-test |
-| Manual test with a second person | Assignment T6 requires it | One classmate uses the site on a phone; findings recorded in `docs/04_Test_Plan.md` |
+| Manual test with a second person | Assignment T6 requires it | Not conducted: no second person was available. The author tested the live site on his own phone (TC-20, PASS) and reports no issues; the gap is disclosed instead of being recorded as a pass |
 | Firefox and Safari not tested | NFR-07 partially verified | Smoke test in Firefox before submission |
 | InfinityFree anti-bot challenge | Automated crawlers may be challenged | Hosting behaviour, outside the project's control; sitemap and robots are still served |
 | No custom domain | Not required by the assignment | Not planned |

@@ -106,7 +106,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | Traceability table mapping every acceptance criterion to a test and its result | MET | `docs/05_Traceability.md` §1 (16/16 criteria), §2 (12 FR), §3 (10 NFR) |
 | ≥ 12 executed tests: navigation, three-language switching, responsive layouts, links, forms, accessibility, browser compatibility, error handling, deployed site | MET | 20 tests in `docs/04_Test_Plan.md` §5; all named areas covered (forms are N/A, documented) |
 | Automated checks where suitable | MET | `tools/check_links.py` (every build), scripted Chromium measurements, Lighthouse on 15 pages |
-| Manual user testing with at least one other person | **OPEN** | TC-18 PENDING — the author tested his own phone (TC-20 PASS), but the assignment requires a different person |
+| Manual user testing with at least one other person | **NOT CONDUCTED** | No second person was available. The author tested the live site on his own phone (TC-20, PASS) and reports no issues; the gap is disclosed in `docs/04_Test_Plan.md` §8 and `docs/06_Launch.md` §7, not recorded as a pass |
 | Record evidence, defects and corrections | MET | 8 defects D-01 … D-08 with fix and re-test; Lighthouse table; responsive matrix |
 | Security and dependability: HTTPS, input validation, secret handling, authentication if used, graceful failure, backup | MET | `docs/04_Test_Plan.md` §7; HTTPS live, no input, no secrets, no auth by design, 404 + no-JS fallback + `try/catch`, Git history + tag |
 
@@ -196,10 +196,11 @@ acceptable evidence of process awareness.
 
 ## 14. Open items, in priority order
 
-1. **TC-18 — one other person on a phone** — a classmate, friend or relative
-   opens the site and performs five tasks; record findings in
-   `docs/04_Test_Plan.md`. *(the only test the assignment explicitly demands;
-   the author's own phone check is already recorded as TC-20)*
+1. **TC-18 — one other person on a phone** — **not conducted**: no second
+   person was available. The author's own phone check is TC-20 (PASS), and the
+   gap is disclosed rather than marked as a pass. If anyone is available before
+   06.12.2026, the five-task script in `docs/04_Test_Plan.md` §8 takes two
+   minutes.
 2. **`03_AI_Evidence.pdf`** — paste ≥ 6 full request/response pairs from the
    OpenCode session next to E01–E18 and add the evaluation.
 3. **`01_Report.pdf`** — assemble `docs/00`–`docs/08` into the required order
