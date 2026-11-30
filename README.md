@@ -4,8 +4,7 @@ A trilingual (Kazakh / Russian / English) personal website built as the
 Teacher-Supervised Individual Study #01 for **AI-driven Software Engineering**
 (Fall 2026, KBTU).
 
-**Live site:** _not deployed yet — InfinityFree account pending; the planned
-address is `https://25b031441.freedev.app`_
+**Live site:** <https://25b031441.freedev.app/> *(InfinityFree, HTTPS)*
 **Author:** Nurtugan Nursetov (Нұрсейтов Нұртуған), student ID 25B031441
 **Stack:** plain HTML5, CSS3, vanilla JavaScript. No frameworks, no runtime dependencies.
 

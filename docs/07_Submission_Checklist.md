@@ -62,16 +62,13 @@ required by the assignment.
 
 ## Before you submit
 
-- [ ] Register the InfinityFree account and the free subdomain.
-- [ ] If the subdomain differs from `25b031441.freedev.app`, update
-      `meta.domain` in `content/content.json`, rebuild and re-upload.
-- [ ] Upload the **contents** of `public/` into `htdocs/`.
-- [ ] Enable HTTPS and force the redirect.
-- [ ] Run the 11 post-deployment checks in `docs/06_Launch.md` §4 and fill in
-      the table.
+- [x] Register the InfinityFree account and the free subdomain.
+- [x] Upload the **contents** of `public/` into `htdocs/` (including `.htaccess`).
+- [x] Enable HTTPS and open the live site.
+- [ ] Enable the HTTP→HTTPS redirect (panel setting) and re-test.
+- [ ] Run the remaining post-deployment checks in `docs/06_Launch.md` §4 (item 10).
 - [ ] Ask one other person to use the site on their phone (TC-18); record what
       they found and fix anything blocking.
-- [ ] Fill in the release record in `docs/06_Launch.md` §5.
 - [ ] Finalise the reflection (400–600 words) and export `01_Report.pdf`.
 - [ ] Export `03_AI_Evidence.pdf` with the full answers.
 - [ ] Update `04_Demo.txt` with the real URL, commit ID and date.
@@ -82,6 +79,6 @@ required by the assignment.
 
 ## Current state in one line
 
-The site, its documentation and all automated evidence are complete and
-verified locally; **deployment, the second-person test and the PDF exports are
-the only remaining work**, and all three need a human or an external account.
+The site is **live over HTTPS**, all automated and live checks pass, and the
+documentation is complete; **the second-person test, the HTTP→HTTPS redirect
+and the PDF exports** are the only remaining work.

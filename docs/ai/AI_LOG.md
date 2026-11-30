@@ -326,6 +326,62 @@ Rules for this log:
 - **Lesson:** testing only the three "official" widths hid a defect. The
   breakpoint itself has to be probed from both sides.
 
+## E16 — Deployment to InfinityFree and live verification
+
+- **Date:** 2026-11-29
+- **Stage:** Launch (T8)
+- **User prompt (verbatim):** a screenshot of the InfinityFree file manager with
+  `htdocs` containing a `public` folder, `index2.html` and the hosting
+  placeholder file, plus the question "что делать дальше?"
+- **Assistant action:** identified that the whole `public` folder had been
+  uploaded instead of its contents, and gave the exact sequence: delete
+  `index2.html` and the placeholder, open `public`, select all, **Move** to
+  `/htdocs`, delete the empty folder, then activate SSL. After the move the
+  assistant opened the live site in a real browser and ran the post-deployment
+  checks.
+- **Problems found on the live server:**
+  1. the site root returned the hosting "Your domain is ready!" page until the
+     files were moved up one level — the screenshot the user sent afterwards
+     was a cached copy of that page;
+  2. InfinityFree answers non-browser clients with a JavaScript challenge
+     (`/aes.js`), so `Invoke-WebRequest` returned the challenge instead of the
+     HTML — automated checks must run in a browser;
+  3. `http://` still answers 200 without a redirect to `https://`.
+- **Verification:** all 15 pages opened over HTTPS with the correct `lang`,
+  unique titles, one `h1`, 12 font faces loaded, no broken images and 0 console
+  errors; the custom 404, `sitemap.xml` and `robots.txt` were served; the root
+  redirected to the browser language (`/ru/index.html`); switching from
+  `/ru/education.html` to `ENG` opened `/en/education.html` with
+  `lang="en"` and stored the choice.
+- **Open items:** the HTTP→HTTPS redirect (hosting setting or an `.htaccess`
+  rule, documented in `docs/06_Launch.md` §7) and the manual test with a second
+  person.
+
+---
+
+## E17 — Removing the flash of the language chooser
+
+- **Date:** 2026-11-30
+- **Stage:** Debugging / UX fix
+- **User prompt (verbatim):** "почему когда я захожу на сайт у меня на секунду
+  выскакивает страница выбора языка но потом оно исчезает и язык выберается
+  автоматический"
+- **Root cause:** the gateway redirect lived in `main.js`, which is loaded with
+  `defer`. The browser therefore painted the chooser first and only then ran
+  the script that read `localStorage` / `navigator.language` and called
+  `location.replace`. The delay was short but visible on a slow connection.
+- **Fix:** the redirect moved to a small inline script in the gateway's
+  `<head>`; it runs before the body is parsed, and it adds a `redirecting`
+  class that keeps the card hidden in case the navigation is delayed. The
+  duplicated logic was removed from `main.js` (and the now-unused
+  `readPreference` helper with it).
+- **Verification:** with `tsis.lang=kz` the root lands on `/kz/index.html`;
+  `/?choose=1` still shows the chooser with the card visible; a browser without
+  a stored choice and with an unrelated language keeps the chooser instead of
+  redirecting to a random language.
+- **Note:** the change must be re-uploaded to the host (`index.html`,
+  `assets/js/main.js`, `assets/css/style.css`).
+
 ---
 
 ## Review decisions (Task 7)
@@ -347,5 +403,4 @@ Rules for this log:
 
 - Manual test with a second person (assignment T6) — requires a human.
 - Firefox / Safari smoke test — not installed on this machine.
-- Deployment to InfinityFree and the post-deployment checks (T8).
-- Final reflection (400–600 words) after the real launch.
+- HTTP→HTTPS redirect confirmation after the hosting setting is enabled.

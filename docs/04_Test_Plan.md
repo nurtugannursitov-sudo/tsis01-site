@@ -14,7 +14,7 @@
 | Navigation, language switching, mobile menu | User accounts and authentication |
 | Responsiveness at 360 / 768 / 1280 px | Payment, analytics |
 | Accessibility (WCAG 2.1 AA targets), metadata, SEO | Load testing (static files) |
-| Links, assets, privacy checks | Post-deployment checks (blocked until hosting exists — see §8) |
+| Links, assets, privacy checks | Post-deployment checks are recorded in `docs/06_Launch.md` §4 |
 
 ## 2. Environment
 
@@ -25,6 +25,7 @@
 | Browser (automated) | Chromium 158.0.8127.37 (in-app browser tool) |
 | Browser (manual) | Chrome 158.0.8127.37, Edge 158.0.4370.45 |
 | Server | `py -3 -m http.server 8123 --bind 127.0.0.1` in `public/` |
+| Live site | <https://25b031441.freedev.app/> (InfinityFree, HTTPS) |
 | Accessibility/SEO audit | Lighthouse 12.x (built into the browser tool) |
 | Test data | None — the site has no forms, no accounts, no input |
 
@@ -73,13 +74,13 @@ executable.
 | TC-10 | Metadata / SEO | FR-10, NFR-08 | Lighthouse SEO + manual read of `<head>` | Unique titles, descriptions, canonical, 3 `hreflang` + `x-default` | 1.00 on all 15 pages; titles unique; `sitemap.xml` and `robots.txt` present | PASS |
 | TC-11 | Contact links | FR-07, FR-08, AC-08, AC-09 | Read the rendered links and their `rel` attributes on all three Contact pages | `mailto:` to the published address, `t.me/nurtu9` in a new tab, `noopener` set | `mailto:nurtugannursitov@gmail.com`; `https://t.me/nurtu9` with `rel="me noopener"`; both in all three languages | PASS |
 | TC-12 | Error page | NFR-09 | Opened `/404.html` | Custom page, `h1` "404", links to the three languages | Title "404 — Page not found", one `h1`, links to `kz/`, `ru/`, `en/` | PASS |
-| TC-13 | Gateway and language memory | FR-02 | Opened `/`, `/ ?choose=1`; inspected `localStorage` logic | Gateway offers three languages; `?choose=1` always shows it; the stored choice is used | 3 gateway links; `?choose=1` bypasses the redirect; `localStorage["tsis.lang"]` is the only stored key | PASS |
+| TC-13 | Gateway and language memory | FR-02 | Opened `/`, `/?choose=1`; set and cleared `localStorage["tsis.lang"]` | Gateway offers three languages; `?choose=1` always shows it; the stored choice is used without a visible flash | 3 gateway links; `?choose=1` bypasses the redirect; with `tsis.lang=kz` the root lands on `/kz/index.html`; the redirect runs from an inline `<head>` script, so the chooser is not painted | PASS |
 | TC-14 | JavaScript disabled | NFR-07 | Removed the `js` class at 360, 768, 1280 px | Content readable, navigation reachable, no overflow | Navigation renders as a visible list (320 px tall at 360 px), no overflow, toggle hidden | PASS |
 | TC-15 | Console and network | NFR-03, NFR-09 | Read the console and resource list on every page | 0 errors, 1 host only | 0 errors, 0 warnings; all requests to the site's own origin | PASS |
 | TC-16 | Performance budget | NFR-03 | Cold load of `/en/index.html` (fresh origin) | ≤ 600 KB transferred | 145 KB total (HTML 7 KB, CSS 27 KB, JS 4 KB, 5 font files) | PASS |
 | TC-17 | Cross-browser | NFR-07 | Chrome and Edge (same Chromium engine) | Identical rendering | Identical rendering, no console errors | PARTIAL — Firefox and Safari not available on this machine |
 | TC-18 | Manual test with another person | T6 (assignment) | A second person uses the site on their own phone and reports issues | No blocking issue found | **Not executed yet** | PENDING |
-| TC-19 | Deployed-site checks | T8, FR-11 | Open the public HTTPS URL and repeat TC-03…TC-15 | Same results over HTTPS | **No hosting account yet** | PENDING |
+| TC-19 | Deployed-site checks | T8, FR-11 | Opened the live HTTPS site: gateway, 15 pages, language switch, 404, sitemap, robots, console | Same results over HTTPS | 15/15 pages with correct `lang`/titles, 12 fonts, 0 console errors; 404 and sitemap served; root redirects to the browser language | PASS |
 
 ### 5.1 Lighthouse results (29 November 2026)
 
@@ -150,8 +151,11 @@ No severity-1 (blocking) defect is open.
 | Test | Blocker | Plan |
 |---|---|---|
 | TC-18 — manual test with a second person | Requires a human volunteer; the author is alone in this session | One classmate opens the site on a phone, performs five tasks (find education, switch language, open a project, contact, read privacy), notes issues; results and fixes recorded here before submission |
-| TC-19 — deployed-site checks | InfinityFree account not registered yet | After upload: repeat TC-03…TC-15 over HTTPS, check KZ glyphs, 404, mobile layout, and record the URL and commit ID in `04_Demo.txt` |
 | TC-17 — Firefox / Safari | Not installed on this machine | Optional: repeat the smoke test in Firefox before submission |
+
+TC-19 (deployed-site checks) was executed on 29 November 2026 and passed; the
+full table is in `docs/06_Launch.md` §4. One hosting-level item remains open:
+`http://` is not redirected to `https://` (a panel setting, not a code defect).
 
 These are marked PENDING rather than PASS on purpose: an unexecuted test is
 not evidence.

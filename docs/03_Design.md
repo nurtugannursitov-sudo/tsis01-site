@@ -314,7 +314,7 @@ body
 | Markup | `<html lang="kk|ru|en">`, `<link rel="alternate" hreflang=…>` for all three plus `x-default` |
 | Content | `content/content.json` → `content.kk / content.ru / content.en`, identical key structure |
 | Switching | Plain `<a href>` between the three trees — no JavaScript needed |
-| Memory | `localStorage["tsis.lang"]` is written on click; the gateway reads it, then `navigator.language`, and redirects once |
+| Memory | `localStorage["tsis.lang"]` is written on click; a small inline script in the gateway's `<head>` reads it (then `navigator.language`) and redirects **before the chooser is painted**, so the visitor never sees a flash of the wrong page |
 | Escape hatch | `/?choose=1` always shows the language chooser |
 | Failure mode | JavaScript disabled → the gateway shows three links; the site works normally |
 

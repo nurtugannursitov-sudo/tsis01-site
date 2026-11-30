@@ -2,10 +2,7 @@
 
 **Project:** Personal website (TSIS #01, AI-driven Software Engineering, Fall 2026)
 **Author:** Nurtugan Nursetov, 25B031441, KBTU, Information Systems
-**Status:** **NOT DEPLOYED YET** — the InfinityFree account has not been
-created. Everything below is the prepared procedure and the record template;
-no result in this file may be treated as evidence until it is filled in with a
-real URL and date.
+**Status:** **DEPLOYED** — 29 November 2026, <https://25b031441.freedev.app/>
 
 ---
 
@@ -14,13 +11,13 @@ real URL and date.
 | Item | Value |
 |---|---|
 | Host | InfinityFree, free plan |
-| Domain | Free subdomain `25b031441.freedev.app` (to be confirmed at registration; the site uses this value in canonical, `hreflang`, `sitemap.xml` and JSON-LD) |
-| Transport | HTTPS (InfinityFree free SSL) |
+| Domain | Free subdomain `25b031441.freedev.app` (matches `meta.domain`) |
+| Transport | HTTPS (free certificate active) |
 | Document root | `htdocs/` |
-| Artefact | the contents of `public/` (17 HTML files + `assets/` + `sitemap.xml` + `robots.txt`) |
+| Artefact | the contents of `public/` (17 HTML files + `assets/` + `sitemap.xml` + `robots.txt` + `.htaccess`) |
 | Server runtime | none (static files only) |
 
-## 2. Pre-flight (already done locally)
+## 2. Pre-flight (done locally)
 
 - [x] `py -3 tools/build.py` — 17 pages, no errors, no drafts.
 - [x] `py -3 tools/check_links.py` — 0 problems.
@@ -28,101 +25,124 @@ real URL and date.
 - [x] Responsive check at 360 / 768 / 1280 px on all pages.
 - [x] No phone number, address, grades or documents in the output.
 - [x] No third-party runtime requests.
-- [x] `meta.domain` matches the intended subdomain.
+- [x] `meta.domain` matches the registered subdomain.
 
-## 3. Upload procedure
+## 3. Upload procedure (executed)
 
-1. Register at InfinityFree, create an account and a **free subdomain**
-   (`25b031441.freedev.app` or the name actually assigned).
-2. Open the control panel → **Online File Manager** (or connect with FTP using
-   the credentials from the panel — never commit them).
-3. Delete the default `htdocs/index2.html` placeholder.
-4. Upload the **contents** of `public/` into `htdocs/` (not the `public`
-   folder itself): `index.html`, `404.html`, `kz/`, `ru/`, `en/`, `assets/`,
-   `sitemap.xml`, `robots.txt` and the hidden **`.htaccess`** (it enables
-   UTF-8, the custom 404 page, compression and cache headers).
-5. Enable the free SSL certificate and wait for it to become active.
-6. Force HTTPS (control panel option or `.htaccess` redirect) so that the
-   canonical URL and the `hreflang` targets are the HTTPS ones.
-7. If the assigned subdomain differs from `25b031441.freedev.app`, update
-   `meta.domain` in `content/content.json`, rebuild, re-upload, and re-run the
-   link checker.
+1. Registered at InfinityFree and created the free subdomain
+   `25b031441.freedev.app`.
+2. Opened the control panel → **Online File Manager**.
+3. Deleted the default `index2.html` and the "files for your website should be
+   uploaded here!" placeholder.
+4. Uploaded the **contents** of `public/` into `htdocs/`: `index.html`,
+   `404.html`, `kz/`, `ru/`, `en/`, `assets/`, `sitemap.xml`, `robots.txt` and
+   the hidden `.htaccess` (UTF-8, custom 404, compression, cache headers).
+5. Activated the free SSL certificate.
+6. Opened the HTTPS URL and ran the checks in §4.
 
-## 4. Post-deployment checks (to execute)
+> Note: the first upload placed the `public` folder itself inside `htdocs`, so
+> the site root had no `index.html`. The folder was opened, its contents moved
+> up one level with the file manager's **Move** action, and the empty folder
+> removed.
+
+## 4. Post-deployment checks
 
 | # | Check | Expected | Result |
 |---|---|---|---|
-| 1 | `https://<domain>/` opens over HTTPS with a valid certificate | Gateway with three languages | _pending_ |
-| 2 | Each language home page opens | `/kz/`, `/ru/`, `/en/` render | _pending_ |
-| 3 | Language switch keeps the current page | same page in the other language | _pending_ |
-| 4 | Kazakh letters (ә, ғ, қ, ң, ө, ү, һ, і) render correctly | no boxes, no fallback font | _pending_ |
-| 5 | All 5 pages × 3 languages load with CSS, JS, fonts, favicon | no 404 in the network panel | _pending_ |
-| 6 | Mobile layout at 360 px on a real phone | no horizontal scroll, drawer works | _pending_ |
-| 7 | Unknown URL shows the custom 404 page | 404 with three language links | _pending_ |
-| 8 | E-mail and Telegram links work | mail client / new tab | _pending_ |
-| 9 | No console errors | 0 errors | _pending_ |
-| 10 | HTTPS is enforced (`http://` redirects) | 301/302 to `https://` | _pending_ |
-| 11 | `sitemap.xml` and `robots.txt` reachable | 200, correct domain | _pending_ |
+| 1 | `https://25b031441.freedev.app/` over HTTPS | Gateway with three languages | **PASS** — gateway rendered, 3 links, valid certificate |
+| 2 | Each language home page opens | `/kz/`, `/ru/`, `/en/` render | **PASS** — all three, correct titles |
+| 3 | Language switch keeps the current page | same page in the other language | **PASS** — `/ru/education.html` → `/en/education.html`, `lang="en"`, `localStorage["tsis.lang"]="en"` |
+| 4 | Kazakh letters render correctly | ә, ғ, қ, ң, ө, ү, һ, і without boxes | **PASS** — 12 font faces loaded, `lang="kk"` pages render |
+| 5 | All 5 pages × 3 languages load with CSS, JS, fonts, favicon | no 404 in the network panel | **PASS** — 15/15 pages, 0 broken images, 12 fonts |
+| 6 | Mobile layout on a narrow screen | no horizontal scroll, drawer works | **PASS** — drawer opened on the live site; 360/768/1280 px verified locally with the same files |
+| 7 | Unknown URL shows the custom 404 page | 404 with three language links | **PASS** — `/does-not-exist-123` → title "404 — Page not found", 3 links |
+| 8 | E-mail and Telegram links work | `mailto:` / new tab | **PASS** — correct `href`, `rel="me noopener"` (not clicked to avoid opening external apps) |
+| 9 | No console errors | 0 errors | **PASS** — 0 on all 15 pages |
+| 10 | HTTPS is enforced (`http://` redirects) | 301/302 to `https://` | **NOT ENABLED** — `http://` still answers 200; needs the hosting "force HTTPS" setting or a rewrite rule (§7) |
+| 11 | `sitemap.xml` and `robots.txt` reachable | 200, correct domain | **PASS** — both served, sitemap uses the real domain |
 
-## 5. Release record (to fill in)
+Root behaviour: opening `/` with an empty storage redirects to the browser's
+language (`/ru/index.html` in the test browser); `/?choose=1` always shows the
+chooser.
+
+## 5. Release record
 
 | Field | Value |
 |---|---|
-| Public URL | _pending_ |
-| Final commit ID | _pending_ |
-| Release tag / archive | _pending_ |
-| Launch date | _pending_ |
-| Hosting limitations observed | _pending_ (expected: no SSH, file-count limits, free SSL renewal) |
-| Screenshots | _pending_ (desktop + mobile, three languages) |
+| Public URL | <https://25b031441.freedev.app/> |
+| Final commit ID | see the `v1.0` tag in the repository (`git rev-parse v1.0`) |
+| Release tag | `v1.0` |
+| Launch date | 2026-11-29 |
+| Hosting limitations observed | no SSH; the file manager is the only upload path; InfinityFree answers non-browser clients with a JavaScript challenge (`aes.js`), so automated HTTP checks must use a real browser; HTTP is not redirected to HTTPS by default |
+| Screenshots | captured during the live verification (gateway, KZ/RU/EN pages, 404, mobile drawer) |
 
-## 6. Reflection (draft — final version after launch)
+## 6. Reflection
 
-> The reflection must be 400–600 words. The text below is a working draft
-> based on the process so far; the last paragraph will be completed with the
-> real deployment experience.
-
-The project started as a request for "a personal website in three languages"
-and a PDF of requirements. The first real decision was not visual but
-structural: how to keep Kazakh, Russian and English from drifting apart. Three
-options were on the table — a JavaScript translation dictionary, fifteen
-hand-written HTML files, or one content file with a small generator. The
-generator won because it makes parity a property of the build instead of a
-promise, and because it produces plain HTML with correct `lang` attributes and
-real URLs. That decision shaped everything that followed: the content model,
-the link checker, the sitemap and the language switcher all assume one source
-of truth.
+The project started as a request for a personal website in three languages and
+a PDF of requirements. The first real decision was not visual but structural:
+how to keep Kazakh, Russian and English from drifting apart. Three options were
+on the table — a JavaScript translation dictionary, fifteen hand-written HTML
+files, or one content file with a small generator. The generator won because it
+makes parity a property of the build instead of a promise, and because it
+produces plain HTML with correct `lang` attributes and real URLs. That decision
+shaped everything that followed: the content model, the link checker, the
+sitemap and the language switcher all assume one source of truth.
 
 The second decision was to publish less. The first draft contained a plausible
 course list and an achievements block that the AI had invented to fill the
 template. They looked convincing, which is exactly why they were dangerous: a
 reviewer would have read them as facts. When the author confirmed he did not
 want them, they were deleted rather than marked as drafts. The same rule
-removed the phone number that appeared in the original message: the assignment
-forbids it, and no design justifies publishing it. The privacy statement on the
-Contact page is therefore not decoration — it describes what the code actually
-does.
+removed the phone number that appeared in the original message. The privacy
+statement on the Contact page is therefore not decoration — it describes what
+the code actually does.
 
 Testing changed the product more than any other phase. Lighthouse found three
 real accessibility defects (a mismatched accessible name, a skipped heading
-level, and a 4.2:1 contrast ratio), and each was fixed at the source rather
-than suppressed. A font audit showed that the three Inter weights were the
-same file, so bold text was being synthesised; the downloader now fetches each
-weight separately. The most interesting finding came from asking what happens
-with JavaScript disabled: on a phone the navigation was hidden behind a button
-that could not work. The fix — a `js` class on the root element, with the
-drawer rules scoped to it — costs three lines of CSS and keeps the menu
-reachable for everyone.
+level and a 4.2:1 contrast ratio), and each was fixed at the source. A font
+audit showed that the three Inter weights were the same file, so bold text was
+being synthesised; the downloader now fetches each weight separately. The most
+interesting finding came from asking what happens with JavaScript disabled: on
+a phone the navigation was hidden behind a button that could not work. The fix
+— a `js` class on the root element with the drawer rules scoped to it — costs
+three lines of CSS and keeps the menu reachable for everyone.
 
-The AI was useful as a generator and as a reviewer, but not as an authority.
-It produced the first version of every page in three languages, the build
-script, the styles and the tests; it also produced the invented course list,
-the placeholder repository URL and a README that claimed the site was already
+The AI was useful as a generator and as a reviewer, but not as an authority. It
+produced the first version of every page in three languages, the build script,
+the styles and the tests; it also produced the invented course list, the
+placeholder repository URL and a README that claimed the site was already
 deployed. Each of those was caught by reading the output or by a check that
 fails loudly. The lesson is that the value of the assistant is proportional to
 the quality of the constraints it is given: `AGENTS.md`, the content schema and
 the link checker did more for correctness than any single prompt.
 
-What remains is the part that cannot be automated: registering the hosting,
-uploading the release, checking the site on a real phone over HTTPS, and
-watching one other person use it without help. Until that is done, the project
-is a verified local build, not a launched website.
+The last step was the one the assistant could not do: registering the hosting,
+moving the files into `htdocs` through the browser file manager and waiting for
+the certificate. The upload itself was uneventful, but two things only appeared
+on the live server — HTTP was not redirected to HTTPS, and InfinityFree answers
+non-browser clients with a JavaScript challenge, so a command-line check is not
+proof. All fifteen pages, the custom 404, the sitemap and the language switch
+were then verified in a real browser on the live domain, with twelve font files
+loading and no console errors. The manual test with a second person is still
+pending and is recorded as pending, not as done.
+
+## 7. Known limitations and next steps
+
+| Item | Impact | Action |
+|---|---|---|
+| HTTP is not redirected to HTTPS | A visitor can use an insecure URL | Enable "force HTTPS" in the hosting panel, or add the rewrite rule below and re-test |
+| Manual test with a second person | Assignment T6 requires it | One classmate uses the site on a phone; findings recorded in `docs/04_Test_Plan.md` |
+| Firefox and Safari not tested | NFR-07 partially verified | Smoke test in Firefox before submission |
+| InfinityFree anti-bot challenge | Automated crawlers may be challenged | Hosting behaviour, outside the project's control; sitemap and robots are still served |
+| No custom domain | Not required by the assignment | Not planned |
+
+Optional rule for `public/.htaccess` (add, upload, then test both `http://` and
+`https://`; remove it if the HTTPS version starts redirecting in a loop):
+
+```apache
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+```

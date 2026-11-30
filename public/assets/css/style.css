@@ -934,6 +934,12 @@ ol {
   box-shadow: var(--shadow);
 }
 
+/* Set by the inline redirect script before the page paints, so the chooser
+   never flashes when a stored or browser language already exists. */
+.redirecting .gateway-card {
+  visibility: hidden;
+}
+
 .brand-mark-lg {
   width: 68px;
   height: 68px;

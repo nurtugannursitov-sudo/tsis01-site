@@ -397,6 +397,32 @@ PAGE_RENDERERS = {
 
 # ---------------------------------------------------------------- gateway / extras
 
+# Runs before the chooser is painted: if the visitor already has a language
+# (stored choice or browser language), the redirect happens without the
+# "flash" of the language page. Kept as a plain string so the f-strings below
+# do not have to escape every brace.
+GATEWAY_REDIRECT = """  <script>
+  (function () {
+    try {
+      if (new URLSearchParams(location.search).has("choose")) { return; }
+      var stored = null;
+      try { stored = localStorage.getItem("tsis.lang"); } catch (e) {}
+      var target = null;
+      if (stored === "kz" || stored === "ru" || stored === "en") {
+        target = stored;
+      } else {
+        var browser = (navigator.language || "en").toLowerCase();
+        if (browser.indexOf("kk") === 0 || browser.indexOf("kz") === 0) { target = "kz"; }
+        else if (browser.indexOf("ru") === 0) { target = "ru"; }
+      }
+      if (target) {
+        document.documentElement.className += " redirecting";
+        location.replace(target + "/index.html");
+      }
+    } catch (e) {}
+  })();
+  </script>"""
+
 
 def render_gateway(data: dict, langs: list[dict], year: int) -> str:
     meta = data["meta"]
@@ -421,6 +447,7 @@ def render_gateway(data: dict, langs: list[dict], year: int) -> str:
   <title>{esc(meta["name"]["en"])} — Personal website</title>
   <meta name="description" content="Personal website of {esc(meta["name"]["en"])}, Information Systems student at KBTU.">
   <meta name="color-scheme" content="dark">
+{GATEWAY_REDIRECT}
   <link rel="canonical" href="https://{meta["domain"]}/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/fonts.css">

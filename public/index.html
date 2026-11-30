@@ -6,6 +6,27 @@
   <title>Nurtugan Nursetov — Personal website</title>
   <meta name="description" content="Personal website of Nurtugan Nursetov, Information Systems student at KBTU.">
   <meta name="color-scheme" content="dark">
+  <script>
+  (function () {
+    try {
+      if (new URLSearchParams(location.search).has("choose")) { return; }
+      var stored = null;
+      try { stored = localStorage.getItem("tsis.lang"); } catch (e) {}
+      var target = null;
+      if (stored === "kz" || stored === "ru" || stored === "en") {
+        target = stored;
+      } else {
+        var browser = (navigator.language || "en").toLowerCase();
+        if (browser.indexOf("kk") === 0 || browser.indexOf("kz") === 0) { target = "kz"; }
+        else if (browser.indexOf("ru") === 0) { target = "ru"; }
+      }
+      if (target) {
+        document.documentElement.className += " redirecting";
+        location.replace(target + "/index.html");
+      }
+    } catch (e) {}
+  })();
+  </script>
   <link rel="canonical" href="https://25b031441.freedev.app/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/fonts.css">

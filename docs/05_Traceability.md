@@ -43,7 +43,7 @@ proves it and the result. Test IDs refer to `docs/04_Test_Plan.md`.
 | FR-08 | Links are functional; external links open safely | `page_contact`, `page_portfolio` | TC-11 | MET |
 | FR-09 | Below 1181 px the navigation becomes a toggleable menu that closes on Escape, link activation and outside click | `main.js: initNav`, CSS §18 | TC-06 | MET |
 | FR-10 | Unique title, description, canonical and three `hreflang` alternates per page | `render_head` | TC-02, TC-10 | MET |
-| FR-11 | Deployable as static files, works over HTTPS without a server runtime | `public/` output, `README.md` | TC-01; deployment pending | PARTIAL (deployment blocked) |
+| FR-11 | Deployable as static files, works over HTTPS without a server runtime | `public/` output, `README.md` | TC-01, TC-19 | MET (live at <https://25b031441.freedev.app/>) |
 | FR-12 | No phone number, address, grades or documents published | Content model + `check_links.py` | TC-02, AC-14 | MET |
 
 ## 3. Non-functional requirements
@@ -54,12 +54,12 @@ proves it and the result. Test IDs refer to `docs/04_Test_Plan.md`.
 | NFR-02 | Responsive 320–1920 px | 45 measurements at 360/768/1280, no overflow | MET |
 | NFR-03 | No third-party requests, ≤ 600 KB first page | 1 host only; 145 KB cold load of the English home page | MET |
 | NFR-04 | One content source, no duplicated strings, tokens in CSS | `content/content.json` + generator; `:root` tokens | MET |
-| NFR-05 | HTTPS, no cookies/analytics, no secrets, `rel="noopener"` | Privacy statement, resource list, repository scan | PARTIAL (HTTPS after deploy) |
+| NFR-05 | HTTPS, no cookies/analytics, no secrets, `rel="noopener"` | Live HTTPS certificate, privacy statement, resource list, repository scan | MET (HTTP→HTTPS redirect is a panel setting, still open) |
 | NFR-06 | Any page in ≤ 2 clicks, identical navigation | Header nav on every page | MET |
 | NFR-07 | Chrome, Edge, Firefox, Safari; readable without JS | Chromium 158 (Chrome + Edge); no-JS test TC-14 | PARTIAL (Firefox/Safari not run) |
 | NFR-08 | Unique metadata, sitemap, robots, structured data | `sitemap.xml`, `robots.txt`, JSON-LD Person; Lighthouse SEO 1.00 | MET |
 | NFR-09 | No broken links/assets, custom 404 | `check_links.py`, TC-12 | MET |
-| NFR-10 | Deployment = copy `public/`, no server build | `README.md`, build output | MET (procedure), deployment pending |
+| NFR-10 | Deployment = copy `public/`, no server build | `README.md`, live upload through the file manager | MET |
 
 ## 4. Assignment tasks → evidence
 
@@ -72,16 +72,16 @@ proves it and the result. Test IDs refer to `docs/04_Test_Plan.md`.
 | T5 Trilingual experience | Three complete trees, switcher on every page, correct `lang`, UTF-8, proofread | TC-03, TC-04, TC-05 |
 | T6 Testing, security, quality | Traceability, ≥ 12 executed tests, defects and fixes, security checks | `docs/04_Test_Plan.md`, this document |
 | T7 AI workflow and agentic review | ≥ 6 exchanges with exact prompts, accepted/corrected/rejected suggestions | `docs/ai/AI_LOG.md` |
-| T8 Deployment and launch | Public URL, commit ID, date, screenshots, limitations, 400–600 word reflection | Pending — hosting not registered; template in `docs/06_Launch.md` |
+| T8 Deployment and launch | Public URL, commit ID, date, screenshots, limitations, 400–600 word reflection | `docs/06_Launch.md` (live at <https://25b031441.freedev.app/>) |
 
 ## 5. Coverage summary
 
 | Area | Total | Verified | Partial / pending |
 |---|---|---|---|
 | Acceptance criteria | 16 | 16 | 0 |
-| Functional requirements | 12 | 11 | 1 (FR-11: deploy) |
-| Non-functional requirements | 10 | 7 | 3 (HTTPS, Firefox/Safari, deploy procedure) |
-| Test cases | 19 | 16 | 3 (TC-17, TC-18, TC-19) |
+| Functional requirements | 12 | 12 | 0 |
+| Non-functional requirements | 10 | 8 | 2 (HTTP→HTTPS redirect; Firefox/Safari) |
+| Test cases | 19 | 17 | 2 (TC-17, TC-18) |
 
 No requirement is silently unmet: everything that is not yet verified is
 listed with its blocker in `docs/04_Test_Plan.md` §8.

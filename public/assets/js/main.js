@@ -9,14 +9,6 @@
 
   /* ---------------------------------------------------------------- storage */
 
-  function readPreference() {
-    try {
-      return window.localStorage.getItem(STORAGE_KEY);
-    } catch (error) {
-      return null;
-    }
-  }
-
   function savePreference(prefix) {
     try {
       window.localStorage.setItem(STORAGE_KEY, prefix);
@@ -83,44 +75,11 @@
     });
   }
 
-  /* -------------------------------------------------------- language gateway */
-
-  function initGateway() {
-    if (!document.body.hasAttribute("data-gateway")) {
-      return;
-    }
-
-    // Allow "/?choose=1" to always show the language chooser.
-    if (new URLSearchParams(window.location.search).has("choose")) {
-      return;
-    }
-
-    var available = ["kz", "ru", "en"];
-    var stored = readPreference();
-    var target = null;
-
-    if (stored && available.indexOf(stored) !== -1) {
-      target = stored;
-    } else {
-      var browser = (navigator.language || "en").toLowerCase();
-      if (browser.indexOf("kk") === 0 || browser.indexOf("kz") === 0) {
-        target = "kz";
-      } else if (browser.indexOf("ru") === 0) {
-        target = "ru";
-      }
-    }
-
-    if (target) {
-      window.location.replace(target + "/index.html");
-    }
-  }
-
   /* ------------------------------------------------------------------ init */
 
   function init() {
     initNav();
     initLanguageMemory();
-    initGateway();
   }
 
   if (document.readyState === "loading") {
