@@ -9,8 +9,8 @@ PUBLIC URL
 FINAL COMMIT ID
   252448ff2bcd0ed336b34c512ed6c7b5645cc3f8  (short: 252448f)
   Release tag: v1.0 — the same commit.
-  It is the release commit: all site code and all documentation. The only commit
-  after it records these final values in this file and in docs/06_Launch.md.
+  It is the release commit with all site code; commits after it change
+  documentation and evidence only (the generated public/ files are identical).
 
 LAUNCH DATE
   2026-11-29 — first public deployment.
