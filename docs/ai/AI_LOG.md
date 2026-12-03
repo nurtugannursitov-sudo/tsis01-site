@@ -435,6 +435,43 @@ Rules for this log:
 
 ---
 
+## E20 — Assembling the single submission report
+
+- **Date:** 2026-12-03
+- **Stage:** Documentation / submission packaging
+- **User prompt (verbatim):** "сделай это" — after the assistant proposed one
+  consolidated `docs/00_Report.md` in submission order so the report could not
+  drift from the documents.
+- **What the assistant produced:** `tools/build_report.py`, which concatenates
+  the seven task documents with a cover page, a contents list generated from
+  the real headings, the AI-workflow summary and the launch screenshots;
+  `--pdf` renders the Markdown to A4 through the local Chrome and writes
+  `01_Report.pdf` (48 pages, 2.5 MB). Three Mermaid diagrams are rendered to
+  PNG (`docs/evidence/diagrams/`) and the editable source stays below each
+  image.
+- **Problems found in the first output and corrected:**
+  1. every part repeated its own `# Title` because the source heading was kept
+     next to the new part heading — the first heading of each source file is
+     now stripped;
+  2. the cover table lost the "Student ID" row to a bad replacement — restored
+     and checked against the screenshot of page 1;
+  3. the sitemap diagram laid out as a 3 000 px tall strip at two different
+     `graph LR` configurations and was unreadable at page width — replaced with
+     a three-column `graph TD` chain, ratio 0.87, which fits one page;
+  4. diagram images were printed at their intrinsic size (about 60 mm wide) —
+     diagram images now take the full text width;
+  5. the ten-line "Tool / Model / Period" block collapsed into one paragraph —
+     explicit line breaks added.
+- **Rejected option:** putting the diagrams in as PNG only. The assignment
+  asks for editable diagram sources, so the Mermaid block stays under every
+  rendered image.
+- **Verification:** `py -3 tools/build_report.py --pdf` exits 0; the PDF was
+  re-rendered page by page (cover, contents, diagrams, Part 7 tables,
+  reflection, appendices, screenshots) and inspected; no placeholder text, no
+  broken table, no missing image.
+
+---
+
 ## Review decisions (Task 7)
 
 | # | Suggestion | Decision | Reason / evidence |
@@ -447,6 +484,9 @@ Rules for this log:
 | 6 | Use Bootstrap for speed | **Rejected** | 30–300 KB and a toolchain for five simple pages; plain CSS with tokens was enough (D-04) |
 | 7 | Claim in the README that the site was already deployed | **Corrected** | At that moment no hosting account existed; the claim became a "to be filled after launch" line and was replaced by the real URL only after the 29 November deployment (E06, E16) |
 | 8 | Keep the three identical Inter files and rely on synthetic bold | **Corrected** | Faux bold is a visible quality defect; each weight is now downloaded separately (E12) |
+| 9 | Generate `01_Report.pdf` from the Markdown sources with one script instead of assembling it by hand | **Accepted** | One command produces the report, so it cannot diverge from `docs/`; verified by rebuilding it after every documentation change (E20) |
+| 10 | Draw the sitemap as a `graph LR` with language subgraphs | **Rejected** | The renderer produced a 3 000–6 800 px vertical strip that is unreadable on A4; a three-column `graph TD` chain fits one page (E20) |
+| 11 | Print the diagrams at their intrinsic pixel size | **Corrected** | They came out about 60 mm wide and the labels were illegible; diagram images now span the text column (E20) |
 
 ---
 

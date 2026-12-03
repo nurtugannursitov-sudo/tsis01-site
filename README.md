@@ -18,6 +18,7 @@ Teacher-Supervised Individual Study #01 for **AI-driven Software Engineering**
 | `tools/build.py` | Static site generator (Python 3, standard library only) |
 | `public/` | Generated, deployable website (upload the **contents** of this folder to `htdocs`) |
 | `docs/` | Assignment brief, requirements, design, tests, AI evidence |
+| `docs/00_Report.md` | Generated report: all tasks in submission order, ready to export as `01_Report.pdf` |
 | `docs/01_Requirements.md` | T1 — requirements, user stories, backlog |
 | `docs/02_Content_Privacy_Ethics.md` | T2 — content inventory, data classification, risks |
 | `docs/03_Design.md` | T3 — sitemap, wireframes, diagrams, design decisions |
@@ -26,6 +27,7 @@ Teacher-Supervised Individual Study #01 for **AI-driven Software Engineering**
 | `docs/06_Launch.md` | T8 — deployment procedure and release record |
 | `docs/07_Submission_Checklist.md` | What to submit and what is still pending |
 | `docs/08_Compliance_Matrix.md` | Every assignment bullet → evidence → status |
+| `docs/evidence/` | Seven screenshots of the live site plus the capture notes |
 | `docs/ai/AI_LOG.md` | AI-use record: prompts, outputs, problems, verification |
 
 `public/` is generated output. Do not edit it by hand — change
@@ -43,6 +45,18 @@ py -3 tools/build.py
 
 The script regenerates `public/` and prints a list of content items that are
 still drafts. It fails loudly if a page or a translation key is missing.
+
+## Report
+
+```powershell
+py -3 tools/build_report.py
+```
+
+Regenerates `docs/00_Report.md`, the single Markdown file that holds every
+assessed task in submission order (cover, contents, T1–T3, traceability,
+tests, launch, AI workflow, compliance audit, checklist, screenshots). Export
+it to PDF with Typora, the VS Code "Markdown PDF" extension or Pandoc; the
+Mermaid diagrams stay editable text and the screenshots are linked relatively.
 
 ## Local preview
 

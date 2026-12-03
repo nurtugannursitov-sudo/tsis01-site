@@ -10,34 +10,32 @@
 
 ```mermaid
 graph TD
-    Root["/ — language gateway<br/>(static, 3 choices)"] --> KZ["/kz/ — Қазақша"]
+    Root["/ — language gateway<br/>(static, 3 choices)"]
+
+    Root --> KZ["/kz/ — Қазақша"]
     Root --> RU["/ru/ — Русский"]
     Root --> EN["/en/ — English"]
+    Root -.-> E404["404.html — custom error page"]
 
-    KZ --> KZ1["index.html — Home"]
-    KZ --> KZ2["education.html — Education"]
-    KZ --> KZ3["portfolio.html — Portfolio"]
-    KZ --> KZ4["about.html — About"]
-    KZ --> KZ5["contact.html — Contact"]
+    KZ --> KZ1["index.html — Басты бет"] --> KZ2["education.html — Білім"]
+    KZ2 --> KZ3["portfolio.html — Портфолио"] --> KZ4["about.html — Мен туралы"]
+    KZ4 --> KZ5["contact.html — Байланыс"]
 
-    RU --> RU1["index.html — Главная"]
-    RU --> RU2["education.html — Образование"]
-    RU --> RU3["portfolio.html — Портфолио"]
-    RU --> RU4["about.html — Обо мне"]
-    RU --> RU5["contact.html — Контакты"]
+    RU --> RU1["index.html — Главная"] --> RU2["education.html — Образование"]
+    RU2 --> RU3["portfolio.html — Портфолио"] --> RU4["about.html — Обо мне"]
+    RU4 --> RU5["contact.html — Контакты"]
 
-    EN --> EN1["index.html — Home"]
-    EN --> EN2["education.html — Education"]
-    EN --> EN3["portfolio.html — Portfolio"]
-    EN --> EN4["about.html — About"]
-    EN --> EN5["contact.html — Contact"]
-
-    Any["Any URL"] -.-> E404["404.html — custom error page"]
+    EN --> EN1["index.html — Home"] --> EN2["education.html — Education"]
+    EN2 --> EN3["portfolio.html — Portfolio"] --> EN4["about.html — About"]
+    EN4 --> EN5["contact.html — Contact"]
 ```
 
 Fifteen content pages, one gateway and one error page — 17 HTML files in
 total. The three language trees are structurally identical by construction:
-the same template renders them.
+the same template renders them. The arrows inside each language group follow
+the order of the header navigation; every page also links to every other page
+of its language through that navigation, so the arrows describe reading order,
+not the only route.
 
 ## 2. Low-fidelity wireframes
 

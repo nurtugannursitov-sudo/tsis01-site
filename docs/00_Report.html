@@ -1,0 +1,4637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TSIS #01 — Personal website</title>
+<style>
+    @page { size: A4; margin: 16mm 14mm; }
+    html { color-scheme: light; }
+    body { margin: 0; color: #1b1720; font-family: "Segoe UI", Arial, sans-serif;
+           font-size: 10.5pt; line-height: 1.55; }
+    h1 { font-size: 21pt; line-height: 1.2; margin: 0 0 14pt;
+         page-break-before: always; }
+    h1:first-of-type { page-break-before: avoid; }
+    h2 { font-size: 14.5pt; margin: 20pt 0 8pt; page-break-after: avoid; }
+    h3 { font-size: 12.5pt; margin: 16pt 0 6pt; page-break-after: avoid; }
+    h4 { font-size: 11pt; margin: 12pt 0 4pt; page-break-after: avoid; }
+    p, li { orphans: 3; widows: 3; }
+    ul, ol { margin: 4pt 0 8pt; padding-left: 16pt; }
+    ul ul { list-style: none; padding-left: 20pt; margin: 2pt 0; }
+    ul ul li { margin: 1.5pt 0; }
+    table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt;
+            font-size: 8.8pt; }
+    th, td { border: 1px solid #c9c2d4; padding: 3pt 5pt; vertical-align: top;
+             text-align: left; }
+    td:first-child { min-width: 42px; }
+    .page-break { page-break-before: always; }
+    th { background: #f1ecf8; }
+    tr { page-break-inside: avoid; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 9pt;
+           background: #f4f1f8; padding: 0 2px; }
+    pre { background: #f8f6fb; border: 1px solid #e0d9ea; border-radius: 3px;
+          padding: 7pt 8pt; white-space: pre-wrap; word-break: break-word;
+          font-size: 8pt; line-height: 1.4; page-break-inside: avoid; }
+    pre code { background: none; padding: 0; font-size: 8pt; }
+    img { max-width: 100%; max-height: 205mm; border: 1px solid #ddd;
+          margin-top: 4pt; }
+    img[alt^="Diagram"] { width: 100%; height: auto; border: 0; }
+    blockquote { margin: 6pt 0 6pt 10pt; padding-left: 8pt;
+                 border-left: 2px solid #cfc7dd; color: #443d4f; }
+    hr { border: 0; border-top: 1px solid #ddd; margin: 14pt 0; }
+    a { color: #7a4b16; text-decoration: none; }
+    </style>
+</head>
+<body>
+<h1>Personal website — TSIS #01</h1>
+<p><strong>AI-driven Software Engineering, Fall 2026</strong><br>
+<strong>Kazakh-British Technical University</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author</td>
+<td>Nurtugan Nursetov (Нұрсейтов Нұртуған)</td>
+</tr>
+<tr>
+<td>Student ID</td>
+<td>25B031441</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>Information Systems, KBTU</td>
+</tr>
+<tr>
+<td>Public URL</td>
+<td><a href="https://25b031441.freedev.app/">https://25b031441.freedev.app/</a></td>
+</tr>
+<tr>
+<td>Repository</td>
+<td><a href="https://github.com/nurtugannursitov-sudo/NNA1">https://github.com/nurtugannursitov-sudo/NNA1</a></td>
+</tr>
+<tr>
+<td>Release</td>
+<td>tag <code>v1.0</code>, commit <code>252448f</code></td>
+</tr>
+<tr>
+<td>Launch date</td>
+<td>29 November 2026 (redeployed 30 November with the gateway fix)</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>plain HTML5, CSS3, vanilla JavaScript; Python 3 only for the build</td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>Kazakh (<code>lang="kk"</code>), Russian (<code>lang="ru"</code>), English (<code>lang="en"</code>)</td>
+</tr>
+<tr>
+<td>AI tool</td>
+<td>OpenCode desktop coding agent, DeepSeek V4.1 Flash Free</td>
+</tr>
+</tbody>
+</table>
+<h2>What this report contains</h2>
+<p>The report follows the assessed tasks in the order the assignment asks for:
+requirements and backlog, content and ethics, design and diagrams,
+traceability, test evidence, and launch evidence with the reflection. The
+appendices add the requirement-by-requirement audit and the submission
+checklist.</p>
+<table>
+<thead>
+<tr>
+<th>Required element</th>
+<th>Where it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements, user stories, acceptance criteria</td>
+<td>Part 1, §6–§8</td>
+</tr>
+<tr>
+<td>Prioritised backlog and iterations</td>
+<td>Part 1, §9</td>
+</tr>
+<tr>
+<td>Ethics, privacy and content inventory</td>
+<td>Part 2</td>
+</tr>
+<tr>
+<td>Design decisions and trade-offs</td>
+<td>Part 3, §6</td>
+</tr>
+<tr>
+<td>Diagrams (editable Mermaid source)</td>
+<td>Part 3, §3–§4</td>
+</tr>
+<tr>
+<td>Traceability: criterion → test → result</td>
+<td>Part 4</td>
+</tr>
+<tr>
+<td>Test evidence, defects and corrections</td>
+<td>Part 5</td>
+</tr>
+<tr>
+<td>Launch evidence, limitations and reflection</td>
+<td>Part 6</td>
+</tr>
+<tr>
+<td>AI workflow and agentic review</td>
+<td>Part 7</td>
+</tr>
+<tr>
+<td>Compliance audit of every assignment bullet</td>
+<td>Appendix A</td>
+</tr>
+</tbody>
+</table>
+<h2>How this document was produced</h2>
+<p><code>py -3 tools/build_report.py</code> concatenates the Markdown sources from <code>docs/</code>
+and demotes their headings, so the report can never drift from the documents
+it summarises. The diagrams are rendered to PNG from their Mermaid source at
+build time; the editable source is kept below each image and in
+<code>docs/03_Design.md</code>. To make a PDF, open this file in any Markdown editor that
+exports PDF (Typora, VS Code with a Markdown PDF extension, or Pandoc) and
+export, or run <code>py -3 tools/build_report.py --pdf</code>, which prints it through the
+local Chrome installation.</p>
+<hr>
+<div class="page-break"></div>
+
+<h2>Contents</h2>
+<ul>
+<li><strong>Part 1 — Requirements baseline and Agile plan (T1)</strong><ul>
+<li>
+<ol>
+<li>Purpose</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Target audience and user goals</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Scope</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Constraints and assumptions</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Risks</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Functional requirements</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Non-functional requirements</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>User stories and acceptance criteria</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Prioritised backlog</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>Changes after supervision checkpoints</li>
+</ol>
+</li>
+<li>
+<ol start="11">
+<li>Traceability seed</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>Part 2 — Content, privacy and ethics (T2)</strong><ul>
+<li>
+<ol>
+<li>Method</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Sources of truth</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Content inventory — text</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Content inventory — assets</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>External references</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Personal data classification</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Privacy and ethics risk assessment</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Contact without oversharing</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Ethics of the AI-generated text</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>Verification</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>Part 3 — Software design and UML models (T3)</strong><ul>
+<li>
+<ol>
+<li>Sitemap</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Low-fidelity wireframes</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Language-switch sequence</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Component diagram</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Architecture</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Design decisions and trade-offs</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Reuse and licences</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Accessibility design</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Responsive design</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>Part 4 — Requirements traceability (T6)</strong><ul>
+<li>
+<ol>
+<li>Acceptance criteria → design → implementation → test</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Functional requirements</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Non-functional requirements</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Assignment tasks → evidence</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Coverage summary</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>Part 5 — Testing, security and quality (T6)</strong><ul>
+<li>
+<ol>
+<li>Scope</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Environment</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Approach</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Entry and exit criteria</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Test cases and results</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Defects found and fixed</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Security and dependability checks</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Pending tests and why</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Evidence index</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>Part 6 — Deployment, launch evidence and reflection (T8)</strong><ul>
+<li>
+<ol>
+<li>Target</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Pre-flight (done locally)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Upload procedure (executed)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Post-deployment checks</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Release record</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Reflection</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Known limitations and next steps</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>Part 7 — AI workflow and agentic review (T7)</strong><ul>
+<li>E.1 Exchange index</li>
+<li>E.2 Review decisions</li>
+</ul>
+</li>
+<li><strong>Appendix A — Requirement-by-requirement compliance audit</strong><ul>
+<li>
+<ol>
+<li>Assignment-wide rules (slides 7–13)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>T1 — Requirements baseline and Agile plan (slides 18–19)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>T2 — Content, privacy and ethics (slides 20–21)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>T3 — Software design and UML (slides 22–23)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>T4 — Vibe-coded implementation (slides 24–25)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>T5 — Three-language experience (slides 26–27)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>T6 — Testing, security and quality (slides 28–29)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>T7 — AI workflow and agentic review (slides 30–31)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>T8 — Deployment and launch (slides 32–33)</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>Required website content (slides 34–35)</li>
+</ol>
+</li>
+<li>
+<ol start="11">
+<li>Submission package (slides 43–44)</li>
+</ol>
+</li>
+<li>
+<ol start="12">
+<li>Definition of done (slides 49–50)</li>
+</ol>
+</li>
+<li>
+<ol start="13">
+<li>Checkpoints (slide 48)</li>
+</ol>
+</li>
+<li>
+<ol start="14">
+<li>Open items, in priority order</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>Appendix B — Submission checklist</strong><ul>
+<li>
+<ol>
+<li>01_Report.pdf</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>02_Source / repository link</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>03_AI_Evidence.pdf</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>04_Demo.txt</li>
+</ol>
+</li>
+<li>Before you submit</li>
+<li>Current state in one line</li>
+</ul>
+</li>
+<li><strong>Appendix C — Launch screenshots</strong></li>
+</ul>
+<hr>
+<h1>Part 1 — Requirements baseline and Agile plan (T1)</h1>
+<hr>
+<h2>1. Purpose</h2>
+<p>Define what the personal website must do, for whom, and under which
+constraints — before any code is generated. This document is the baseline for
+design (T3), implementation (T4), testing (T6) and the traceability table.</p>
+<h2>2. Target audience and user goals</h2>
+<table>
+<thead>
+<tr>
+<th>Audience</th>
+<th>Goal</th>
+<th>What they need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recruiters and internship reviewers</td>
+<td>Quickly judge the candidate's profile</td>
+<td>Name, major, university, skills, contact</td>
+</tr>
+<tr>
+<td>University teachers and classmates</td>
+<td>Verify study background and progress</td>
+<td>Education, completed courses, projects</td>
+</tr>
+<tr>
+<td>Friends and acquaintances</td>
+<td>Learn about interests</td>
+<td>Hobbies, plans, contact</td>
+</tr>
+<tr>
+<td>The author himself</td>
+<td>A public professional identity he controls</td>
+<td>Accurate, privacy-safe content, easy updates</td>
+</tr>
+</tbody>
+</table>
+<p>Primary user goal: <strong>within 30 seconds, understand who the author is, what he
+studies and how to contact him</strong> — on a phone, in any of the three languages.</p>
+<h2>3. Scope</h2>
+<h3>In scope</h3>
+<ul>
+<li>Five pages: Home, Education, Portfolio, About, Contact.</li>
+<li>Full Kazakh, Russian and English versions of every page.</li>
+<li>Responsive layout for phones, tablets and desktops.</li>
+<li>Contact by email and Telegram (no phone number).</li>
+<li>Privacy statement explaining what is published and what is not.</li>
+<li>Static deployment to InfinityFree over HTTPS.</li>
+<li>Documentation: requirements, design, tests, AI evidence.</li>
+</ul>
+<h3>Out of scope</h3>
+<ul>
+<li>Authentication, user accounts, comments, CMS.</li>
+<li>Database, server-side code, contact form with storage.</li>
+<li>Payments, advertising, analytics, cookies, tracking.</li>
+<li>Publishing grades, documents, address or phone number.</li>
+<li>Custom paid domain (optional per assignment, not used).</li>
+<li>Blog with an editorial workflow.</li>
+</ul>
+<h2>4. Constraints and assumptions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td>Hosting: InfinityFree free plan, free subdomain, HTTPS. No purchases.</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td>Runtime: static files only (HTML, CSS, JS). No PHP requirement.</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td>Three languages are mandatory and equal; extra languages optional.</td>
+</tr>
+<tr>
+<td>C-04</td>
+<td>Deadline: 06.12.2026 23:59:59. No resubmission.</td>
+</tr>
+<tr>
+<td>C-05</td>
+<td>Work is individual; content must be truthful and privacy-safe.</td>
+</tr>
+<tr>
+<td>C-06</td>
+<td>Only free AI tooling; the vibe-coding platform name must be disclosed.</td>
+</tr>
+<tr>
+<td>C-07</td>
+<td>No third-party runtime requests (privacy + performance).</td>
+</tr>
+</tbody>
+</table>
+<p>Assumption A-01: the author confirmed the start year (2025) and chose not to
+publish a course list or personal achievements; the "learning portfolio"
+content requirement is covered by the project list on the Portfolio page.
+Assumption A-02: the subdomain will be <code>25b031441.freedev.app</code> (to be
+confirmed after registration).</p>
+<h2>5. Risks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Risk</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>Fabricated or outdated content (courses, achievements)</td>
+<td>High — credibility, grading</td>
+<td><code>draft</code> markers, author review, no invented facts</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td>One language lags behind the others</td>
+<td>High — explicit requirement</td>
+<td>Single content source, structural parity by build</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td>Kazakh text renders incorrectly (encoding)</td>
+<td>Medium</td>
+<td>UTF-8 everywhere, <code>lang="kk"</code>, check on deployed site</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td>Privacy leak (phone, address, third-party photos)</td>
+<td>High</td>
+<td>Content inventory, classification, review before launch</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>Free hosting limitations (no SSH, file limits)</td>
+<td>Medium</td>
+<td>Static site, File Manager/FTP upload, no build on server</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td>Broken layout on small screens</td>
+<td>Medium</td>
+<td>Mobile-first CSS, manual tests at 360/768/1280 px</td>
+</tr>
+<tr>
+<td>R-07</td>
+<td>Accessibility failures (keyboard, contrast)</td>
+<td>Medium</td>
+<td>Semantic HTML, skip link, focus styles, contrast checks</td>
+</tr>
+<tr>
+<td>R-08</td>
+<td>AI-generated dead code or unused dependencies</td>
+<td>Low</td>
+<td>Inspect every generated file, remove unused CSS/JS</td>
+</tr>
+<tr>
+<td>R-09</td>
+<td>Losing sources before submission</td>
+<td>High</td>
+<td>Git repository + archive of the release</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Functional requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01</td>
+<td>Every page offers a language switcher (KZ / RU / EN) that opens <strong>the same page</strong> in the chosen language.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>The chosen language is remembered and used when the visitor opens the site root.</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>The Home page shows the author's name, role (Information Systems student, KBTU) and a short introduction, with links to Portfolio and Contact.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>The Education page shows KBTU, the major, the previous school (No. 83, Aral district, Kyzylorda region) and the start year (2025).</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>The Portfolio page lists projects with a short description, the technologies used and a list of skills.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>The About page describes interests (games, soulslike genre) and future plans.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-07</td>
+<td>The Contact page lists an email link and a Telegram link, plus a privacy statement.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-08</td>
+<td>Email and Telegram links are functional (<code>mailto:</code>, <code>https://t.me/...</code>); external links open safely (<code>rel="noopener"</code>).</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-09</td>
+<td>On screens narrower than 1181 px the navigation collapses into a toggleable menu that closes on Escape, on link activation and on outside click; with JavaScript disabled the navigation stays visible as a list.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>Every page has a unique <code>&lt;title&gt;</code>, meta description, canonical URL and <code>hreflang</code> alternates for all three languages.</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>The site is deployable as static files and works over HTTPS without any server-side runtime.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>The published content never contains the author's phone number, home address, grades or personal documents.</td>
+<td>Must</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Non-functional requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Measure / target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-01</td>
+<td>Accessibility (WCAG 2.1 AA)</td>
+<td>Semantic landmarks, one <code>h1</code> per page, skip link, visible focus, keyboard-operable menu, text contrast ≥ 4.5:1</td>
+</tr>
+<tr>
+<td>NFR-02</td>
+<td>Responsiveness</td>
+<td>No horizontal scroll from 320 px to 1920 px; tested at 360, 768, 1280 px</td>
+</tr>
+<tr>
+<td>NFR-03</td>
+<td>Performance</td>
+<td>No third-party requests; first page ≤ 600 KB transferred; fonts subset to latin + cyrillic</td>
+</tr>
+<tr>
+<td>NFR-04</td>
+<td>Maintainability</td>
+<td>One content source for all languages; no duplicated translation strings; CSS uses design tokens</td>
+</tr>
+<tr>
+<td>NFR-05</td>
+<td>Privacy and security</td>
+<td>HTTPS only; no cookies, analytics or tracking; no secrets in the repository; <code>rel="noopener"</code> on external links</td>
+</tr>
+<tr>
+<td>NFR-06</td>
+<td>Usability</td>
+<td>Any page reachable in at most 2 clicks; identical navigation and terminology in all languages</td>
+</tr>
+<tr>
+<td>NFR-07</td>
+<td>Compatibility</td>
+<td>Latest Chrome, Edge, Firefox and Safari; site remains readable with JavaScript disabled</td>
+</tr>
+<tr>
+<td>NFR-08</td>
+<td>SEO</td>
+<td>Unique titles/descriptions, <code>sitemap.xml</code>, <code>robots.txt</code>, Person structured data</td>
+</tr>
+<tr>
+<td>NFR-09</td>
+<td>Reliability</td>
+<td>No broken internal links or missing assets; custom 404 page</td>
+</tr>
+<tr>
+<td>NFR-10</td>
+<td>Portability</td>
+<td>Deployment = copying <code>public/</code> into <code>htdocs/</code>; no build step on the server</td>
+</tr>
+</tbody>
+</table>
+<h2>8. User stories and acceptance criteria</h2>
+<h3>US-01 — Identify the author immediately</h3>
+<p><em>As a recruiter, I want to understand who owns the site at a glance, so that I
+can decide whether to read further.</em></p>
+<ul>
+<li><strong>AC-01</strong> Given the Home page is open, when it finishes loading, then the
+  <code>h1</code> contains the author's name and the page states the role
+  "Information Systems student · KBTU".</li>
+<li><strong>AC-02</strong> Given the Home page, when I look at the header, then my current
+  language is marked and the other two languages are one click away.</li>
+</ul>
+<h3>US-02 — Switch language without losing my place</h3>
+<p><em>As a Russian-speaking visitor, I want to read the same page in another
+language.</em></p>
+<ul>
+<li><strong>AC-03</strong> Given any of the five pages, when I activate "ENG", then the same
+  page opens in English and <code>&lt;html lang&gt;</code> equals <code>en</code>.</li>
+<li><strong>AC-04</strong> Given the Education page in Russian, when I switch to Kazakh,
+  then I stay on the Education page, not on the home page.</li>
+</ul>
+<h3>US-03 — Check education</h3>
+<p><em>As a teacher, I want to verify the author's study path.</em></p>
+<ul>
+<li><strong>AC-05</strong> Given the Education page, when it loads, then it lists the
+  previous school with region and the university with major and start year.</li>
+<li><strong>AC-06</strong> Given the Education page, when it loads, then the university entry
+  states the major (Information Systems) and the start year (2025).</li>
+</ul>
+<h3>US-04 — Review projects and skills</h3>
+<p><em>As a reviewer, I want to see what the author can build.</em></p>
+<ul>
+<li><strong>AC-07</strong> Given the Portfolio page, when it loads, then at least one project
+  is shown with a description and technology tags, plus a skills list.</li>
+</ul>
+<h3>US-04b — Understand the author's plans</h3>
+<p><em>As a visitor, I want to know what the author is aiming for.</em></p>
+<ul>
+<li><strong>AC-07a</strong> Given the About page, when it loads, then the future plans are
+  listed in the same language as the rest of the page.</li>
+</ul>
+<h3>US-05 — Contact the author</h3>
+<p><em>As a visitor, I want to contact the author without searching for contacts.</em></p>
+<ul>
+<li><strong>AC-08</strong> Given the Contact page, when I activate the email card, then my
+  mail client opens a message to the published address.</li>
+<li><strong>AC-09</strong> Given the Contact page, when I activate the Telegram card, then
+  <code>https://t.me/nurtu9</code> opens in a new tab.</li>
+</ul>
+<h3>US-06 — Use the site on a phone</h3>
+<p><em>As a mobile visitor, I want the site to be readable and navigable.</em></p>
+<ul>
+<li><strong>AC-10</strong> Given a 360 px wide screen, when any page loads, then there is no
+  horizontal scrolling and all text is readable without zooming.</li>
+<li><strong>AC-11</strong> Given a 360 px screen, when I tap the menu button, then the
+  navigation opens, <code>aria-expanded</code> becomes <code>true</code>, and Escape or a second tap
+  closes it.</li>
+</ul>
+<h3>US-07 — Navigate with a keyboard or screen reader</h3>
+<p><em>As a visitor using assistive technology, I want to reach every page.</em></p>
+<ul>
+<li><strong>AC-12</strong> Given any page, when I press Tab from the top, then the first
+  focusable element is the "skip to content" link and it becomes visible.</li>
+<li><strong>AC-13</strong> Given the navigation, when a page is active, then its link has
+  <code>aria-current="page"</code> and the current language link has <code>aria-current="true"</code>.</li>
+</ul>
+<h3>US-08 — Trust what is published</h3>
+<p><em>As the author, I want the site to publish only information I approved.</em></p>
+<ul>
+<li><strong>AC-14</strong> Given the source repository, when I search for the phone number,
+  then no occurrence exists.</li>
+<li><strong>AC-15</strong> Given the Contact page, when I read the privacy statement, then it
+  states what is published, what is not, and that no cookies or analytics are
+  used.</li>
+</ul>
+<h2>9. Prioritised backlog</h2>
+<p>Priorities: <strong>M</strong> = must, <strong>S</strong> = should, <strong>C</strong> = could.
+Iteration 1 = foundation and content; Iteration 2 = quality, metadata and launch.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Covers</th>
+<th>Priority</th>
+<th>Iteration</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Content model and build pipeline</td>
+<td>FR-01, NFR-04</td>
+<td>M</td>
+<td>1</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Home page with hero and language switcher</td>
+<td>FR-01, FR-03</td>
+<td>M</td>
+<td>1</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Education page</td>
+<td>FR-04</td>
+<td>M</td>
+<td>1</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Portfolio page</td>
+<td>FR-05</td>
+<td>M</td>
+<td>1</td>
+<td>Done (3 projects)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>About page (interests, plans)</td>
+<td>FR-06</td>
+<td>M</td>
+<td>1</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Contact page + privacy statement</td>
+<td>FR-07, FR-12</td>
+<td>M</td>
+<td>1</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Responsive layout and mobile menu</td>
+<td>FR-09, NFR-02</td>
+<td>M</td>
+<td>1</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Three-language parity</td>
+<td>FR-01, NFR-06</td>
+<td>M</td>
+<td>1</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Self-hosted fonts, no third parties</td>
+<td>NFR-03, NFR-05</td>
+<td>S</td>
+<td>2</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Metadata, canonical, hreflang, sitemap</td>
+<td>FR-10, NFR-08</td>
+<td>S</td>
+<td>2</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Accessibility pass (skip link, focus, contrast)</td>
+<td>NFR-01</td>
+<td>M</td>
+<td>2</td>
+<td>Done (Lighthouse 1.00 × 15)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Custom 404 page</td>
+<td>NFR-09</td>
+<td>C</td>
+<td>2</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Course list and achievements</td>
+<td>FR-04, FR-06</td>
+<td>—</td>
+<td>—</td>
+<td>Dropped by the author; learning portfolio covered by the Portfolio page</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Automated + manual testing (≥ 12 tests)</td>
+<td>T6</td>
+<td>M</td>
+<td>2</td>
+<td>19 tests defined: 17 PASS, 2 partial (TC-17 Firefox/Safari; TC-18 real device passed, no second person)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Deploy to InfinityFree, HTTPS check</td>
+<td>FR-11</td>
+<td>M</td>
+<td>2</td>
+<td>Done 29 November 2026 — <a href="https://25b031441.freedev.app/">https://25b031441.freedev.app/</a> (TC-19, TC-18)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Reflection and submission package</td>
+<td>T8</td>
+<td>M</td>
+<td>2</td>
+<td>Reflection written (<code>docs/06_Launch.md</code> §6); PDF exports remain</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Changes after supervision checkpoints</h2>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Date</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#1 Requirements approval</td>
+<td>not held</td>
+<td>Self-review instead. The baseline was written from the brief; the scope was then trimmed on the author's decision — the invented course list and achievements block were removed and the learning-portfolio requirement was mapped to the Portfolio page (assumption A-01, backlog item 13)</td>
+</tr>
+<tr>
+<td>#2 Design approval</td>
+<td>not held</td>
+<td>Self-review instead. Sitemap, desktop/mobile wireframes and the two Mermaid diagrams were produced before coding; path-based language trees were chosen over a cookie/JS dictionary (decision D-02), which later fixed the shareable-URL and <code>hreflang</code> requirements</td>
+</tr>
+<tr>
+<td>#3 Prototype review</td>
+<td>not held</td>
+<td>Self-review instead. The first build was opened locally and then uploaded; the nested <code>public/</code> folder upload was found and corrected in the file manager, and the custom 404 page was added after checking an unknown URL</td>
+</tr>
+<tr>
+<td>#4 Quality review</td>
+<td>not held</td>
+<td>Self-review instead. Lighthouse ran on all 15 pages; its findings and the manual audit produced defects D-01 … D-08 (accessible name, heading order, contrast token, real font weights, no-JS navigation, placeholder URL, iteration-1 visual issues, intermediate-width overflow). All were fixed and re-tested</td>
+</tr>
+<tr>
+<td>#5 Launch review</td>
+<td>not held</td>
+<td>Self-review instead. The site went live over HTTPS on 29 November; the review of the deployed site found the gateway flash, which was fixed on 30 November (E17), and produced the live checks, the screenshots and the compliance matrix</td>
+</tr>
+</tbody>
+</table>
+<p>The assignment expects recorded feedback from five supervision checkpoints. No
+checkpoint meetings were held, so the table states that plainly and records what
+changed at each stage through self-review instead of inventing dates or
+comments. If a meeting does take place before 06.12.2026, its date and outcome
+belong in this table.</p>
+<h2>11. Traceability seed</h2>
+<p>The full table (requirement → design element → test → result) will be kept in
+<code>docs/05_Traceability.md</code> and finalised in T6.</p>
+<hr>
+<h1>Part 2 — Content, privacy and ethics (T2)</h1>
+<hr>
+<h2>1. Method</h2>
+<p>Three questions were answered for every piece of content <strong>before</strong> it was
+published:</p>
+<ol>
+<li><strong>Where does it come from?</strong> (source and owner)</li>
+<li><strong>Who may see it?</strong> (public / private / omitted)</li>
+<li><strong>What happens if it is wrong or copied?</strong> (risk)</li>
+</ol>
+<p>The only content source is <code>content/content.json</code>; <code>tools/build.py</code> renders it
+into <code>public/</code>. Nothing is typed directly into the generated HTML, so the
+inventory below is exhaustive: if a string is not in this table, it is not on
+the site.</p>
+<h2>2. Sources of truth</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it provided</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author's messages in the OpenCode session</td>
+<td>Name, student ID, university, major, start year, school, region, interests, plans, contacts</td>
+<td>Author wrote each fact himself; nothing was inferred</td>
+</tr>
+<tr>
+<td>Author's public GitHub repository <code>nurtugannursitov-sudo/NNA1</code></td>
+<td>The two Pygame projects (<code>TSIS3</code>, <code>TSIS4</code>) and their feature lists</td>
+<td>Files read through the GitHub API; descriptions mention only features found in the source</td>
+</tr>
+<tr>
+<td><code>TSIS_01_Lesson14.pdf</code> (course assignment)</td>
+<td>Site requirements, forbidden data, submission format</td>
+<td>Text extracted to <code>docs/assignment_raw_text.txt</code></td>
+</tr>
+<tr>
+<td>KBTU public facts</td>
+<td>University name, city, programme name</td>
+<td>Public institutional information, not personal data</td>
+</tr>
+<tr>
+<td>AI assistant (OpenCode, DeepSeek V4.1 Flash Free)</td>
+<td>Draft wording, structure, translations</td>
+<td>Every page read by the author; unverifiable statements deleted (see §7)</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Content inventory — text</h2>
+<p>Legend: <strong>KK / RU / EN</strong> = the string exists in all three languages with the
+same meaning and structure.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Content block</th>
+<th>Where</th>
+<th>Languages</th>
+<th>Source / owner</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td>Name, initials, brand line "KBTU · Information Systems"</td>
+<td>Header, footer, every page</td>
+<td>KK / RU / EN</td>
+<td>Author</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td>Home hero: role, short introduction, two calls to action</td>
+<td><code>/index.html</code></td>
+<td>KK / RU / EN</td>
+<td>Author + AI draft</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td>Three home cards: Education, Portfolio, About</td>
+<td><code>/index.html</code></td>
+<td>KK / RU / EN</td>
+<td>Author</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-04</td>
+<td>"Now" strip (what the author is doing today)</td>
+<td><code>/index.html</code></td>
+<td>KK / RU / EN</td>
+<td>Author</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-05</td>
+<td>Education timeline: school No. 83 (Aral district, Kyzylorda region) and KBTU (Almaty, 2025 — present)</td>
+<td><code>/education.html</code></td>
+<td>KK / RU / EN</td>
+<td>Author</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-06</td>
+<td>Three project cards with descriptions and technology tags</td>
+<td><code>/portfolio.html</code></td>
+<td>KK / RU / EN</td>
+<td>Author (own repositories)</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-07</td>
+<td>Skills list (HTML, CSS, JavaScript, Git, AI assistance, Python/Pygame)</td>
+<td><code>/portfolio.html</code></td>
+<td>KK / RU / EN</td>
+<td>Author</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-08</td>
+<td>Interests: games, soulslike genre, technology</td>
+<td><code>/about.html</code></td>
+<td>KK / RU / EN</td>
+<td>Author</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-09</td>
+<td>Future plans: driving licence, finish KBTU, IT job, family</td>
+<td><code>/about.html</code></td>
+<td>KK / RU / EN</td>
+<td>Author</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-10</td>
+<td>Contact channels: e-mail, Telegram</td>
+<td><code>/contact.html</code>, footer</td>
+<td>KK / RU / EN</td>
+<td>Author</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-11</td>
+<td>Privacy statement (what is published, what is not, no cookies)</td>
+<td><code>/contact.html</code></td>
+<td>KK / RU / EN</td>
+<td>Author + AI draft</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-12</td>
+<td>Navigation, buttons, form-free UI labels, <code>aria-label</code>s</td>
+<td>All pages</td>
+<td>KK / RU / EN</td>
+<td>Author + AI draft</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-13</td>
+<td>Page titles, meta descriptions, <code>og:</code> tags</td>
+<td>All pages</td>
+<td>KK / RU / EN</td>
+<td>Author + AI draft</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-14</td>
+<td>Language gateway text ("Choose your language")</td>
+<td><code>/index.html</code></td>
+<td>KK / RU / EN</td>
+<td>AI draft</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-15</td>
+<td>404 page text</td>
+<td><code>/404.html</code></td>
+<td>KK / RU / EN</td>
+<td>AI draft</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>C-16</td>
+<td>Person structured data (JSON-LD): name, job title, university, e-mail, Telegram, repository</td>
+<td><code>/kz/index.html</code>, <code>/ru/index.html</code>, <code>/en/index.html</code></td>
+<td>—</td>
+<td>Author</td>
+<td>Public</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Content inventory — assets</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Asset</th>
+<th>Path</th>
+<th>Author / owner</th>
+<th>Licence</th>
+<th>Third-party request at runtime?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-01</td>
+<td>Inter 400/500/600, latin + cyrillic + cyrillic-ext</td>
+<td><code>assets/fonts/inter-*.woff2</code></td>
+<td>Rasmus Andersson / Google Fonts</td>
+<td>SIL Open Font License 1.1</td>
+<td>No — self-hosted</td>
+</tr>
+<tr>
+<td>A-02</td>
+<td>Cormorant Garamond 600, latin + cyrillic + cyrillic-ext</td>
+<td><code>assets/fonts/cormorant-600-*.woff2</code></td>
+<td>Christian Thalmann / Google Fonts</td>
+<td>SIL Open Font License 1.1</td>
+<td>No — self-hosted</td>
+</tr>
+<tr>
+<td>A-03</td>
+<td>Favicon (monogram)</td>
+<td><code>assets/img/favicon.svg</code></td>
+<td>Created for this project</td>
+<td>MIT (same as repository)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>A-04</td>
+<td>Avatar / hero sigil (monogram)</td>
+<td><code>assets/img/avatar.svg</code></td>
+<td>Created for this project</td>
+<td>MIT</td>
+<td>No</td>
+</tr>
+<tr>
+<td>A-05</td>
+<td>Interface icons (arrows, menu bars)</td>
+<td>Inline SVG / text glyphs in HTML</td>
+<td>Created for this project</td>
+<td>MIT</td>
+<td>No</td>
+</tr>
+<tr>
+<td>A-06</td>
+<td>Stylesheet</td>
+<td><code>assets/css/style.css</code>, <code>assets/css/fonts.css</code></td>
+<td>Created for this project</td>
+<td>MIT</td>
+<td>No</td>
+</tr>
+<tr>
+<td>A-07</td>
+<td>Script</td>
+<td><code>assets/js/main.js</code></td>
+<td>Created for this project</td>
+<td>MIT</td>
+<td>No</td>
+</tr>
+<tr>
+<td>A-08</td>
+<td>Photographs of the author</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Not used</strong></td>
+</tr>
+</tbody>
+</table>
+<p>No stock photos, no icon packs, no third-party CSS or JS libraries are used.</p>
+<h2>5. External references</h2>
+<table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Where</th>
+<th>Why it is safe</th>
+<th><code>rel</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mailto:nurtugannursitov@gmail.com</code></td>
+<td>Contact page, footer</td>
+<td>Author's public professional address</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>https://t.me/nurtu9</code></td>
+<td>Contact page, footer, JSON-LD</td>
+<td>Author's public Telegram handle</td>
+<td><code>me noopener</code></td>
+</tr>
+<tr>
+<td><code>https://github.com/nurtugannursitov-sudo/NNA1/tree/main/TSIS3</code></td>
+<td>Portfolio</td>
+<td>Author's own public repository</td>
+<td><code>noopener</code></td>
+</tr>
+<tr>
+<td><code>https://github.com/nurtugannursitov-sudo/NNA1/tree/main/TSIS4</code></td>
+<td>Portfolio</td>
+<td>Author's own public repository</td>
+<td><code>noopener</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>tools/check_links.py</code> rejects any other external host, so a future edit cannot
+silently add a tracker or a hot-linked image.</p>
+<h2>6. Personal data classification</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Class</th>
+<th>Decision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full name</td>
+<td>Public</td>
+<td>Published in three scripts (Kk/Ru/En)</td>
+<td>The site is a professional identity</td>
+</tr>
+<tr>
+<td>Student ID <code>25B031441</code></td>
+<td>Private (URL only)</td>
+<td>Used only in the free subdomain, never displayed as text</td>
+<td>Required by the assignment naming convention; shown alone it identifies the account, so it is not combined with any other identifier</td>
+</tr>
+<tr>
+<td>University, major, start year</td>
+<td>Public</td>
+<td>Published</td>
+<td>Core assignment content</td>
+</tr>
+<tr>
+<td>School number, district, region</td>
+<td>Public</td>
+<td>Published (no street address)</td>
+<td>Education history; the author approved it</td>
+</tr>
+<tr>
+<td>City (Almaty)</td>
+<td>Public</td>
+<td>Published as the university location</td>
+<td>Not a home address</td>
+</tr>
+<tr>
+<td>E-mail</td>
+<td>Public</td>
+<td>Published</td>
+<td>Needed to contact the author</td>
+</tr>
+<tr>
+<td>Telegram handle</td>
+<td>Public</td>
+<td>Published</td>
+<td>Needed to contact the author</td>
+</tr>
+<tr>
+<td><strong>Phone number</strong></td>
+<td><strong>Omitted</strong></td>
+<td>Never published, never committed</td>
+<td>Explicitly forbidden by the assignment and by <code>AGENTS.md</code>; a phone number enables spam, doxxing and SIM-swap attacks</td>
+</tr>
+<tr>
+<td>Home address</td>
+<td>Omitted</td>
+<td>Never requested, never stored</td>
+<td>Direct physical-safety risk</td>
+</tr>
+<tr>
+<td>Grades, GPA, transcripts</td>
+<td>Omitted</td>
+<td>Not collected</td>
+<td>Forbidden by the assignment; also meaningless without context</td>
+</tr>
+<tr>
+<td>Passport / ID document, birth date</td>
+<td>Omitted</td>
+<td>Not collected</td>
+<td>Identity-theft risk</td>
+</tr>
+<tr>
+<td>Photographs of the author</td>
+<td>Omitted</td>
+<td>Not used at all</td>
+<td>Not needed for the assignment; a monogram is used instead</td>
+</tr>
+<tr>
+<td>Family members, friends, teachers</td>
+<td>Omitted</td>
+<td>Not mentioned by name</td>
+<td>Third parties have not consented</td>
+</tr>
+<tr>
+<td>Health, religion, ethnicity, politics</td>
+<td>Omitted</td>
+<td>Not collected</td>
+<td>Sensitive data with no purpose on a study site</td>
+</tr>
+<tr>
+<td>Cookies, analytics, IP logs</td>
+<td>Not collected</td>
+<td>No cookies, no analytics, no third-party scripts</td>
+<td>Privacy statement on the Contact page says so explicitly</td>
+</tr>
+</tbody>
+</table>
+<p>Rule applied: <strong>the site publishes only what a recruiter needs to evaluate the
+author and to contact him</strong> — nothing that could be used to impersonate,
+locate or harass him.</p>
+<h2>7. Privacy and ethics risk assessment</h2>
+<p>Scale: likelihood and impact are Low / Medium / High; the residual risk is
+after the mitigation was implemented and verified.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Risk</th>
+<th>Example</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-01</td>
+<td>Oversharing</td>
+<td>Publishing the phone number or home address</td>
+<td>Medium</td>
+<td>High</td>
+<td>Classification in §6; phone pattern check in <code>check_links.py</code>; author review</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>P-02</td>
+<td>Accidental leak through metadata</td>
+<td>EXIF GPS in a photo, author name in a PDF</td>
+<td>Low</td>
+<td>High</td>
+<td>No photos or documents are published at all</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>P-03</td>
+<td>Third-party data without consent</td>
+<td>Naming classmates, teachers or family</td>
+<td>Low</td>
+<td>High</td>
+<td>No third party is named anywhere</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>P-04</td>
+<td>Silent tracking</td>
+<td>Google Fonts, analytics, embedded video</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Fonts self-hosted; no <code>&lt;iframe&gt;</code>, no external script; link checker rejects unknown hosts</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>P-05</td>
+<td>Copyright</td>
+<td>Using a stock photo or an icon pack without a licence</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Only self-created SVG and OFL-licensed fonts; licences listed in §4</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>P-06</td>
+<td>False claims</td>
+<td>Invented courses, grades or achievements</td>
+<td>High</td>
+<td>High</td>
+<td>Course list and achievements were deleted instead of being kept as placeholders; project descriptions were derived from the actual source code</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>P-07</td>
+<td>Bias in generated text</td>
+<td>Gendered or exaggerated wording, "genius" claims</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Author read every page; claims limited to verifiable facts; no superlatives</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>P-08</td>
+<td>Translation drift</td>
+<td>One language says something the others do not</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>One JSON source, structural parity enforced by the build, author proofreading</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>P-09</td>
+<td>Account security</td>
+<td>Weak password on hosting or GitHub, token in the repository</td>
+<td>Medium</td>
+<td>High</td>
+<td>No secrets in the repo (<code>.gitignore</code>, no <code>.env</code>), 2FA on GitHub, hosting password stored in a password manager, never in the submission</td>
+<td>Medium (deployment pending)</td>
+</tr>
+<tr>
+<td>P-10</td>
+<td>Impersonation</td>
+<td>Someone copies the site and the identity</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Public repository with commit history proves authorship; domain is registered to the author's account</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>P-11</td>
+<td>Contact-form abuse</td>
+<td>Spam through a public form</td>
+<td>—</td>
+<td>—</td>
+<td>No form and no server-side code: contact happens in the visitor's own mail client or Telegram</td>
+<td>None</td>
+</tr>
+<tr>
+<td>P-12</td>
+<td>Data removal request</td>
+<td>A visitor asks to delete something</td>
+<td>Low</td>
+<td>Low</td>
+<td>Privacy statement names the e-mail address for removal requests</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Contact without oversharing</h2>
+<ul>
+<li><strong>E-mail</strong> (<code>mailto:</code>) — the visitor's own mail client opens; the site never
+  sees or stores the message.</li>
+<li><strong>Telegram</strong> (<code>https://t.me/nurtu9</code>) — opens in a new tab with
+  <code>rel="me noopener"</code>.</li>
+<li><strong>No contact form</strong> — a form would require a server, storage and a spam
+  defence, all out of scope; it would also create a false expectation that
+  messages are private.</li>
+<li><strong>No phone number</strong> — the assignment forbids it, and it is the single most
+  abused piece of personal data.</li>
+</ul>
+<h2>9. Ethics of the AI-generated text</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What did the AI write?</td>
+<td>First drafts of all page copy, navigation labels, meta descriptions and the three translations.</td>
+</tr>
+<tr>
+<td>Was it published unchecked?</td>
+<td>No. Every page was read by the author in all three languages; facts came from the author, not from the model.</td>
+</tr>
+<tr>
+<td>Were facts invented?</td>
+<td>Once — a plausible course list and an achievements block. Both were <strong>deleted</strong> when the author confirmed he did not want them (see <code>docs/ai/AI_LOG.md</code>, E09).</td>
+</tr>
+<tr>
+<td>Is the text biased?</td>
+<td>Reviewed for gendered language, exaggerated claims and cultural assumptions; the copy stays factual and neutral. Kazakh and Russian are written as first-class languages, not as translations of an English "original".</td>
+</tr>
+<tr>
+<td>Who owns the result?</td>
+<td>The author. The code is MIT-licensed; the texts are the author's own.</td>
+</tr>
+<tr>
+<td>Is the AI disclosed?</td>
+<td>Yes — in the README, in <code>AGENTS.md</code>, in this document and in the AI-use record required by the assignment.</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Verification</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Command / method</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phone number absent</td>
+<td><code>py -3 tools/check_links.py</code> (<code>PHONE_PATTERN</code>)</td>
+<td>0 matches in 17 pages</td>
+</tr>
+<tr>
+<td>No visible placeholders</td>
+<td>same script (<code>TODO</code> scan outside comments)</td>
+<td>0 matches</td>
+</tr>
+<tr>
+<td>No unexpected external hosts</td>
+<td>same script (<code>ALLOWED_EXTERNAL</code>)</td>
+<td>0 violations</td>
+</tr>
+<tr>
+<td>All local assets exist</td>
+<td>same script (<code>href</code>/<code>src</code> resolution)</td>
+<td>0 broken references</td>
+</tr>
+<tr>
+<td>No cookies or storage beyond the language key</td>
+<td>browser DevTools → Application</td>
+<td>Only <code>localStorage["tsis.lang"]</code></td>
+</tr>
+<tr>
+<td>No third-party network requests</td>
+<td>browser Performance panel</td>
+<td>1 host (the site itself)</td>
+</tr>
+<tr>
+<td>Privacy statement present in all languages</td>
+<td>browser check of <code>/kz|ru|en/contact.html</code></td>
+<td>Present, identical structure</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>Part 3 — Software design and UML models (T3)</h1>
+<hr>
+<h2>1. Sitemap</h2>
+<p><img alt="Diagram 1 — rendered from the source below" src="evidence/diagrams/diagram-2b7c8b2479.png"></p>
+<p><em>Diagram 1 — rendered. The editable Mermaid source follows.</em></p>
+<pre><code class="language-mermaid">graph TD
+    Root[&quot;/ — language gateway&lt;br/&gt;(static, 3 choices)&quot;]
+
+    Root --&gt; KZ[&quot;/kz/ — Қазақша&quot;]
+    Root --&gt; RU[&quot;/ru/ — Русский&quot;]
+    Root --&gt; EN[&quot;/en/ — English&quot;]
+    Root -.-&gt; E404[&quot;404.html — custom error page&quot;]
+
+    KZ --&gt; KZ1[&quot;index.html — Басты бет&quot;] --&gt; KZ2[&quot;education.html — Білім&quot;]
+    KZ2 --&gt; KZ3[&quot;portfolio.html — Портфолио&quot;] --&gt; KZ4[&quot;about.html — Мен туралы&quot;]
+    KZ4 --&gt; KZ5[&quot;contact.html — Байланыс&quot;]
+
+    RU --&gt; RU1[&quot;index.html — Главная&quot;] --&gt; RU2[&quot;education.html — Образование&quot;]
+    RU2 --&gt; RU3[&quot;portfolio.html — Портфолио&quot;] --&gt; RU4[&quot;about.html — Обо мне&quot;]
+    RU4 --&gt; RU5[&quot;contact.html — Контакты&quot;]
+
+    EN --&gt; EN1[&quot;index.html — Home&quot;] --&gt; EN2[&quot;education.html — Education&quot;]
+    EN2 --&gt; EN3[&quot;portfolio.html — Portfolio&quot;] --&gt; EN4[&quot;about.html — About&quot;]
+    EN4 --&gt; EN5[&quot;contact.html — Contact&quot;]
+</code></pre>
+<p>Fifteen content pages, one gateway and one error page — 17 HTML files in
+total. The three language trees are structurally identical by construction:
+the same template renders them. The arrows inside each language group follow
+the order of the header navigation; every page also links to every other page
+of its language through that navigation, so the arrows describe reading order,
+not the only route.</p>
+<h2>2. Low-fidelity wireframes</h2>
+<h3>2.1 Desktop — Home (≥ 1181 px)</h3>
+<pre><code>┌──────────────────────────────────────────────────────────────────────┐
+│ skip-link (hidden until focused)                                     │
+├──────────────────────────────────────────────────────────────────────┤
+│ [НН] Nurtugan Nursetov      Home Education Portfolio About Contact   │
+│      KBTU · Info Systems                             ҚАЗ  РУС  [ENG] │  sticky
+├──────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│   01 · Personal site                       ┌───────────────────────┐ │
+│   Nurtugan Nursetov                        │                       │ │
+│   Information Systems student · KBTU       │      monogram         │ │
+│   ─────────────────────────                │      (SVG sigil)      │ │
+│   Short introduction, two lines.           │                       │ │
+│                                            └───────────────────────┘ │
+│   [ View portfolio → ]   [ Contact me ]                              │
+│                                                                      │
+├──────────────────────────────────────────────────────────────────────┤
+│  ┌────────────┐   ┌────────────┐   ┌────────────┐                    │
+│  │ Education  │   │ Portfolio  │   │ About me   │   3 equal cards    │
+│  │ 2 lines    │   │ 2 lines    │   │ 2 lines    │                    │
+│  │ Read →     │   │ Read →     │   │ Read →     │                    │
+│  └────────────┘   └────────────┘   └────────────┘                    │
+├──────────────────────────────────────────────────────────────────────┤
+│  Now — one line about current studies                                │
+├──────────────────────────────────────────────────────────────────────┤
+│  footer: © 2026 · e-mail · Telegram · Privacy        (single row)    │
+└──────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>2.2 Mobile — Home (≤ 620 px)</h3>
+<pre><code>┌───────────────────────────────┐
+│ [НН] Nurtugan      [☰ Menu]   │  sticky, 64 px
+├───────────────────────────────┤
+│  (menu closed by default)     │
+│                               │
+│  01 · Personal site           │
+│  Nurtugan Nursetov            │
+│  Information Systems          │
+│  student · KBTU               │
+│  ───────────────────          │
+│  Short introduction,          │
+│  three to four lines.         │
+│                               │
+│  ┌─────────────────────────┐  │
+│  │   monogram (SVG sigil)  │  │  order: -1, above the text
+│  └─────────────────────────┘  │
+│                               │
+│  [ View portfolio → ]         │  full-width buttons
+│  [ Contact me ]               │
+│                               │
+├───────────────────────────────┤
+│  ┌─────────────────────────┐  │
+│  │ Education        Read → │  │  1 column
+│  └─────────────────────────┘  │
+│  ┌─────────────────────────┐  │
+│  │ Portfolio        Read → │  │
+│  └─────────────────────────┘  │
+│  ┌─────────────────────────┐  │
+│  │ About me         Read → │  │
+│  └─────────────────────────┘  │
+├───────────────────────────────┤
+│  Now — one line               │
+├───────────────────────────────┤
+│  footer (stacked, centred)    │
+└───────────────────────────────┘
+
+Menu open:
+┌───────────────────────────────┐
+│ [НН] Nurtugan      [✕ Menu]   │  aria-expanded=&quot;true&quot;
+├───────────────────────────────┤
+│  Home                         │
+│  Education                    │
+│  Portfolio                    │
+│  About                        │
+│  Contact                      │
+│  ──────────────────────────   │
+│  ҚАЗ   РУС   ENG              │
+└───────────────────────────────┘
+</code></pre>
+<h3>2.3 Desktop — inner page (Education as the example)</h3>
+<pre><code>┌──────────────────────────────────────────────────────────────────────┐
+│ header (identical on every page)                                     │
+├──────────────────────────────────────────────────────────────────────┤
+│  01                                                                  │
+│  Education                          ← h1, one per page               │
+│  My study path from school to university.                            │
+│                                                                      │
+│  ┌─ 01 ────────────────────────────────────────────────────────────┐ │
+│  │ SCHOOL                                                          │ │
+│  │ Secondary school No. 83                                         │ │
+│  │ Kyzylorda region, Aral district                                 │ │
+│  │ Secondary education.                                            │ │
+│  └─────────────────────────────────────────────────────────────────┘ │
+│  ┌─ 02 ────────────────────────────────────────────────────────────┐ │
+│  │ 2025 — PRESENT                                                  │ │
+│  │ Kazakh-British Technical University (KBTU)                      │ │
+│  │ Almaty · Information Systems, bachelor's programme              │ │
+│  └─────────────────────────────────────────────────────────────────┘ │
+├──────────────────────────────────────────────────────────────────────┤
+│ footer                                                               │
+└──────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<p>Portfolio and Contact use a card grid (3 columns ≥ 961 px, 2 columns
+621–960 px, 1 column ≤ 620 px); About uses a two-column prose grid that
+collapses to one column at 960 px.</p>
+<h3>2.4 Mobile — inner page</h3>
+<pre><code>┌───────────────────────────────┐
+│ header + [☰ Menu]             │
+├───────────────────────────────┤
+│  01                           │
+│  Education                    │
+│  My study path…               │
+│                               │
+│  ┌─ 01 ────────────────────┐  │
+│  │ SCHOOL                  │  │
+│  │ Secondary school No. 83 │  │
+│  │ Kyzylorda region…       │  │
+│  └─────────────────────────┘  │
+│  ┌─ 02 ────────────────────┐  │
+│  │ 2025 — PRESENT          │  │
+│  │ KBTU                    │  │
+│  │ Information Systems     │  │
+│  └─────────────────────────┘  │
+├───────────────────────────────┤
+│ footer (stacked)              │
+└───────────────────────────────┘
+</code></pre>
+<h2>3. Language-switch sequence</h2>
+<p>The switcher is a set of ordinary links — it works with JavaScript disabled.</p>
+<p><img alt="Diagram 2 — rendered from the source below" src="evidence/diagrams/diagram-8568ec04ca.png"></p>
+<p><em>Diagram 2 — rendered. The editable Mermaid source follows.</em></p>
+<pre><code class="language-mermaid">sequenceDiagram
+    actor V as Visitor
+    participant P as Page /ru/education.html
+    participant JS as main.js
+    participant LS as localStorage
+    participant B as Build output
+
+    V-&gt;&gt;P: clicks &quot;ENG&quot;
+    P-&gt;&gt;JS: click on [data-lang-link=&quot;en&quot;]
+    JS-&gt;&gt;LS: setItem(&quot;tsis.lang&quot;, &quot;en&quot;)
+    P-&gt;&gt;B: navigate to /en/education.html
+    B--&gt;&gt;V: same page, &lt;html lang=&quot;en&quot;&gt;, English copy
+    Note over JS: On the gateway &quot;/&quot;, main.js reads tsis.lang,&lt;br/&gt;then navigator.language, and redirects once.&lt;br/&gt;&quot;/?choose=1&quot; always shows the chooser.
+</code></pre>
+<h2>4. Component diagram</h2>
+<p><img alt="Diagram 3 — rendered from the source below" src="evidence/diagrams/diagram-33897f22a9.png"></p>
+<p><em>Diagram 3 — rendered. The editable Mermaid source follows.</em></p>
+<pre><code class="language-mermaid">graph LR
+    subgraph Authoring[&quot;Authoring (local)&quot;]
+        CJ[&quot;content/content.json&lt;br/&gt;single source of truth&quot;]
+        BP[&quot;tools/build.py&lt;br/&gt;renderer&quot;]
+        CL[&quot;tools/check_links.py&lt;br/&gt;static checks&quot;]
+        FF[&quot;tools/fetch_fonts.py&lt;br/&gt;one-off font download&quot;]
+        CJ --&gt; BP
+        BP --&gt; CL
+        FF --&gt; FONTS
+    end
+
+    subgraph Output[&quot;public/ (deployed as-is)&quot;]
+        HTML[&quot;17 HTML pages&lt;br/&gt;kz/ ru/ en/ + / + 404&quot;]
+        CSS[&quot;assets/css/style.css&lt;br/&gt;assets/css/fonts.css&quot;]
+        JS[&quot;assets/js/main.js&quot;]
+        FONTS[&quot;assets/fonts/*.woff2&lt;br/&gt;12 files, self-hosted&quot;]
+        IMG[&quot;assets/img/*.svg&quot;]
+        SEO[&quot;sitemap.xml, robots.txt&quot;]
+        HTML --&gt; CSS
+        HTML --&gt; JS
+        HTML --&gt; FONTS
+        HTML --&gt; IMG
+        HTML --&gt; SEO
+    end
+
+    subgraph Runtime[&quot;Visitor's browser&quot;]
+        NAV[&quot;HTML + CSS rendering&quot;]
+        MENU[&quot;Mobile menu&lt;br/&gt;(progressive enhancement)&quot;]
+        LANG[&quot;Language memory&lt;br/&gt;localStorage: tsis.lang&quot;]
+        HTML --&gt; NAV
+        JS --&gt; MENU
+        JS --&gt; LANG
+    end
+
+    HOST[&quot;InfinityFree&lt;br/&gt;static hosting, HTTPS&quot;] --&gt; Runtime
+    Output --&gt; HOST
+</code></pre>
+<p>There is no server-side component, no database and no API: the deployed
+artefact is a directory of static files.</p>
+<h2>5. Architecture</h2>
+<h3>5.1 Repository layout</h3>
+<pre><code>content/content.json      all user-facing text, three languages
+tools/build.py            static site generator (Python 3, stdlib only)
+tools/check_links.py      automated checks (links, metadata, privacy)
+tools/fetch_fonts.py      one-off self-hosting of the two fonts
+public/                   generated site — this is what gets deployed
+  index.html              language gateway
+  kz/ ru/ en/             5 pages per language
+  404.html                custom error page
+  assets/css|js|fonts|img
+  sitemap.xml robots.txt
+docs/                     requirements, design, tests, AI log
+</code></pre>
+<h3>5.2 Build pipeline</h3>
+<ol>
+<li><code>build.py</code> loads and validates <code>content/content.json</code>.</li>
+<li>For each language it renders <code>head</code> (title, description, canonical,
+   <code>hreflang</code> for <code>kk</code>/<code>ru</code>/<code>en</code>/<code>x-default</code>, Open Graph, JSON-LD), header
+   (brand, navigation, language switcher), page body and footer.</li>
+<li>Page bodies are produced by five functions (<code>page_home</code>,
+   <code>page_education</code>, <code>page_portfolio</code>, <code>page_about</code>, <code>page_contact</code>) from the
+   same data shape, which guarantees structural parity.</li>
+<li>The build also writes the gateway, <code>404.html</code>, <code>sitemap.xml</code> and
+   <code>robots.txt</code>, and prints a warning for every <code>"draft": true</code> item.</li>
+<li><code>check_links.py</code> then verifies the output: every local reference exists,
+   one <code>h1</code>, <code>&lt;title&gt;</code>, description, <code>lang</code>, three <code>hreflang</code>s, no phone
+   number, no visible <code>TODO</code>, no unknown external host.</li>
+</ol>
+<h3>5.3 Page structure (semantic)</h3>
+<pre><code>body
+├─ a.skip-link                     → #main
+├─ header.site-header
+│   ├─ a.brand                     (monogram + name + role)
+│   ├─ button[data-nav-toggle]     aria-expanded, aria-controls=&quot;site-nav&quot;
+│   └─ nav#site-nav[data-nav]
+│       ├─ ul.nav-list             (5 links, aria-current=&quot;page&quot;)
+│       └─ ul.lang-list            (ҚАЗ / РУС / ENG, aria-current=&quot;true&quot;)
+├─ main#main
+│   ├─ header.page-head            h1 + lead
+│   └─ section …                   cards / timeline / prose / contact grid
+└─ footer.site-footer
+</code></pre>
+<h3>5.4 Navigation model</h3>
+<ul>
+<li>Five top-level pages; every page is reachable in <strong>one click</strong> from any
+  other page (two from the gateway).</li>
+<li>The current page is marked with <code>aria-current="page"</code> and a visible accent.</li>
+<li>The language switcher always links to <strong>the same page</strong> in the other
+  language, never to the home page.</li>
+<li>Below 1181 px the navigation becomes a drawer: <code>aria-expanded</code> is toggled,
+  the menu closes on <code>Escape</code> (focus returns to the button), on link
+  activation, on an outside click, and when the viewport grows past 1180 px.</li>
+<li>The footer repeats the contact links and the privacy link.</li>
+</ul>
+<h3>5.5 Language mechanism</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URLs</td>
+<td>Directory prefix: <code>/kz/</code>, <code>/ru/</code>, <code>/en/</code> — real, shareable, indexable URLs</td>
+</tr>
+<tr>
+<td>Markup</td>
+<td><code>&lt;html lang="kk|ru|en"&gt;</code>, <code>&lt;link rel="alternate" hreflang=…&gt;</code> for all three plus <code>x-default</code></td>
+</tr>
+<tr>
+<td>Content</td>
+<td><code>content/content.json</code> → <code>content.kk / content.ru / content.en</code>, identical key structure</td>
+</tr>
+<tr>
+<td>Switching</td>
+<td>Plain <code>&lt;a href&gt;</code> between the three trees — no JavaScript needed</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td><code>localStorage["tsis.lang"]</code> is written on click; a small inline script in the gateway's <code>&lt;head&gt;</code> reads it (then <code>navigator.language</code>) and redirects <strong>before the chooser is painted</strong>, so the visitor never sees a flash of the wrong page</td>
+</tr>
+<tr>
+<td>Escape hatch</td>
+<td><code>/?choose=1</code> always shows the language chooser</td>
+</tr>
+<tr>
+<td>Failure mode</td>
+<td>JavaScript disabled → the gateway shows three links; the site works normally</td>
+</tr>
+</tbody>
+</table>
+<h3>5.6 Data storage</h3>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Where it lives</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page text, metadata, contacts</td>
+<td><code>content/content.json</code> (build time)</td>
+<td>One editable source, no duplication</td>
+</tr>
+<tr>
+<td>Visitor's language preference</td>
+<td><code>localStorage["tsis.lang"]</code></td>
+<td>No cookie, no server, no personal data</td>
+</tr>
+<tr>
+<td>Everything else</td>
+<td>Nowhere</td>
+<td>No database, no form, no analytics, no logs under the author's control</td>
+</tr>
+</tbody>
+</table>
+<p>The only persisted value is a three-letter language code. It never leaves the
+browser and is not personal data.</p>
+<h3>5.7 Security and dependability</h3>
+<ul>
+<li>HTTPS is provided by InfinityFree; the site itself has no mixed content
+  (no external requests at all).</li>
+<li>No secrets, tokens or credentials in the repository; <code>.gitignore</code> excludes
+  local artefacts. Hosting credentials are not part of the submission.</li>
+<li>No user input is processed, so there is no injection surface; the only
+  dynamic values in HTML are escaped through <code>esc()</code> in the generator.</li>
+<li>External links use <code>rel="noopener"</code> (and <code>rel="me"</code> for identity links).</li>
+<li>Failure behaviour: unknown URL → <code>404.html</code> with links back to the three
+  language homes; missing JavaScript → full content and navigation still
+  work.</li>
+<li>Sources are backed up in Git and in a release archive.</li>
+</ul>
+<h2>6. Design decisions and trade-offs</h2>
+<h3>D-01 — Build-time generation from one JSON file</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chosen:</strong> <code>content.json</code> + Python generator</td>
+<td>One source of truth; structural parity guaranteed; real URLs; plain HTML output</td>
+<td>A build step before every deploy</td>
+</tr>
+<tr>
+<td>Client-side i18n (JS dictionary)</td>
+<td>No build step</td>
+<td>Content invisible without JS; one <code>&lt;html lang&gt;</code>; poor SEO</td>
+</tr>
+<tr>
+<td>15 hand-written HTML files</td>
+<td>No tooling</td>
+<td>Duplicated markup; translations drift; edits in 15 places</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trade-off accepted:</strong> a small local build step in exchange for guaranteed
+three-language parity — the requirement most likely to fail silently.</p>
+<h3>D-02 — Path-based languages instead of a cookie or query parameter</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chosen:</strong> <code>/kz/</code>, <code>/ru/</code>, <code>/en/</code></td>
+<td>Shareable and indexable URLs; correct <code>lang</code>; works without JS; <code>hreflang</code> is meaningful</td>
+<td>Three copies of the page tree in the output</td>
+</tr>
+<tr>
+<td><code>?lang=ru</code></td>
+<td>One page tree</td>
+<td>Bad SEO, ugly URLs, breaks when a link drops the parameter</td>
+</tr>
+<tr>
+<td>Cookie-only switching</td>
+<td>Invisible URLs</td>
+<td>Requires JS and a server or a flash of the wrong language; bad for sharing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trade-off accepted:</strong> more files in <code>public/</code> (they are generated, not
+maintained) in exchange for correct semantics and shareability.</p>
+<h3>D-03 — Self-hosted fonts instead of Google Fonts CDN</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chosen:</strong> 12 woff2 files in <code>assets/fonts/</code></td>
+<td>No third-party request; works offline; privacy statement stays true; consistent rendering</td>
+<td>+174 KB in the repository; fonts must be updated manually</td>
+</tr>
+<tr>
+<td>Google Fonts <code>&lt;link&gt;</code></td>
+<td>Zero maintenance</td>
+<td>Third-party request, IP disclosure, breaks the "no tracking" promise, fails behind some networks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trade-off accepted:</strong> repository size in exchange for privacy and
+reliability. Only latin + cyrillic + cyrillic-ext subsets are kept; the
+browser downloads only the subsets a page needs.</p>
+<h3>D-04 — Plain CSS with design tokens instead of a framework</h3>
+<p>Bootstrap or Tailwind were allowed. Plain CSS was chosen because the site has
+five simple page types, and a framework would add 30–300 KB plus a build
+toolchain for no benefit. Tokens in <code>:root</code> (colours, spacing, radii, type
+scale) keep the stylesheet maintainable and make the dark theme consistent.
+<strong>Trade-off:</strong> no ready-made components — about 1 100 lines of CSS written and
+reviewed by hand.</p>
+<h3>D-05 — Dark theme as the only theme</h3>
+<p>The author asked for a dark visual style. A single theme keeps contrast
+verification simple (every pair is measured once) and avoids a theme toggle
+that would need its own persistence and testing. <strong>Trade-off:</strong> no light mode;
+all contrast ratios were verified against the dark surfaces (text 16.25:1,
+muted 7.0:1, dim 5.77:1, accent 8.8:1 — all above WCAG AA 4.5:1).</p>
+<h2>7. Reuse and licences</h2>
+<table>
+<thead>
+<tr>
+<th>Reused element</th>
+<th>Author</th>
+<th>Licence</th>
+<th>How it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inter (400/500/600)</td>
+<td>Rasmus Andersson</td>
+<td>SIL OFL 1.1</td>
+<td>Self-hosted woff2, latin + cyrillic subsets</td>
+</tr>
+<tr>
+<td>Cormorant Garamond (600)</td>
+<td>Christian Thalmann</td>
+<td>SIL OFL 1.1</td>
+<td>Self-hosted woff2, display headings</td>
+</tr>
+<tr>
+<td>Python standard library</td>
+<td>Python Software Foundation</td>
+<td>PSF licence</td>
+<td>Build and check scripts</td>
+</tr>
+<tr>
+<td>Design references (Mihail Eric, Lex Fridman, Karpathy)</td>
+<td>—</td>
+<td>—</td>
+<td>Inspiration for layout only; no code, text or assets copied</td>
+</tr>
+</tbody>
+</table>
+<p>Everything else — HTML templates, CSS, JavaScript, SVG monograms, diagrams
+and texts — was produced for this project and is MIT-licensed (see
+<code>LICENSE</code>).</p>
+<h2>8. Accessibility design</h2>
+<ul>
+<li>Landmarks: <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>; one <code>h1</code> per page and a
+  descending heading order (<code>h1 → h2 → h3</code> only where nested).</li>
+<li>Skip link is the first focusable element and becomes visible on focus.</li>
+<li>Focus styles are explicit (<code>:focus-visible</code>, 2 px accent outline, 3 px
+  offset); the menu is operable with <code>Enter</code>, <code>Space</code> and <code>Escape</code>.</li>
+<li>Contrast: all text pairs ≥ 4.5:1; the accent is used for links and never as
+  the only carrier of meaning.</li>
+<li><code>prefers-reduced-motion: reduce</code> disables transitions and transforms.</li>
+<li>Images are decorative SVGs with <code>aria-hidden="true"</code>; no informative image
+  lacks a text alternative.</li>
+<li>The layout does not depend on JavaScript, colour or hover.</li>
+</ul>
+<h2>9. Responsive design</h2>
+<table>
+<thead>
+<tr>
+<th>Breakpoint</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ 1181 px</td>
+<td>Horizontal navigation, 3-column card grid, 2-column prose</td>
+</tr>
+<tr>
+<td>961–1180 px</td>
+<td>Navigation collapses into the drawer; cards stay 3 columns</td>
+</tr>
+<tr>
+<td>621–960 px</td>
+<td>Hero becomes one column (sigil first), cards 2 columns, prose 1 column</td>
+</tr>
+<tr>
+<td>≤ 620 px</td>
+<td>Single column everywhere, full-width buttons, smaller type scale, tighter spacing</td>
+</tr>
+</tbody>
+</table>
+<p>Verified with no horizontal scrolling at 360, 768 and 1280 px on all five
+pages of all three languages (see <code>docs/04_Test_Plan.md</code>, TC-05).</p>
+<hr>
+<h1>Part 4 — Requirements traceability (T6)</h1>
+<p>Every acceptance criterion from <code>docs/01_Requirements.md</code> is traced to the
+design element that satisfies it, the file that implements it, the test that
+proves it and the result. Test IDs refer to <code>docs/04_Test_Plan.md</code>.</p>
+<h2>1. Acceptance criteria → design → implementation → test</h2>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Criterion (short)</th>
+<th>Design element</th>
+<th>Implementation</th>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-01</td>
+<td>Home <code>h1</code> shows the name and the role "Information Systems student · KBTU"</td>
+<td>Hero block (§2.1 of <code>03_Design.md</code>)</td>
+<td><code>tools/build.py: page_home</code>, <code>content.json → content.*.pages.home</code></td>
+<td>TC-03, TC-09</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-02</td>
+<td>Current language is marked, the other two are one click away</td>
+<td>Language switcher in the header</td>
+<td><code>render_header</code>, <code>lang-list a[aria-current="true"]</code></td>
+<td>TC-03, TC-04</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td>Activating "ENG" opens the same page in English with <code>&lt;html lang="en"&gt;</code></td>
+<td>Path-based language trees</td>
+<td><code>href_for()</code> + <code>render_head</code></td>
+<td>TC-04</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-04</td>
+<td>Switching from Education in RU to KZ stays on Education</td>
+<td>Same-page language links</td>
+<td><code>render_header</code> builds <code>kz/education.html</code> from the current page key</td>
+<td>TC-04</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-05</td>
+<td>Education lists the previous school with region and the university with major and start year</td>
+<td>Education timeline</td>
+<td><code>page_education</code>, <code>content.*.pages.education.timeline</code></td>
+<td>TC-03, manual read</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-06</td>
+<td>The university entry states the major (Information Systems) and the start year (2025)</td>
+<td>Timeline item 2</td>
+<td><code>content.json</code> (all three languages)</td>
+<td>manual read, TC-02</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-07</td>
+<td>Portfolio shows at least one project with description and technology tags, plus a skills list</td>
+<td>Project cards + skills list</td>
+<td><code>page_portfolio</code></td>
+<td>TC-03, manual read</td>
+<td>PASS (3 projects)</td>
+</tr>
+<tr>
+<td>AC-07a</td>
+<td>About lists future plans in the page language</td>
+<td>Plans block on About</td>
+<td><code>page_about</code>, <code>content.*.pages.about.plans</code></td>
+<td>TC-03</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-08</td>
+<td>Activating the e-mail card opens a message to the published address</td>
+<td>Contact card</td>
+<td><code>page_contact</code> (<code>mailto:</code>)</td>
+<td>TC-11</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-09</td>
+<td>Activating the Telegram card opens <code>https://t.me/nurtu9</code> in a new tab</td>
+<td>Contact card</td>
+<td><code>page_contact</code> (<code>target="_blank" rel="me noopener"</code>)</td>
+<td>TC-11</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-10</td>
+<td>At 360 px there is no horizontal scrolling and text is readable</td>
+<td>Mobile layout, ≤ 620 px rules</td>
+<td><code>style.css</code> §18</td>
+<td>TC-05, TC-14</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-11</td>
+<td>Tapping the menu button opens the navigation, <code>aria-expanded</code> becomes <code>true</code>, Escape or a second tap closes it</td>
+<td>Mobile drawer</td>
+<td><code>main.js: initNav</code>, <code>aria-expanded</code> in <code>render_header</code></td>
+<td>TC-06</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-12</td>
+<td>The first focusable element is the skip link and it becomes visible on focus</td>
+<td>Skip link</td>
+<td><code>render_layout</code>, <code>.skip-link:focus</code></td>
+<td>TC-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-13</td>
+<td>The active page link has <code>aria-current="page"</code>; the current language has <code>aria-current="true"</code></td>
+<td>Header state</td>
+<td><code>render_header</code></td>
+<td>TC-03</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>AC-14</td>
+<td>The phone number does not occur anywhere in the repository</td>
+<td>Privacy rule</td>
+<td><code>check_links.py: PHONE_PATTERN</code></td>
+<td>TC-02</td>
+<td>PASS (0 matches)</td>
+</tr>
+<tr>
+<td>AC-15</td>
+<td>The privacy statement says what is published, what is not, and that no cookies/analytics are used</td>
+<td>Privacy block on Contact</td>
+<td><code>content.*.pages.contact.privacy</code></td>
+<td>manual read, TC-11</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Functional requirements</h2>
+<table>
+<thead>
+<tr>
+<th>FR</th>
+<th>Requirement</th>
+<th>Implemented by</th>
+<th>Verified by</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01</td>
+<td>Language switcher on every page, same page in the chosen language</td>
+<td><code>render_header</code>, <code>href_for</code></td>
+<td>TC-03, TC-04</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>Chosen language remembered at the site root</td>
+<td>Inline gateway script in <code>render_gateway</code> + <code>main.js: initLanguageMemory</code></td>
+<td>TC-13</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>Home shows name, role, intro, links to Portfolio and Contact</td>
+<td><code>page_home</code></td>
+<td>TC-03</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>Education shows KBTU, major, school No. 83, region, start year 2025</td>
+<td><code>page_education</code></td>
+<td>AC-05, AC-06</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>Portfolio lists projects with descriptions, technologies and a skills list</td>
+<td><code>page_portfolio</code></td>
+<td>AC-07</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>About describes interests and plans</td>
+<td><code>page_about</code></td>
+<td>AC-07a</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>FR-07</td>
+<td>Contact lists e-mail, Telegram and a privacy statement</td>
+<td><code>page_contact</code></td>
+<td>AC-08, AC-09, AC-15</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>FR-08</td>
+<td>Links are functional; external links open safely</td>
+<td><code>page_contact</code>, <code>page_portfolio</code></td>
+<td>TC-11</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>FR-09</td>
+<td>Below 1181 px the navigation becomes a toggleable menu that closes on Escape, link activation and outside click</td>
+<td><code>main.js: initNav</code>, CSS §18</td>
+<td>TC-06</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>Unique title, description, canonical and three <code>hreflang</code> alternates per page</td>
+<td><code>render_head</code></td>
+<td>TC-02, TC-10</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>Deployable as static files, works over HTTPS without a server runtime</td>
+<td><code>public/</code> output, <code>README.md</code></td>
+<td>TC-01, TC-19</td>
+<td>MET (live at <a href="https://25b031441.freedev.app/">https://25b031441.freedev.app/</a>)</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>No phone number, address, grades or documents published</td>
+<td>Content model + <code>check_links.py</code></td>
+<td>TC-02, AC-14</td>
+<td>MET</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Non-functional requirements</h2>
+<table>
+<thead>
+<tr>
+<th>NFR</th>
+<th>Requirement</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-01</td>
+<td>WCAG 2.1 AA targets</td>
+<td>Skip link, landmarks, one <code>h1</code>, focus styles, contrast 16.25/7.00/5.77/8.80; Lighthouse accessibility 1.00 × 15 pages</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>NFR-02</td>
+<td>Responsive 320–1920 px</td>
+<td>45 measurements at 360/768/1280, no overflow; a 390 px live render (<code>docs/evidence/07-mobile-390.png</code>) and the author's phone (TC-18)</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>NFR-03</td>
+<td>No third-party requests, ≤ 600 KB first page</td>
+<td>1 host only; 145 KB cold load of the English home page</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>NFR-04</td>
+<td>One content source, no duplicated strings, tokens in CSS</td>
+<td><code>content/content.json</code> + generator; <code>:root</code> tokens</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>NFR-05</td>
+<td>HTTPS, no cookies/analytics, no secrets, <code>rel="noopener"</code></td>
+<td>Live HTTPS certificate, privacy statement, resource list, repository scan</td>
+<td>MET (HTTP→HTTPS redirect is a panel setting, still open)</td>
+</tr>
+<tr>
+<td>NFR-06</td>
+<td>Any page in ≤ 2 clicks, identical navigation</td>
+<td>Header nav on every page</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>NFR-07</td>
+<td>Chrome, Edge, Firefox, Safari; readable without JS</td>
+<td>Chromium 158 (Chrome + Edge); no-JS test TC-14</td>
+<td>PARTIAL (Firefox/Safari not run)</td>
+</tr>
+<tr>
+<td>NFR-08</td>
+<td>Unique metadata, sitemap, robots, structured data</td>
+<td><code>sitemap.xml</code>, <code>robots.txt</code>, JSON-LD Person; Lighthouse SEO 1.00</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>NFR-09</td>
+<td>No broken links/assets, custom 404</td>
+<td><code>check_links.py</code>, TC-12</td>
+<td>MET</td>
+</tr>
+<tr>
+<td>NFR-10</td>
+<td>Deployment = copy <code>public/</code>, no server build</td>
+<td><code>README.md</code>, live upload through the file manager</td>
+<td>MET</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Assignment tasks → evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Required evidence</th>
+<th>Where it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 Requirements and Agile plan</td>
+<td>Audience, scope, constraints, risks, ≥ 8 FR, ≥ 6 NFR, ≥ 6 user stories with Given/When/Then, backlog, 2 iterations</td>
+<td><code>docs/01_Requirements.md</code></td>
+</tr>
+<tr>
+<td>T2 Content, privacy, ethics</td>
+<td>Inventory for three languages, public/private/omitted, risk assessment, contact without oversharing</td>
+<td><code>docs/02_Content_Privacy_Ethics.md</code></td>
+</tr>
+<tr>
+<td>T3 Design and UML</td>
+<td>Sitemap, desktop/mobile wireframes, sequence + component diagrams (Mermaid), architecture, language mechanism, storage, ≥ 2 design decisions, reuse/licences</td>
+<td><code>docs/03_Design.md</code></td>
+</tr>
+<tr>
+<td>T4 Vibe-coded implementation</td>
+<td>Semantic HTML, separated content, repository, README, AGENTS.md, removed placeholders</td>
+<td><code>public/</code>, <code>tools/</code>, <code>README.md</code>, <code>AGENTS.md</code></td>
+</tr>
+<tr>
+<td>T5 Trilingual experience</td>
+<td>Three complete trees, switcher on every page, correct <code>lang</code>, UTF-8, proofread</td>
+<td>TC-03, TC-04, TC-05</td>
+</tr>
+<tr>
+<td>T6 Testing, security, quality</td>
+<td>Traceability, ≥ 12 executed tests, defects and fixes, security checks</td>
+<td><code>docs/04_Test_Plan.md</code>, this document</td>
+</tr>
+<tr>
+<td>T7 AI workflow and agentic review</td>
+<td>≥ 6 exchanges with exact prompts, accepted/corrected/rejected suggestions</td>
+<td><code>docs/ai/AI_LOG.md</code></td>
+</tr>
+<tr>
+<td>T8 Deployment and launch</td>
+<td>Public URL, commit ID, date, screenshots, limitations, 400–600 word reflection</td>
+<td><code>docs/06_Launch.md</code> (live at <a href="https://25b031441.freedev.app/">https://25b031441.freedev.app/</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Coverage summary</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Total</th>
+<th>Verified</th>
+<th>Partial / pending</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceptance criteria</td>
+<td>16</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Functional requirements</td>
+<td>12</td>
+<td>12</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Non-functional requirements</td>
+<td>10</td>
+<td>8</td>
+<td>2 (HTTP→HTTPS redirect; Firefox/Safari)</td>
+</tr>
+<tr>
+<td>Test cases</td>
+<td>19</td>
+<td>17</td>
+<td>2 (TC-17 partial: no Firefox/Safari; TC-18 partial: real device passed, no second person)</td>
+</tr>
+</tbody>
+</table>
+<p>No requirement is silently unmet: everything that is not yet verified is
+listed with its blocker in <code>docs/04_Test_Plan.md</code> §8.</p>
+<hr>
+<h1>Part 5 — Testing, security and quality (T6)</h1>
+<hr>
+<h2>1. Scope</h2>
+<table>
+<thead>
+<tr>
+<th>In scope</th>
+<th>Out of scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 content pages (5 pages × 3 languages), gateway, 404</td>
+<td>Server-side code (there is none)</td>
+</tr>
+<tr>
+<td>Navigation, language switching, mobile menu</td>
+<td>User accounts and authentication</td>
+</tr>
+<tr>
+<td>Responsiveness at 360 / 768 / 1280 px</td>
+<td>Payment, analytics</td>
+</tr>
+<tr>
+<td>Accessibility (WCAG 2.1 AA targets), metadata, SEO</td>
+<td>Load testing (static files)</td>
+</tr>
+<tr>
+<td>Links, assets, privacy checks</td>
+<td>Post-deployment checks are recorded in <code>docs/06_Launch.md</code> §4</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Environment</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS</td>
+<td>Windows 11 (10.0.26200)</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.15.2</td>
+</tr>
+<tr>
+<td>Browser (automated)</td>
+<td>Chromium 158.0.8127.37 (in-app browser tool)</td>
+</tr>
+<tr>
+<td>Browser (manual)</td>
+<td>Chrome 158.0.8127.37, Edge 158.0.4370.45</td>
+</tr>
+<tr>
+<td>Server</td>
+<td><code>py -3 -m http.server 8123 --bind 127.0.0.1</code> in <code>public/</code></td>
+</tr>
+<tr>
+<td>Live site</td>
+<td><a href="https://25b031441.freedev.app/">https://25b031441.freedev.app/</a> (InfinityFree, HTTPS)</td>
+</tr>
+<tr>
+<td>Accessibility/SEO audit</td>
+<td>Lighthouse 12.x (built into the browser tool)</td>
+</tr>
+<tr>
+<td>Test data</td>
+<td>None — the site has no forms, no accounts, no input</td>
+</tr>
+</tbody>
+</table>
+<p>The local server serves exactly the same files that will be uploaded to
+InfinityFree, so local results transfer to the deployed site except for
+hosting-specific behaviour (HTTPS certificate, 404 handling, compression).</p>
+<h2>3. Approach</h2>
+<ol>
+<li><strong>Automated static checks</strong> — <code>tools/check_links.py</code> after every build:
+   broken references, one <code>h1</code>, <code>&lt;title&gt;</code>, description, <code>lang</code>, three
+   <code>hreflang</code>s, phone-number pattern, visible <code>TODO</code>, unexpected external
+   hosts.</li>
+<li><strong>Automated browser checks</strong> — scripted Chromium: layout measurements at
+   three widths on all pages, menu state transitions, language switching,
+   console errors, gateway and 404 behaviour.</li>
+<li><strong>Lighthouse</strong> — accessibility, best-practices and SEO on all 15 pages.</li>
+<li><strong>Manual review</strong> — the author reads every page in three languages and
+   checks the visual result, including the live site on his own phone (TC-18);
+   the "another person" part of T6 is not covered (§8).</li>
+</ol>
+<h2>4. Entry and exit criteria</h2>
+<ul>
+<li><strong>Entry:</strong> <code>py -3 tools/build.py</code> completes with no errors and no draft
+  warnings.</li>
+<li><strong>Exit (met):</strong> every automated test passes, Lighthouse accessibility ≥ 0.95
+  on all pages, no open severity-1/2 defects.</li>
+<li><strong>Exit (not met):</strong> the second-person part of the manual test was not covered
+  (§8); the real-device part passed (TC-18). The post-deployment pass is
+  complete (<code>docs/06_Launch.md</code> §4).</li>
+</ul>
+<h2>5. Test cases and results</h2>
+<p>Status: <strong>PASS</strong> = executed with the stated result; <strong>PARTIAL</strong> = executed with a
+known gap; <strong>PENDING</strong> = planned but not executable in this environment.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Area</th>
+<th>Covers</th>
+<th>What was done</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-01</td>
+<td>Build integrity</td>
+<td>NFR-04, NFR-10</td>
+<td><code>py -3 tools/build.py</code></td>
+<td>17 pages, no errors, no drafts</td>
+<td><code>Built 17 HTML pages for 3 languages</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-02</td>
+<td>Static checks</td>
+<td>FR-10, FR-12, NFR-09</td>
+<td><code>py -3 tools/check_links.py</code></td>
+<td>0 problems</td>
+<td><code>OK: 17 HTML pages, no broken references, no privacy leaks</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-03</td>
+<td>Navigation</td>
+<td>FR-01, NFR-06</td>
+<td>Opened all 15 pages, read the header nav and <code>aria-current</code></td>
+<td>5 links on every page, current page marked</td>
+<td>5 links on every page; exactly one <code>aria-current="page"</code> per page</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-04</td>
+<td>Language switch</td>
+<td>FR-01, AC-03, AC-04</td>
+<td>On <code>/ru/about.html</code> clicked <code>ENG</code></td>
+<td><code>/en/about.html</code>, <code>&lt;html lang="en"&gt;</code>, same page</td>
+<td><code>/en/about.html</code>, <code>lang="en"</code>, <code>h1</code> = "About"</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-05</td>
+<td>Responsiveness</td>
+<td>FR-09, NFR-02, AC-10</td>
+<td>Rendered all 15 pages in 360, 768, 1280 px frames and compared <code>scrollWidth</code> with <code>innerWidth</code></td>
+<td>No horizontal overflow at any width</td>
+<td>45/45 page-width combinations: no overflow</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-06</td>
+<td>Mobile menu</td>
+<td>FR-09, AC-11</td>
+<td>At 360 px: clicked the toggle, read <code>aria-expanded</code>, pressed <code>Escape</code></td>
+<td>Opens, <code>aria-expanded="true"</code>, closes on Escape, focus returns to the button</td>
+<td>Exactly that; menu height 351 px, focus returned to the toggle</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-07</td>
+<td>Keyboard / skip link</td>
+<td>NFR-01, AC-12</td>
+<td>Read the DOM focus order and the <code>.skip-link:focus</code> rule</td>
+<td>Skip link is the first focusable element and becomes visible on focus</td>
+<td>Skip link is first (<code>firstFocusable: true</code>); <code>:focus</code> sets <code>top: 12px</code> (from <code>-100px</code>); no other element precedes it</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-08</td>
+<td>Colour contrast</td>
+<td>NFR-01</td>
+<td>Computed WCAG ratios for every text/background pair; Lighthouse <code>color-contrast</code></td>
+<td>≥ 4.5:1</td>
+<td>text 16.25, muted 7.00, dim 5.77, accent 8.80 — 0 Lighthouse findings</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-09</td>
+<td>Accessibility audit</td>
+<td>NFR-01</td>
+<td>Lighthouse on 15 pages</td>
+<td>≥ 0.95, no serious findings</td>
+<td>1.00 on all 15 pages, 0 failures</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-10</td>
+<td>Metadata / SEO</td>
+<td>FR-10, NFR-08</td>
+<td>Lighthouse SEO + manual read of <code>&lt;head&gt;</code></td>
+<td>Unique titles, descriptions, canonical, 3 <code>hreflang</code> + <code>x-default</code></td>
+<td>1.00 on all 15 pages; titles unique; <code>sitemap.xml</code> and <code>robots.txt</code> present</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-11</td>
+<td>Contact links</td>
+<td>FR-07, FR-08, AC-08, AC-09</td>
+<td>Read the rendered links and their <code>rel</code> attributes on all three Contact pages</td>
+<td><code>mailto:</code> to the published address, <code>t.me/nurtu9</code> in a new tab, <code>noopener</code> set</td>
+<td><code>mailto:nurtugannursitov@gmail.com</code>; <code>https://t.me/nurtu9</code> with <code>rel="me noopener"</code>; both in all three languages</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-12</td>
+<td>Error page</td>
+<td>NFR-09</td>
+<td>Opened <code>/404.html</code></td>
+<td>Custom page, <code>h1</code> "404", links to the three languages</td>
+<td>Title "404 — Page not found", one <code>h1</code>, links to <code>kz/</code>, <code>ru/</code>, <code>en/</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-13</td>
+<td>Gateway and language memory</td>
+<td>FR-02</td>
+<td>Opened <code>/</code>, <code>/?choose=1</code>; set and cleared <code>localStorage["tsis.lang"]</code></td>
+<td>Gateway offers three languages; <code>?choose=1</code> always shows it; the stored choice is used without a visible flash</td>
+<td>3 gateway links; <code>?choose=1</code> bypasses the redirect; with <code>tsis.lang=kz</code> the root lands on <code>/kz/index.html</code>; the redirect runs from an inline <code>&lt;head&gt;</code> script, so the chooser is not painted</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-14</td>
+<td>JavaScript disabled</td>
+<td>NFR-07</td>
+<td>Removed the <code>js</code> class at 360, 768, 1280 px</td>
+<td>Content readable, navigation reachable, no overflow</td>
+<td>Navigation renders as a visible list (320 px tall at 360 px), no overflow, toggle hidden</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-15</td>
+<td>Console and network</td>
+<td>NFR-03, NFR-09</td>
+<td>Read the console and resource list on every page</td>
+<td>0 errors, 1 host only</td>
+<td>0 errors, 0 warnings; all requests to the site's own origin</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-16</td>
+<td>Performance budget</td>
+<td>NFR-03</td>
+<td>Cold load of <code>/en/index.html</code> (fresh origin)</td>
+<td>≤ 600 KB transferred</td>
+<td>145 KB total (HTML 7 KB, CSS 27 KB, JS 4 KB, 5 font files)</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>TC-17</td>
+<td>Cross-browser</td>
+<td>NFR-07</td>
+<td>Chrome and Edge (same Chromium engine)</td>
+<td>Identical rendering</td>
+<td>Identical rendering, no console errors</td>
+<td>PARTIAL — Firefox and Safari not available on this machine</td>
+</tr>
+<tr>
+<td>TC-18</td>
+<td>Manual usability test</td>
+<td>T6 (assignment)</td>
+<td>The author opened the live HTTPS site on his own phone and walked through Home, Education, Portfolio, Contact, the drawer and the language switch</td>
+<td>No blocking issue</td>
+<td>Everything works, no defect found; the "at least one other person" part of T6 was not covered</td>
+<td>PARTIAL — real-device pass by the author; no second person</td>
+</tr>
+<tr>
+<td>TC-19</td>
+<td>Deployed-site checks</td>
+<td>T8, FR-11</td>
+<td>Opened the live HTTPS site: gateway, 15 pages, language switch, 404, sitemap, robots, console</td>
+<td>Same results over HTTPS</td>
+<td>15/15 pages with correct <code>lang</code>/titles, 12 fonts, 0 console errors; 404 and sitemap served; root redirects to the browser language</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h3>5.1 Lighthouse results (29 November 2026)</h3>
+<p>All 15 content pages were audited after the final build:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Accessibility</th>
+<th>Best practices</th>
+<th>SEO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kz/index.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>kz/education.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>kz/portfolio.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>kz/about.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>kz/contact.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>ru/index.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>ru/education.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>ru/portfolio.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>ru/about.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>ru/contact.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>en/index.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>en/education.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>en/portfolio.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>en/about.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>en/contact.html</code></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Responsive matrix (TC-05)</h3>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>360 px</th>
+<th>768 px</th>
+<th>1280 px</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home</td>
+<td>no overflow, drawer</td>
+<td>no overflow, drawer</td>
+<td>no overflow, inline nav</td>
+</tr>
+<tr>
+<td>Education</td>
+<td>no overflow, drawer</td>
+<td>no overflow, drawer</td>
+<td>no overflow, inline nav</td>
+</tr>
+<tr>
+<td>Portfolio</td>
+<td>no overflow, drawer</td>
+<td>no overflow, drawer</td>
+<td>no overflow, inline nav</td>
+</tr>
+<tr>
+<td>About</td>
+<td>no overflow, drawer</td>
+<td>no overflow, drawer</td>
+<td>no overflow, inline nav</td>
+</tr>
+<tr>
+<td>Contact</td>
+<td>no overflow, drawer</td>
+<td>no overflow, drawer</td>
+<td>no overflow, inline nav</td>
+</tr>
+</tbody>
+</table>
+<p>The same matrix was executed for <code>kz/</code>, <code>ru/</code> and <code>en/</code> (45 measurements).
+The navigation breakpoint was additionally probed at 1025, 1108, 1180, 1181,
+1280 and 1440 px on the Russian pages (the longest labels): no overflow at any
+width, the drawer appears up to 1180 px and the inline navigation from 1181 px.</p>
+<h2>6. Defects found and fixed</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Found in</th>
+<th>Defect</th>
+<th>Severity</th>
+<th>Fix</th>
+<th>Re-test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-01</td>
+<td>Lighthouse</td>
+<td>Brand link had <code>aria-label="Name — Home"</code>, so the visible text was not part of the accessible name (<code>label-content-name-mismatch</code>)</td>
+<td>2</td>
+<td>Removed the <code>aria-label</code>, added a visually hidden "— Home" to the visible text</td>
+<td>Lighthouse 1.00</td>
+</tr>
+<tr>
+<td>D-02</td>
+<td>Lighthouse</td>
+<td>Heading order skipped a level: <code>h1 → h3</code> on Home cards and the Education timeline</td>
+<td>2</td>
+<td>Cards and timeline titles are now <code>h2</code>; class-based styling unchanged</td>
+<td>Lighthouse 1.00</td>
+</tr>
+<tr>
+<td>D-03</td>
+<td>Lighthouse</td>
+<td>Contact labels used <code>#7d7588</code> on <code>#15121b</code> = 4.2:1</td>
+<td>2</td>
+<td>Token <code>--text-dim</code> raised to <code>#948ca3</code> (5.77:1 on surfaces)</td>
+<td>Lighthouse 1.00</td>
+</tr>
+<tr>
+<td>D-04</td>
+<td>Font audit</td>
+<td>Inter 400/500/600 were the same file, so 500/600 were synthesised (faux bold)</td>
+<td>3</td>
+<td><code>fetch_fonts.py</code> now requests each weight separately; 12 distinct files</td>
+<td>Hashes differ; <code>document.fonts.check()</code> true for 400 and 600</td>
+</tr>
+<tr>
+<td>D-05</td>
+<td>No-JS review</td>
+<td>On screens ≤ 1180 px the navigation was hidden and only the JS toggle could open it</td>
+<td>2</td>
+<td><code>js</code> class on <code>&lt;html&gt;</code>; drawer rules apply only with JS, otherwise the nav renders as a visible list</td>
+<td>TC-14 passes at 360/768/1280</td>
+</tr>
+<tr>
+<td>D-06</td>
+<td><code>check_links.py</code></td>
+<td><code>meta.repo</code> still contained <code>TODO: add repository URL</code> and became visible in JSON-LD</td>
+<td>2</td>
+<td>Replaced with the public repository URL and added to <code>sameAs</code></td>
+<td><code>check_links.py</code> passes</td>
+</tr>
+<tr>
+<td>D-07</td>
+<td>Iteration 1</td>
+<td>Kicker repeated the <code>h1</code>; draft notes were visible; mobile menu was translucent; missing space before "→"; Russian pages used the Kazakh spelling; oversized mobile hero; nav wrapped at ~900 px</td>
+<td>2–3</td>
+<td>All fixed in iteration 1 (see <code>docs/ai/AI_LOG.md</code>, E05)</td>
+<td>Re-checked at 360/768/1280</td>
+</tr>
+<tr>
+<td>D-08</td>
+<td>Final audit</td>
+<td>Between 1025 and ~1167 px the desktop navigation of the Russian pages overflowed the viewport by up to 35 px (long labels: "Образование", "Портфолио", "Контакты")</td>
+<td>2</td>
+<td>The drawer breakpoint was raised from 1024 to 1180 px in CSS and in <code>main.js</code>; the inline navigation now needs 1167 px</td>
+<td>Re-measured at 1025/1108/1180/1181/1280/1440 px: no overflow</td>
+</tr>
+</tbody>
+</table>
+<p>No severity-1 (blocking) defect is open.</p>
+<h2>7. Security and dependability checks</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Method</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTPS</td>
+<td>Live site opened over <code>https://</code>; certificate valid; no mixed content</td>
+<td>MET — <code>https://25b031441.freedev.app/</code> loads with a valid certificate; <code>http://</code> is not yet redirected to <code>https://</code> (hosting panel setting, <code>docs/06_Launch.md</code> §4 item 10)</td>
+</tr>
+<tr>
+<td>Input validation</td>
+<td>No forms, no query parameters processed (except <code>?choose=1</code>, which is a boolean)</td>
+<td>Not applicable; nothing is accepted or stored</td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>Repository scan (<code>.env</code>, keys, tokens) and <code>.gitignore</code></td>
+<td>None present</td>
+</tr>
+<tr>
+<td>External links</td>
+<td><code>rel="noopener"</code> on all <code>target="_blank"</code> links</td>
+<td>Present on all</td>
+</tr>
+<tr>
+<td>Graceful failure</td>
+<td>Unknown URL, JS disabled, storage blocked</td>
+<td>404 page, visible nav fallback, <code>try/catch</code> around <code>localStorage</code></td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>Git history + release archive</td>
+<td>Repository with 6+ commits; archive at submission</td>
+</tr>
+<tr>
+<td>Third parties</td>
+<td>Resource list in DevTools</td>
+<td>1 host (own origin)</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Pending tests and why</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Blocker</th>
+<th>Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-18 — "another person" part</td>
+<td>No second person was available. The author tested the live site on his own phone and found no issues.</td>
+<td>If a classmate, friend or relative is available before 06.12.2026, one of them opens the site on a phone, performs five tasks (find education, switch language, open a project, contact, read privacy) and the result is recorded here. Otherwise the gap stays disclosed in the report and <code>docs/06_Launch.md</code> §7</td>
+</tr>
+<tr>
+<td>TC-17 — Firefox / Safari</td>
+<td>Not installed on this machine</td>
+<td>Optional: repeat the smoke test in Firefox before submission</td>
+</tr>
+</tbody>
+</table>
+<p>TC-19 (deployed-site checks) was executed on 29 November 2026 and passed; the
+full table is in <code>docs/06_Launch.md</code> §4. One hosting-level item remains open:
+<code>http://</code> is not redirected to <code>https://</code> (a panel setting, not a code defect).</p>
+<p>These are marked PENDING rather than PASS on purpose: an unexecuted test is
+not evidence.</p>
+<h2>9. Evidence index</h2>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build and check output</td>
+<td>terminal transcripts, <code>docs/ai/AI_LOG.md</code> (E05, E10–E12)</td>
+</tr>
+<tr>
+<td>Lighthouse JSON/HTML reports</td>
+<td>generated by the browser tool during this session (scores reproduced in §5.1)</td>
+</tr>
+<tr>
+<td>Responsive measurements</td>
+<td>§5.2 and the browser-tool session log</td>
+</tr>
+<tr>
+<td>Screenshots of the live site</td>
+<td><code>docs/evidence/</code> (desktop, gateway, 404, 390 px phone-width render)</td>
+</tr>
+<tr>
+<td>Defect fixes</td>
+<td>commits in the Git history, one per logical change</td>
+</tr>
+<tr>
+<td>AI prompts that produced the tests</td>
+<td><code>docs/ai/AI_LOG.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>Part 6 — Deployment, launch evidence and reflection (T8)</h1>
+<p><strong>Status:</strong> <strong>DEPLOYED</strong> — 29 November 2026, <a href="https://25b031441.freedev.app/">https://25b031441.freedev.app/</a></p>
+<hr>
+<h2>1. Target</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host</td>
+<td>InfinityFree, free plan</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>Free subdomain <code>25b031441.freedev.app</code> (matches <code>meta.domain</code>)</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>HTTPS (free certificate active)</td>
+</tr>
+<tr>
+<td>Document root</td>
+<td><code>htdocs/</code></td>
+</tr>
+<tr>
+<td>Artefact</td>
+<td>the contents of <code>public/</code> (17 HTML files + <code>assets/</code> + <code>sitemap.xml</code> + <code>robots.txt</code> + <code>.htaccess</code>)</td>
+</tr>
+<tr>
+<td>Server runtime</td>
+<td>none (static files only)</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Pre-flight (done locally)</h2>
+<ul>
+<li>[x] <code>py -3 tools/build.py</code> — 17 pages, no errors, no drafts.</li>
+<li>[x] <code>py -3 tools/check_links.py</code> — 0 problems.</li>
+<li>[x] Lighthouse 1.00 accessibility / best practices / SEO on all 15 pages.</li>
+<li>[x] Responsive check at 360 / 768 / 1280 px on all pages.</li>
+<li>[x] No phone number, address, grades or documents in the output.</li>
+<li>[x] No third-party runtime requests.</li>
+<li>[x] <code>meta.domain</code> matches the registered subdomain.</li>
+</ul>
+<h2>3. Upload procedure (executed)</h2>
+<ol>
+<li>Registered at InfinityFree and created the free subdomain
+   <code>25b031441.freedev.app</code>.</li>
+<li>Opened the control panel → <strong>Online File Manager</strong>.</li>
+<li>Deleted the default <code>index2.html</code> and the "files for your website should be
+   uploaded here!" placeholder.</li>
+<li>Uploaded the <strong>contents</strong> of <code>public/</code> into <code>htdocs/</code>: <code>index.html</code>,
+   <code>404.html</code>, <code>kz/</code>, <code>ru/</code>, <code>en/</code>, <code>assets/</code>, <code>sitemap.xml</code>, <code>robots.txt</code> and
+   the hidden <code>.htaccess</code> (UTF-8, custom 404, compression, cache headers).</li>
+<li>Activated the free SSL certificate.</li>
+<li>Opened the HTTPS URL and ran the checks in §4.</li>
+</ol>
+<blockquote>
+<p>Note: the first upload placed the <code>public</code> folder itself inside <code>htdocs</code>, so
+the site root had no <code>index.html</code>. The folder was opened, its contents moved
+up one level with the file manager's <strong>Move</strong> action, and the empty folder
+removed.</p>
+</blockquote>
+<h2>4. Post-deployment checks</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Check</th>
+<th>Expected</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>https://25b031441.freedev.app/</code> over HTTPS</td>
+<td>Gateway with three languages</td>
+<td><strong>PASS</strong> — gateway rendered, 3 links, valid certificate</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Each language home page opens</td>
+<td><code>/kz/</code>, <code>/ru/</code>, <code>/en/</code> render</td>
+<td><strong>PASS</strong> — all three, correct titles</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Language switch keeps the current page</td>
+<td>same page in the other language</td>
+<td><strong>PASS</strong> — <code>/ru/education.html</code> → <code>/en/education.html</code>, <code>lang="en"</code>, <code>localStorage["tsis.lang"]="en"</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Kazakh letters render correctly</td>
+<td>ә, ғ, қ, ң, ө, ү, һ, і without boxes</td>
+<td><strong>PASS</strong> — 12 font faces loaded, <code>lang="kk"</code> pages render</td>
+</tr>
+<tr>
+<td>5</td>
+<td>All 5 pages × 3 languages load with CSS, JS, fonts, favicon</td>
+<td>no 404 in the network panel</td>
+<td><strong>PASS</strong> — 15/15 pages, 0 broken images, 12 fonts</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Mobile layout on a narrow screen</td>
+<td>no horizontal scroll, drawer works</td>
+<td><strong>PASS</strong> — the author opened the live site on his phone and the drawer, pages and language links work (TC-18); a 390 px render of two live pages is in <code>docs/evidence/07-mobile-390.png</code> (<code>scrollWidth</code> ≤ 390, drawer button visible)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Unknown URL shows the custom 404 page</td>
+<td>404 with three language links</td>
+<td><strong>PASS</strong> — <code>/does-not-exist-123</code> → title "404 — Page not found", 3 links (<code>docs/evidence/06-404.png</code>)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>E-mail and Telegram links work</td>
+<td><code>mailto:</code> / new tab</td>
+<td><strong>PASS</strong> — correct <code>href</code>, <code>rel="me noopener"</code> (not clicked to avoid opening external apps)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>No console errors</td>
+<td>0 errors</td>
+<td><strong>PASS</strong> — 0 on all 15 pages</td>
+</tr>
+<tr>
+<td>10</td>
+<td>HTTPS is enforced (<code>http://</code> redirects)</td>
+<td>301/302 to <code>https://</code></td>
+<td><strong>NOT ENABLED</strong> — <code>http://</code> still answers 200; needs the hosting "force HTTPS" setting or a rewrite rule (§7)</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>sitemap.xml</code> and <code>robots.txt</code> reachable</td>
+<td>200, correct domain</td>
+<td><strong>PASS</strong> — both served, sitemap uses the real domain</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Returning visitor is redirected without a flash</td>
+<td>stored choice wins, chooser not painted</td>
+<td><strong>PASS</strong> — re-checked live on 30 November: with <code>tsis.lang=en</code> the root landed directly on <code>/en/index.html</code> (<code>lang="en"</code>), and the inline script + <code>.redirecting</code> rule are present in the served files</td>
+</tr>
+</tbody>
+</table>
+<p>Root behaviour: opening <code>/</code> with an empty storage redirects to the browser's
+language (<code>/ru/index.html</code> in the test browser); <code>/?choose=1</code> always shows the
+chooser. Since the 2026-11-30 redeploy the redirect runs from a small inline
+script in the gateway's <code>&lt;head&gt;</code>, so the chooser is not painted first and no
+flash is visible. Re-checked on the live site on 30 November: with
+<code>localStorage["tsis.lang"]="en"</code> the root opened <code>/en/index.html</code> directly.</p>
+<h2>5. Release record</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public URL</td>
+<td><a href="https://25b031441.freedev.app/">https://25b031441.freedev.app/</a></td>
+</tr>
+<tr>
+<td>Final commit ID</td>
+<td><code>252448ff2bcd0ed336b34c512ed6c7b5645cc3f8</code> (<code>252448f</code>)</td>
+</tr>
+<tr>
+<td>Release tag</td>
+<td><code>v1.0</code> (points at the release commit above)</td>
+</tr>
+<tr>
+<td>Launch date</td>
+<td>2026-11-29; redeployed 2026-11-30 with the gateway fix</td>
+</tr>
+<tr>
+<td>Commits after the release</td>
+<td>documentation, the compliance matrix and the evidence screenshots only; <code>public/</code> is unchanged</td>
+</tr>
+<tr>
+<td>Hosting limitations observed</td>
+<td>no SSH; the file manager is the only upload path; InfinityFree answers non-browser clients with a JavaScript challenge (<code>aes.js</code>), so automated HTTP checks must use a real browser; HTTP is not redirected to HTTPS by default</td>
+</tr>
+<tr>
+<td>Screenshots</td>
+<td><code>docs/evidence/</code> — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in <code>docs/evidence/README.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2>6. Reflection</h2>
+<p>The project started as a request for a personal website in three languages and
+a PDF of requirements. The first real decision was not visual but structural:
+how to keep Kazakh, Russian and English from drifting apart. Three options were
+on the table — a JavaScript translation dictionary, fifteen hand-written HTML
+files, or one content file with a small generator. The generator won because it
+makes parity a property of the build instead of a promise, and because it
+produces plain HTML with correct <code>lang</code> attributes and real URLs. That decision
+shaped everything that followed: the content model, the link checker, the
+sitemap and the language switcher all assume one source of truth.</p>
+<p>The second decision was to publish less. The first draft contained a plausible
+course list and an achievements block that the AI had invented to fill the
+template. They looked convincing, which is exactly why they were dangerous: a
+reviewer would have read them as facts. When the author confirmed he did not
+want them, they were deleted rather than marked as drafts. The same rule
+removed the phone number that appeared in the original message. The privacy
+statement on the Contact page is therefore not decoration — it describes what
+the code actually does.</p>
+<p>Testing changed the product more than any other phase. Lighthouse found three
+real accessibility defects (a mismatched accessible name, a skipped heading
+level and a 4.2:1 contrast ratio), and each was fixed at the source. A font
+audit showed that the three Inter weights were the same file, so bold text was
+being synthesised; the downloader now fetches each weight separately. The most
+interesting finding came from asking what happens with JavaScript disabled: on
+a phone the navigation was hidden behind a button that could not work. The fix
+— a <code>js</code> class on the root element with the drawer rules scoped to it — costs
+three lines of CSS and keeps the menu reachable for everyone.</p>
+<p>The AI was useful as a generator and as a reviewer, but not as an authority. It
+produced the first version of every page in three languages, the build script,
+the styles and the tests; it also produced the invented course list, the
+placeholder repository URL and a README that claimed the site was already
+deployed. Each of those was caught by reading the output or by a check that
+fails loudly. The lesson is that the value of the assistant is proportional to
+the quality of the constraints it is given: <code>AGENTS.md</code>, the content schema and
+the link checker did more for correctness than any single prompt.</p>
+<p>The last step was the one the assistant could not do: registering the hosting,
+moving the files into <code>htdocs</code> through the browser file manager and waiting for
+the certificate. The upload itself was uneventful, but two things only appeared
+on the live server — HTTP was not redirected to HTTPS, and InfinityFree answers
+non-browser clients with a JavaScript challenge, so a command-line check is not
+proof. All fifteen pages, the custom 404, the sitemap and the language switch
+were then verified in a real browser on the live domain, with twelve font files
+loading and no console errors. The manual test with a second person is still
+pending and is recorded as pending, not as done.</p>
+<h2>7. Known limitations and next steps</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Impact</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP is not redirected to HTTPS</td>
+<td>A visitor can use an insecure URL</td>
+<td>Enable "force HTTPS" in the hosting panel, or add the rewrite rule below and re-test</td>
+</tr>
+<tr>
+<td>Manual test with a second person</td>
+<td>Assignment T6 asks for one other person</td>
+<td>The real-device test passed on the author's phone (TC-18); no second person was available, so the "another person" part is disclosed as uncovered instead of being claimed</td>
+</tr>
+<tr>
+<td>No supervision checkpoint meetings</td>
+<td>T1 asks for changes after each checkpoint</td>
+<td>Recorded as "not held — self-review" in <code>docs/01_Requirements.md</code> §10, with what changed at every stage</td>
+</tr>
+<tr>
+<td>Firefox and Safari not tested</td>
+<td>NFR-07 partially verified</td>
+<td>Smoke test in Firefox before submission</td>
+</tr>
+<tr>
+<td>InfinityFree anti-bot challenge</td>
+<td>Automated crawlers may be challenged</td>
+<td>Hosting behaviour, outside the project's control; sitemap and robots are still served</td>
+</tr>
+<tr>
+<td>No custom domain</td>
+<td>Not required by the assignment</td>
+<td>Not planned</td>
+</tr>
+</tbody>
+</table>
+<p>Optional rule for <code>public/.htaccess</code> (add, upload, then test both <code>http://</code> and
+<code>https://</code>; remove it if the HTTPS version starts redirecting in a loop):</p>
+<pre><code class="language-apache">&lt;IfModule mod_rewrite.c&gt;
+  RewriteEngine On
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+&lt;/IfModule&gt;
+</code></pre>
+<hr>
+<h1>Part 7 — AI workflow and agentic review (T7)</h1>
+<p><strong>Tool:</strong> OpenCode desktop coding agent<br>
+<strong>Model:</strong> DeepSeek V4.1 Flash Free (as reported by the tool)<br>
+<strong>Period:</strong> 26 November — 3 December 2026</p>
+<p>The full prompts, the summaries of what the assistant produced, the problems
+found in its output and the verification of every fix are kept in
+<code>docs/ai/AI_LOG.md</code> (20 exchanges, E01–E20). The complete request/response
+pairs for at least six exchanges are exported separately as
+<code>03_AI_Evidence.pdf</code>; this part lists the exchanges and the review decisions.</p>
+<h2>E.1 Exchange index</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Date</th>
+<th>Stage</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E01</td>
+<td>2026-11-26</td>
+<td>Planning / requirements input</td>
+<td>Assignment analysis and project setup</td>
+</tr>
+<tr>
+<td>E02</td>
+<td>2026-11-26</td>
+<td>Design</td>
+<td>Architecture decision for three languages</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>2026-11-26</td>
+<td>Implementation</td>
+<td>Trilingual content model</td>
+</tr>
+<tr>
+<td>E04</td>
+<td>2026-11-26</td>
+<td>Implementation</td>
+<td>Dark visual design and responsive CSS</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>2026-11-26</td>
+<td>Testing / debugging</td>
+<td>Visual review in a real browser (debugging)</td>
+</tr>
+<tr>
+<td>E06</td>
+<td>2026-11-26</td>
+<td>Review / maintainability</td>
+<td>Repository documentation and agent instructions</td>
+</tr>
+<tr>
+<td>E07</td>
+<td>2026-11-27</td>
+<td>Refactoring / content iteration</td>
+<td>Content structure change after author feedback</td>
+</tr>
+<tr>
+<td>E08</td>
+<td>2026-11-27</td>
+<td>Content / implementation</td>
+<td>Portfolio projects added from the author's GitHub repository</td>
+</tr>
+<tr>
+<td>E09</td>
+<td>2026-11-27</td>
+<td>Content review</td>
+<td>Removing unverified content after author decision</td>
+</tr>
+<tr>
+<td>E10</td>
+<td>2026-11-29</td>
+<td>Documentation / design</td>
+<td>Content, privacy and design documentation (T2 / T3)</td>
+</tr>
+<tr>
+<td>E11</td>
+<td>2026-11-29</td>
+<td>Testing / debugging</td>
+<td>Lighthouse audit and the defects it produced</td>
+</tr>
+<tr>
+<td>E12</td>
+<td>2026-11-29</td>
+<td>Refactoring / quality</td>
+<td>Font instance bug (faux bold)</td>
+</tr>
+<tr>
+<td>E13</td>
+<td>2026-11-29</td>
+<td>Testing / progressive enhancement</td>
+<td>Navigation with JavaScript disabled</td>
+</tr>
+<tr>
+<td>E14</td>
+<td>2026-11-29</td>
+<td>Review / privacy</td>
+<td>Placeholder URL caught by the link checker</td>
+</tr>
+<tr>
+<td>E15</td>
+<td>2026-11-29</td>
+<td>Testing / debugging</td>
+<td>Intermediate-width overflow found in the final audit</td>
+</tr>
+<tr>
+<td>E16</td>
+<td>2026-11-29</td>
+<td>Launch (T8)</td>
+<td>Deployment to InfinityFree and live verification</td>
+</tr>
+<tr>
+<td>E17</td>
+<td>2026-11-30</td>
+<td>Debugging / UX fix</td>
+<td>Removing the flash of the language chooser</td>
+</tr>
+<tr>
+<td>E18</td>
+<td>2026-11-30</td>
+<td>Review / compliance</td>
+<td>Requirement-by-requirement audit before submission</td>
+</tr>
+<tr>
+<td>E19</td>
+<td>2026-11-30</td>
+<td>Review / evidence integrity</td>
+<td>Clarifying the phone test and the checkpoints</td>
+</tr>
+<tr>
+<td>E20</td>
+<td>2026-12-03</td>
+<td>Documentation / submission packaging</td>
+<td>Assembling the single submission report</td>
+</tr>
+</tbody>
+</table>
+<h2>E.2 Review decisions</h2>
+<p>The table below is the Task 7 record: four accepted suggestions, three
+corrected and three rejected, each with the evidence that supports the
+decision.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Suggestion</th>
+<th>Decision</th>
+<th>Reason / evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Generate the site from one JSON content file instead of three hand-written trees</td>
+<td><strong>Accepted</strong></td>
+<td>Guarantees structural parity; verified by the build producing 15 pages with identical key sets</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Self-host the fonts instead of using the Google Fonts CDN</td>
+<td><strong>Accepted</strong></td>
+<td>Keeps the "no third-party requests" promise; verified with the network panel (1 host)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Delete the invented course list and achievements instead of keeping them as drafts</td>
+<td><strong>Accepted</strong></td>
+<td>The author confirmed he does not want them; publishing them would be a false claim (E09)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Keep the <code>aria-label</code> on the brand link and ignore Lighthouse</td>
+<td><strong>Rejected</strong></td>
+<td>The visible text was not part of the accessible name; the label was removed and the text made explicit instead (E11)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Switch languages with a cookie and a single page tree</td>
+<td><strong>Rejected</strong></td>
+<td>Breaks shareable URLs and <code>hreflang</code>; the path-based trees were kept (D-02)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Use Bootstrap for speed</td>
+<td><strong>Rejected</strong></td>
+<td>30–300 KB and a toolchain for five simple pages; plain CSS with tokens was enough (D-04)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Claim in the README that the site was already deployed</td>
+<td><strong>Corrected</strong></td>
+<td>At that moment no hosting account existed; the claim became a "to be filled after launch" line and was replaced by the real URL only after the 29 November deployment (E06, E16)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Keep the three identical Inter files and rely on synthetic bold</td>
+<td><strong>Corrected</strong></td>
+<td>Faux bold is a visible quality defect; each weight is now downloaded separately (E12)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Generate <code>01_Report.pdf</code> from the Markdown sources with one script instead of assembling it by hand</td>
+<td><strong>Accepted</strong></td>
+<td>One command produces the report, so it cannot diverge from <code>docs/</code>; verified by rebuilding it after every documentation change (E20)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Draw the sitemap as a <code>graph LR</code> with language subgraphs</td>
+<td><strong>Rejected</strong></td>
+<td>The renderer produced a 3 000–6 800 px vertical strip that is unreadable on A4; a three-column <code>graph TD</code> chain fits one page (E20)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Print the diagrams at their intrinsic pixel size</td>
+<td><strong>Corrected</strong></td>
+<td>They came out about 60 mm wide and the labels were illegible; diagram images now span the text column (E20)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h1>Appendix A — Requirement-by-requirement compliance audit</h1>
+<p><strong>Public URL:</strong> <a href="https://25b031441.freedev.app/">https://25b031441.freedev.app/</a> (release <code>v1.0</code>, commit <code>252448f</code>)</p>
+<p>Statuses: <strong>MET</strong> — requirement satisfied and verifiable in the repository;
+<strong>PARTIAL</strong> — the main part is done, a named sub-item is not; <strong>OPEN</strong> — not
+done; <strong>N/A</strong> — the requirement does not apply and the reason is stated.</p>
+<hr>
+<h2>1. Assignment-wide rules (slides 7–13)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence / reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kazakh, Russian and English, fully functional on desktop and mobile</td>
+<td>MET</td>
+<td>Three path trees (<code>kz/</code>, <code>ru/</code>, <code>en/</code>), 15 content pages, switcher in the header of every page; TC-05 (45 width measurements), TC-18 (real phone)</td>
+</tr>
+<tr>
+<td>Extra languages (Japanese, Chinese, French, Turkish, Italian) are encouraged, not required</td>
+<td>N/A</td>
+<td>Not implemented by choice; the content model in <code>content/content.json</code> accepts a fourth language without code changes (<code>docs/01_Requirements.md</code> A-01)</td>
+</tr>
+<tr>
+<td>Native-language option for students whose language is neither Kazakh nor Russian</td>
+<td>N/A</td>
+<td>The author's languages are Kazakh and Russian; both are required and both are present</td>
+</tr>
+<tr>
+<td>Work is individual; the author is responsible for every claim and line of code</td>
+<td>MET</td>
+<td>Single-author Git history; <code>docs/ai/AI_LOG.md</code> records what the assistant produced and what was verified by hand</td>
+</tr>
+<tr>
+<td>Do not copy another student's site</td>
+<td>MET</td>
+<td>Original layout, content and CSS written for this project; no third-party templates, no CDN, no framework (<code>docs/03_Design.md</code> §7)</td>
+</tr>
+<tr>
+<td>Use InfinityFree hosting and a free InfinityFree subdomain</td>
+<td>MET</td>
+<td><code>25b031441.freedev.app</code> on the free plan; no custom domain</td>
+</tr>
+<tr>
+<td>Do not buy any host, domain or AI subscription</td>
+<td>MET</td>
+<td>Free plan and free AI tier only (<code>docs/06_Launch.md</code> §5)</td>
+</tr>
+<tr>
+<td>CSS frameworks are allowed</td>
+<td>N/A</td>
+<td>Plain CSS with design tokens was chosen instead (decision D-04, <code>docs/03_Design.md</code> §6)</td>
+</tr>
+<tr>
+<td>Authentication is optional; no cosmetic login without access control</td>
+<td>N/A</td>
+<td>No authentication, no accounts, no private area — nothing pretends to be protected (<code>docs/02_Content_Privacy_Ethics.md</code> §6)</td>
+</tr>
+<tr>
+<td>Private photos or sensitive content only behind authentication</td>
+<td>N/A</td>
+<td>Nothing private is published at all; the classification in <code>docs/02_Content_Privacy_Ethics.md</code> §6 marks every personal detail public or omitted</td>
+</tr>
+<tr>
+<td>Animations are encouraged</td>
+<td>MET</td>
+<td>Hero entrance animation (<code>rise</code>, 0.7 s) and hover/focus transitions; <code>prefers-reduced-motion: reduce</code> collapses every animation and transition to ~0 ms, and no animation is needed to read the content</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. T1 — Requirements baseline and Agile plan (slides 18–19)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target audience, user goals, scope, constraints, risks, exclusions defined before code</td>
+<td>MET</td>
+<td><code>docs/01_Requirements.md</code> §2–§5 (4 audiences, 7 constraints, 9 risks, in/out of scope)</td>
+</tr>
+<tr>
+<td>≥ 8 functional requirements</td>
+<td>MET</td>
+<td>12: FR-01 … FR-12 (<code>docs/01_Requirements.md</code> §6)</td>
+</tr>
+<tr>
+<td>≥ 6 non-functional requirements, covering responsiveness, usability, accessibility, privacy, security, performance, maintainability</td>
+<td>MET</td>
+<td>10: NFR-01 … NFR-10, every named area present (<code>docs/01_Requirements.md</code> §7)</td>
+</tr>
+<tr>
+<td>≥ 6 user stories with Given/When/Then acceptance criteria and stable IDs</td>
+<td>MET</td>
+<td>8 stories, 16 criteria AC-01 … AC-15 (AC-07a) (<code>docs/01_Requirements.md</code> §8)</td>
+</tr>
+<tr>
+<td>Small prioritised backlog</td>
+<td>MET</td>
+<td>16 items with M/S/C priority and status (<code>docs/01_Requirements.md</code> §9)</td>
+</tr>
+<tr>
+<td>At least two iterations</td>
+<td>MET</td>
+<td>Iteration 1 (foundation and content) and iteration 2 (quality, metadata, launch) in the backlog table; D-07 records the iteration-1 fixes</td>
+</tr>
+<tr>
+<td>Record what changed after each supervision checkpoint</td>
+<td>MET (adapted)</td>
+<td><code>docs/01_Requirements.md</code> §10: no checkpoint meeting was held, so each of #1–#5 is recorded as "not held — self-review" with what changed at that stage</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. T2 — Content, privacy and ethics (slides 20–21)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content inventory for all three languages</td>
+<td>MET</td>
+<td><code>docs/02_Content_Privacy_Ethics.md</code> §3 (text per page per language)</td>
+</tr>
+<tr>
+<td>Source and owner of every photo, icon, certificate or external item</td>
+<td>MET</td>
+<td>§4 assets (no photographs; inline SVG icons drawn for the project; self-hosted fonts with licences) and §5 external references</td>
+</tr>
+<tr>
+<td>Every personal detail classified public / private / omitted</td>
+<td>MET</td>
+<td>§6 table, including the reason for each omission</td>
+</tr>
+<tr>
+<td>Permission before publishing anything about another person</td>
+<td>MET</td>
+<td>No third-party person, photo or quote is published; stated in §6 and §7</td>
+</tr>
+<tr>
+<td>Privacy and ethical risk assessment: oversharing, copyright, false claims, bias, account security</td>
+<td>MET</td>
+<td>§7 (5 risks with likelihood, impact and mitigation) and §9 (bias in generated text)</td>
+</tr>
+<tr>
+<td>Clear contact method without unnecessary personal data</td>
+<td>MET</td>
+<td>E-mail and Telegram on the Contact page in three languages; no phone number, no address (<code>docs/02</code> §8)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. T3 — Software design and UML (slides 22–23)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sitemap</td>
+<td>MET</td>
+<td><code>docs/03_Design.md</code> §1 (Mermaid graph + table)</td>
+</tr>
+<tr>
+<td>Low-fidelity wireframes for desktop and mobile</td>
+<td>MET</td>
+<td>§2.1–§2.4: desktop and mobile, home and inner page, as ASCII wireframes</td>
+</tr>
+<tr>
+<td>One use-case or sequence diagram in editable source</td>
+<td>MET</td>
+<td>§3 language-switch sequence diagram (Mermaid source, renders on GitHub)</td>
+</tr>
+<tr>
+<td>One component or class diagram in editable source</td>
+<td>MET</td>
+<td>§4 component diagram (Mermaid source)</td>
+</tr>
+<tr>
+<td>Explain architecture, page/component structure, navigation, language switching, storage</td>
+<td>MET</td>
+<td>§5.1–§5.6</td>
+</tr>
+<tr>
+<td>At least two design decisions with trade-offs</td>
+<td>MET</td>
+<td>Five: D-01 … D-05 (§6)</td>
+</tr>
+<tr>
+<td>Reuse identified and licensed</td>
+<td>MET</td>
+<td>§7: Inter (OFL), Cormorant Garamond (OFL), no borrowed code; repository <code>LICENSE</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>5. T4 — Vibe-coded implementation (slides 24–25)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI assistant generated the first version from requirements and design</td>
+<td>MET</td>
+<td><code>docs/ai/AI_LOG.md</code> E01 (brief) → E02 (architecture) → E03–E04 (content model, design)</td>
+</tr>
+<tr>
+<td>Exact initial prompt and the first usable output saved</td>
+<td>PARTIAL</td>
+<td>The prompt is verbatim in E01–E02; the outputs are summarised in the log, and the full text must be pasted into <code>03_AI_Evidence.pdf</code> (open item 3 in §8)</td>
+</tr>
+<tr>
+<td>Semantic HTML, maintainable CSS, appropriate JavaScript</td>
+<td>MET</td>
+<td><code>header/nav/main/footer</code>, one <code>h1</code>, landmarks; tokens in <code>:root</code>; one IIFE in <code>main.js</code>, progressive enhancement only</td>
+</tr>
+<tr>
+<td>Content separate from presentation</td>
+<td>MET</td>
+<td>All user-facing text in <code>content/content.json</code>; <code>tools/build.py</code> renders 17 pages</td>
+</tr>
+<tr>
+<td>Repository with meaningful commits</td>
+<td>MET</td>
+<td>Imperative, single-purpose commits in Git; release tag <code>v1.0</code></td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>MET</td>
+<td>Scope, commands, structure, quality checks, live URL</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code> or equivalent instruction file</td>
+<td>MET</td>
+<td><code>AGENTS.md</code>: scope, ground rules, commands, conventions, accessibility, acceptance criteria</td>
+</tr>
+<tr>
+<td>Inspect generated files and dependencies</td>
+<td>MET</td>
+<td>No dependencies at all; Python is used only for the build; unused CSS/JS removed (D-07, E09)</td>
+</tr>
+<tr>
+<td>Remove placeholder text, fabricated claims, exposed secrets, unnecessary packages</td>
+<td>MET</td>
+<td>Invented course list and achievements deleted (E09, D-06); no <code>.env</code>, keys or tokens; <code>check_links.py</code> fails the build on <code>TODO</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>6. T5 — Three-language experience (slides 26–27)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete KZ/RU/EN for essential content, navigation labels, buttons, page metadata</td>
+<td>MET</td>
+<td><code>content/content.json</code> holds all three languages for every key; all pages are rendered from the same key set, so a missing key stops the build</td>
+</tr>
+<tr>
+<td>Validation messages translated</td>
+<td>N/A</td>
+<td>There are no forms and no input, so there is nothing to validate (<code>docs/04_Test_Plan.md</code> §7)</td>
+</tr>
+<tr>
+<td>Language switch from every main page without losing the page</td>
+<td>MET</td>
+<td>Header switcher on all 15 pages; TC-04 (<code>/ru/about.html</code> → <code>/en/about.html</code>)</td>
+</tr>
+<tr>
+<td>Consistent structure and terminology across translations</td>
+<td>MET</td>
+<td>Same keys, same page skeleton; terminology table in <code>docs/02_Content_Privacy_Ethics.md</code> §3</td>
+</tr>
+<tr>
+<td>Correct page language declaration and UTF-8</td>
+<td>MET</td>
+<td><code>lang="kk"|"ru"|"en"</code> per tree, <code>&lt;meta charset="utf-8"&gt;</code>, <code>.htaccess</code> adds <code>AddDefaultCharset UTF-8</code>; Kazakh glyphs checked live (TC-19)</td>
+</tr>
+<tr>
+<td>Translations reviewed by the author, not only machine output</td>
+<td>MET</td>
+<td>Author read the three language versions; content changes requested and applied (E07, E09)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7. T6 — Testing, security and quality (slides 28–29)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traceability table mapping every acceptance criterion to a test and its result</td>
+<td>MET</td>
+<td><code>docs/05_Traceability.md</code> §1 (16/16 criteria), §2 (12 FR), §3 (10 NFR)</td>
+</tr>
+<tr>
+<td>≥ 12 executed tests: navigation, three-language switching, responsive layouts, links, forms, accessibility, browser compatibility, error handling, deployed site</td>
+<td>MET</td>
+<td>20 tests in <code>docs/04_Test_Plan.md</code> §5; all named areas covered (forms are N/A, documented)</td>
+</tr>
+<tr>
+<td>Automated checks where suitable</td>
+<td>MET</td>
+<td><code>tools/check_links.py</code> (every build), scripted Chromium measurements, Lighthouse on 15 pages</td>
+</tr>
+<tr>
+<td>Manual user testing with at least one other person</td>
+<td><strong>PARTIAL</strong></td>
+<td>The author opened the live site on his own phone and found no issues (TC-18, real-device part PASS). No second person was available, so the "another person" part is disclosed in <code>docs/04_Test_Plan.md</code> §8 and <code>docs/06_Launch.md</code> §7 instead of being claimed</td>
+</tr>
+<tr>
+<td>Record evidence, defects and corrections</td>
+<td>MET</td>
+<td>8 defects D-01 … D-08 with fix and re-test; Lighthouse table; responsive matrix</td>
+</tr>
+<tr>
+<td>Security and dependability: HTTPS, input validation, secret handling, authentication if used, graceful failure, backup</td>
+<td>MET</td>
+<td><code>docs/04_Test_Plan.md</code> §7; HTTPS live, no input, no secrets, no auth by design, 404 + no-JS fallback + <code>try/catch</code>, Git history + tag</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>8. T7 — AI workflow and agentic review (slides 30–31)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ 6 meaningful AI exchanges covering planning, implementation, testing, debugging, refactoring, review</td>
+<td>MET</td>
+<td>18 entries E01–E18 in <code>docs/ai/AI_LOG.md</code>; every stage present</td>
+</tr>
+<tr>
+<td>Tool and model names recorded</td>
+<td>MET</td>
+<td>Header of <code>AI_LOG.md</code>: OpenCode, DeepSeek V4.1 Flash Free</td>
+</tr>
+<tr>
+<td>Context engineering: requirements, repository map, constraints and files instead of vague prompts</td>
+<td>MET</td>
+<td><code>AGENTS.md</code> + verbatim prompts show the files and constraints given (E05, E10, E11)</td>
+</tr>
+<tr>
+<td>Agent review against requirements, security, accessibility, maintainability</td>
+<td>MET</td>
+<td>E11 (Lighthouse-driven), E15 (overflow audit), E18 (compliance audit)</td>
+</tr>
+<tr>
+<td>≥ 3 accepted, 1 corrected, 1 rejected suggestion with reasons and evidence</td>
+<td>MET</td>
+<td>Review decisions table: 3 accepted, 2 corrected, 3 rejected</td>
+</tr>
+<tr>
+<td>Verify every important finding yourself</td>
+<td>MET</td>
+<td>Each row states the check that confirmed it (build output, browser measurement, diff)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>9. T8 — Deployment and launch (slides 32–33)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InfinityFree account and free subdomain created</td>
+<td>MET</td>
+<td><code>docs/06_Launch.md</code> §5</td>
+</tr>
+<tr>
+<td>Release uploaded through the File Manager and HTTPS used</td>
+<td>MET</td>
+<td>§1–§3 (upload, certificate, root cause of the nested-folder issue)</td>
+</tr>
+<tr>
+<td>Public URL tested: every language, navigation path, asset, form, mobile layout</td>
+<td>MET</td>
+<td>§4, 11 checks; TC-19; no forms to test (documented)</td>
+</tr>
+<tr>
+<td>Release tagged or archived</td>
+<td>MET</td>
+<td>Tag <code>v1.0</code> (commit <code>252448f</code>); release archive prepared from <code>public/</code></td>
+</tr>
+<tr>
+<td>Public URL, final commit identifier, launch date, screenshots, hosting limitations recorded</td>
+<td>MET</td>
+<td>URL, commit and date in <code>docs/06_Launch.md</code> §5 and <code>04_Demo.txt</code>; seven screenshots in <code>docs/evidence/</code>; limitations in §7</td>
+</tr>
+<tr>
+<td>400–600 word reflection: what changed, what was verified, limitations, next improvement</td>
+<td>MET</td>
+<td><code>docs/06_Launch.md</code> §6 (544 words)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>10. Required website content (slides 34–35)</h2>
+<table>
+<thead>
+<tr>
+<th>Required content</th>
+<th>Status</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home page with a short introduction and a clear language selector</td>
+<td>MET</td>
+<td><code>index.html</code> hero + header switcher + gateway</td>
+</tr>
+<tr>
+<td>Education: KBTU, major, previous high school</td>
+<td>MET</td>
+<td><code>education.html</code> — KBTU, Information Systems, school No. 83 (Aral district, Kyzylorda region), start 2025</td>
+</tr>
+<tr>
+<td>Completed subjects <strong>or</strong> a selected learning portfolio with accurate descriptions</td>
+<td>MET (via portfolio)</td>
+<td>The author does not publish a course list (decision A-01); the Portfolio page carries three real projects with descriptions and technology tags</td>
+</tr>
+<tr>
+<td>Hobbies, achievements and extracurricular activities</td>
+<td>PARTIAL</td>
+<td>Hobbies are described on About (games, soulslike genre, technology). Achievements and extracurricular activities are intentionally omitted because the author has none to publish and inventing them would be a false claim (<code>docs/02</code> §6, E09)</td>
+</tr>
+<tr>
+<td>Projects or evidence of skills, with links only when safe</td>
+<td>MET</td>
+<td>Three projects, two with public GitHub links</td>
+</tr>
+<tr>
+<td>Future study or career plans</td>
+<td>MET</td>
+<td>About → "Future plans" in three languages</td>
+</tr>
+<tr>
+<td>Contact or professional links and a short privacy statement</td>
+<td>MET</td>
+<td>Contact page: e-mail, Telegram, privacy block</td>
+</tr>
+<tr>
+<td>Accessible navigation, meaningful page titles, alternative text, responsive layout</td>
+<td>MET</td>
+<td>Skip link, landmarks, unique titles, <code>alt</code>/<code>aria-hidden</code> on decorative images, Lighthouse 1.00 × 15</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>11. Submission package (slides 43–44)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_Report.pdf</code></td>
+<td><strong>OPEN</strong></td>
+<td>Content exists in <code>docs/01</code>–<code>docs/08</code>; the PDF has to be assembled and exported</td>
+</tr>
+<tr>
+<td><code>02_Source</code> or repository link</td>
+<td>MET</td>
+<td><a href="https://github.com/nurtugannursitov-sudo/NNA1">https://github.com/nurtugannursitov-sudo/NNA1</a> — source, README, <code>AGENTS.md</code>, diagram source (Mermaid in Markdown), <code>LICENSE</code></td>
+</tr>
+<tr>
+<td><code>03_AI_Evidence.pdf</code></td>
+<td><strong>OPEN</strong></td>
+<td><code>docs/ai/AI_LOG.md</code> has the prompts and summaries; the full answers must be pasted in (≥ 6 exchanges)</td>
+</tr>
+<tr>
+<td><code>04_Demo.txt</code></td>
+<td>MET</td>
+<td>Public URL, commit <code>252448f</code>, launch date, no credentials needed, known limitations</td>
+</tr>
+<tr>
+<td>No passwords for personal/hosting/e-mail accounts or private repositories</td>
+<td>MET</td>
+<td>Nothing of that kind is in the repository or in <code>04_Demo.txt</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>12. Definition of done (slides 49–50)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public website opens over HTTPS with no broken essential links or missing assets</td>
+<td>MET</td>
+<td>TC-19: 15/15 pages, 12 fonts, 0 console errors, custom 404 served</td>
+</tr>
+<tr>
+<td>KZ/RU/EN content complete, consistent and usable on desktop and mobile</td>
+<td>MET</td>
+<td>Parity by build; TC-05; TC-18; TC-19</td>
+</tr>
+<tr>
+<td>Evidence traces requirements through design, code, tests, review and deployment</td>
+<td>MET</td>
+<td><code>docs/05_Traceability.md</code> and this matrix</td>
+</tr>
+<tr>
+<td>The student can explain the code, architecture, AI decisions, security choices and limitations</td>
+<td>MET (prepared)</td>
+<td><code>docs/03_Design.md</code>, <code>docs/06_Launch.md</code> §7, <code>docs/ai/AI_LOG.md</code> — the demo talk track is in <code>docs/07_Submission_Checklist.md</code></td>
+</tr>
+<tr>
+<td>A website without verifiable engineering evidence is incomplete</td>
+<td>MET</td>
+<td>This matrix exists precisely to keep that promise</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>13. Checkpoints (slide 48)</h2>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Status</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#1 Requirements approval</td>
+<td>NOT HELD</td>
+<td>Self-review; scope trimmed and baseline written (<code>docs/01_Requirements.md</code> §10)</td>
+</tr>
+<tr>
+<td>#2 Design approval</td>
+<td>NOT HELD</td>
+<td>Self-review; sitemap, wireframes, diagrams and decisions D-01…D-05 (<code>docs/01_Requirements.md</code> §10)</td>
+</tr>
+<tr>
+<td>#3 Prototype review</td>
+<td>NOT HELD</td>
+<td>Self-review; local build, upload fix, custom 404 (<code>docs/01_Requirements.md</code> §10)</td>
+</tr>
+<tr>
+<td>#4 Quality review</td>
+<td>NOT HELD</td>
+<td>Self-review; Lighthouse, defects D-01…D-08, re-tests (<code>docs/01_Requirements.md</code> §10)</td>
+</tr>
+<tr>
+<td>#5 Launch review</td>
+<td>NOT HELD</td>
+<td>Self-review; live HTTPS site, gateway fix, screenshots (<code>docs/01_Requirements.md</code> §10)</td>
+</tr>
+</tbody>
+</table>
+<p>No checkpoint meeting was held. The honest entry is "not held — self-review
+instead", which is what <code>docs/01_Requirements.md</code> §10 records, together with
+what changed at each stage. If a meeting happens before 06.12.2026, add its
+date and outcome there and here.</p>
+<hr>
+<h2>14. Open items, in priority order</h2>
+<ol>
+<li><strong>TC-18 — "another person" part</strong> — the real-device part passed on the
+   author's phone; no second person was available for the remaining part. If
+   anyone is free before 06.12.2026, the five-task script in
+   <code>docs/04_Test_Plan.md</code> §8 takes two minutes.</li>
+<li><strong><code>03_AI_Evidence.pdf</code></strong> — paste ≥ 6 full request/response pairs from the
+   OpenCode session next to E01–E18 and add the evaluation.</li>
+<li><strong><code>01_Report.pdf</code></strong> — assemble <code>docs/00</code>–<code>docs/08</code> into the required order
+   (requirements, backlog, ethics, design, diagrams, traceability, tests,
+   launch, reflection).</li>
+<li><strong>HTTP→HTTPS redirect</strong> — switch on "force HTTPS" in the InfinityFree panel,
+   then re-run check 10 in <code>docs/06_Launch.md</code>.</li>
+<li><strong>Checkpoint entries</strong> — recorded as "not held — self-review" in
+   <code>docs/01_Requirements.md</code> §10; update only if a meeting actually happens.</li>
+</ol>
+<p>Items 4 and 5 are a hosting setting and a table that is already filled; items
+1–3 are the remaining work before 06.12.2026 23:59:59.</p>
+<hr>
+<h1>Appendix B — Submission checklist</h1>
+<p>rejected.</p>
+<p>This file lists the four required submission items, what already exists in the
+repository and what still has to be done outside it.</p>
+<hr>
+<h2>1. <code>01_Report.pdf</code></h2>
+<p>The report must contain: requirements, backlog, ethics, design decisions,
+diagrams, traceability, test evidence, launch evidence and a 400–600 word
+reflection.</p>
+<p><strong>Ready to export:</strong> <code>docs/00_Report.md</code> is generated by
+<code>py -3 tools/build_report.py</code> and already contains every section in the right
+order, with the cover page, contents, AI-workflow summary and screenshots.
+Open it in Typora, the VS Code "Markdown PDF" extension or Pandoc and export
+to <code>01_Report.pdf</code>; no manual assembly is needed. The table below shows which
+source each part came from.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Source in this repository</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements, stories, backlog</td>
+<td><code>docs/01_Requirements.md</code></td>
+<td>ready</td>
+</tr>
+<tr>
+<td>Content, privacy, ethics</td>
+<td><code>docs/02_Content_Privacy_Ethics.md</code></td>
+<td>ready</td>
+</tr>
+<tr>
+<td>Design, sitemap, wireframes, diagrams</td>
+<td><code>docs/03_Design.md</code> (Mermaid source, editable)</td>
+<td>ready</td>
+</tr>
+<tr>
+<td>Test plan, results, defects</td>
+<td><code>docs/04_Test_Plan.md</code></td>
+<td>ready (2 tests pending)</td>
+</tr>
+<tr>
+<td>Traceability</td>
+<td><code>docs/05_Traceability.md</code></td>
+<td>ready</td>
+</tr>
+<tr>
+<td>Requirement-to-evidence audit</td>
+<td><code>docs/08_Compliance_Matrix.md</code></td>
+<td>ready</td>
+</tr>
+<tr>
+<td>Launch evidence</td>
+<td><code>docs/06_Launch.md</code></td>
+<td>ready (live); screenshots in <code>docs/evidence/</code></td>
+</tr>
+<tr>
+<td>Reflection (400–600 words)</td>
+<td><code>docs/06_Launch.md</code> §6</td>
+<td>ready (544 words)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>To produce the PDF:</strong> open <code>docs/00_Report.md</code> (already assembled) in any
+editor that exports PDF and export. If you prefer to rebuild it by hand, the
+order is the one above; the Mermaid blocks render in GitHub, GitLab, Obsidian,
+Typora and VS Code (Mermaid extension) and are the editable diagram sources
+required by the assignment.</p>
+<h2>2. <code>02_Source</code> / repository link</h2>
+<ul>
+<li>Repository: <code>https://github.com/nurtugannursitov-sudo/NNA1</code></li>
+<li>Contents: <code>content/</code>, <code>tools/</code>, <code>public/</code>, <code>docs/</code>, <code>README.md</code>,
+  <code>AGENTS.md</code>, <code>LICENSE</code>, <code>04_Demo.txt</code>.</li>
+<li>The repository is public; no credentials are stored in it.</li>
+<li>The same link can be submitted instead of an archive; if an archive is
+  required, zip the working tree without <code>public/</code> build caches.</li>
+</ul>
+<h2>3. <code>03_AI_Evidence.pdf</code></h2>
+<ul>
+<li>Source: <code>docs/ai/AI_LOG.md</code> — 18 exchanges (E01–E18), each with the exact
+  user prompt, what the assistant produced, what was wrong, how it was
+  verified.</li>
+<li>It also contains the Task 7 review table (accepted / corrected / rejected
+  suggestions).</li>
+<li>The assignment asks for <strong>full</strong> assistant answers. The log keeps the exact
+  prompts and a faithful summary of every answer; when exporting, paste the
+  full response text for at least six exchanges (planning, implementation,
+  testing, debugging, refactoring, review) next to their log entries.</li>
+</ul>
+<h2>4. <code>04_Demo.txt</code></h2>
+<ul>
+<li>File: <code>04_Demo.txt</code> in the repository root.</li>
+<li>Public URL, final commit ID and launch date are filled in: the release commit
+  is <code>252448f</code> and the <code>v1.0</code> tag points at it.</li>
+<li>No test credentials are needed: the site has no authentication.</li>
+<li>After every redeployment, re-upload <code>index.html</code>, <code>assets/js/main.js</code> and
+  <code>assets/css/style.css</code> — the gateway fix lives in those three files.</li>
+</ul>
+<hr>
+<h2>Before you submit</h2>
+<ul>
+<li>[x] Register the InfinityFree account and the free subdomain.</li>
+<li>[x] Upload the <strong>contents</strong> of <code>public/</code> into <code>htdocs/</code> (including <code>.htaccess</code>).</li>
+<li>[x] Enable HTTPS and open the live site.</li>
+<li>[ ] Enable the HTTP→HTTPS redirect (panel setting) and re-test.</li>
+<li>[ ] Run the remaining post-deployment checks in <code>docs/06_Launch.md</code> §4 (item 10).</li>
+<li>[x] Capture the T8 screenshots (gateway, desktop pages, phone-width render,
+      404) into <code>docs/evidence/</code>; listed in <code>docs/06_Launch.md</code> §5.</li>
+<li>[ ] Run the "another person" part of TC-18 if someone is available before
+      06.12 — the real-device part already passed on the author's phone.
+      Five tasks, two minutes; record the result in <code>docs/04_Test_Plan.md</code>.</li>
+<li>[x] Fill the supervision checkpoint table in <code>docs/01_Requirements.md</code> §10
+      (recorded as "not held — self-review", with what changed at each stage).</li>
+<li>[ ] Export <code>01_Report.pdf</code> from the generated <code>docs/00_Report.md</code>.</li>
+<li>[ ] Export <code>03_AI_Evidence.pdf</code> with the full answers.</li>
+<li>[x] Update <code>04_Demo.txt</code> with the real URL, commit ID and date.</li>
+<li>[ ] Do <strong>not</strong> include passwords, hosting credentials, e-mail passwords or
+      private repository links.</li>
+<li>[ ] Check the submission format: exactly the four required items, PDF where
+      PDF is required, <code>.txt</code> for the demo file.</li>
+</ul>
+<h2>Current state in one line</h2>
+<p>The site is <strong>live over HTTPS</strong>, all automated and live checks pass, and the
+documentation is complete; <strong>the second-person part of TC-18, the HTTP→HTTPS
+redirect and the two PDF exports</strong> are the only remaining items.</p>
+<hr>
+<h1>Appendix C — Launch screenshots</h1>
+<p>Captured on 30 November 2026 from the live HTTPS site with headless
+Chrome 158. File names, viewports and what each shot proves are listed
+in <code>docs/evidence/README.md</code>.</p>
+<p><img alt="Home page in English at 1280 px" src="evidence/01-home-en.png"></p>
+<p><em>Home page in English at 1280 px</em></p>
+<p><img alt="Education page in Kazakh at 1280 px" src="evidence/02-education-kz.png"></p>
+<p><em>Education page in Kazakh at 1280 px</em></p>
+<p><img alt="Portfolio page in Russian at 1280 px" src="evidence/03-portfolio-ru.png"></p>
+<p><em>Portfolio page in Russian at 1280 px</em></p>
+<p><img alt="Contact page in English at 1280 px" src="evidence/04-contact-en.png"></p>
+<p><em>Contact page in English at 1280 px</em></p>
+<p><img alt="Language gateway at 1280 px" src="evidence/05-gateway.png"></p>
+<p><em>Language gateway at 1280 px</em></p>
+<p><img alt="Custom 404 page served by the host" src="evidence/06-404.png"></p>
+<p><em>Custom 404 page served by the host</em></p>
+<p><img alt="Kazakh home and English contact pages at 390 × 844" src="evidence/07-mobile-390.png"></p>
+<p><em>Kazakh home and English contact pages at 390 × 844</em></p>
+</body>
+</html>
