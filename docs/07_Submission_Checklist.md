@@ -84,7 +84,9 @@ required by the assignment.
       Five tasks, two minutes; record the result in `docs/04_Test_Plan.md`.
 - [x] Fill the supervision checkpoint table in `docs/01_Requirements.md` §10
       (recorded as "not held — self-review", with what changed at each stage).
-- [ ] Export `01_Report.pdf` from the generated `docs/00_Report.md`.
+- [x] Export `01_Report.pdf` from the generated `docs/00_Report.md`
+      (committed at the repository root, 48 pages, rebuilt by
+      `py -3 tools/build_report.py --pdf`).
 - [ ] Export `03_AI_Evidence.pdf` with the full answers.
 - [x] Update `04_Demo.txt` with the real URL, commit ID and date.
 - [ ] Do **not** include passwords, hosting credentials, e-mail passwords or
