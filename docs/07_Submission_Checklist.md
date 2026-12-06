@@ -49,15 +49,17 @@ required by the assignment.
 
 ## 3. `03_AI_Evidence.pdf`
 
-- Source: `docs/ai/AI_LOG.md` — 18 exchanges (E01–E18), each with the exact
+- Source: `docs/ai/AI_LOG.md` — 22 exchanges (E01–E22), each with the exact
   user prompt, what the assistant produced, what was wrong, how it was
   verified.
+- The exported file `03_AI_Evidence.pdf` (12 pages) holds **ten** full
+  prompt/response pairs taken from the session database of the tool, covering
+  the brief, the assignment PDF, the build, a scope correction, deployment,
+  HTTPS, a defect report, testing and the portrait. Only the phone number is
+  redacted. `docs/ai/03_AI_Evidence.md` is the editable source and
+  `py -3 tools/build_ai_evidence.py` regenerates both files.
 - It also contains the Task 7 review table (accepted / corrected / rejected
-  suggestions).
-- The assignment asks for **full** assistant answers. The log keeps the exact
-  prompts and a faithful summary of every answer; when exporting, paste the
-  full response text for at least six exchanges (planning, implementation,
-  testing, debugging, refactoring, review) next to their log entries.
+  suggestions) — see Part 7 of the report.
 
 ## 4. `04_Demo.txt`
 
@@ -85,9 +87,10 @@ required by the assignment.
 - [x] Fill the supervision checkpoint table in `docs/01_Requirements.md` §10
       (recorded as "not held — self-review", with what changed at each stage).
 - [x] Export `01_Report.pdf` from the generated `docs/00_Report.md`
-      (committed at the repository root, 48 pages, rebuilt by
+      (committed at the repository root, 50 pages, rebuilt by
       `py -3 tools/build_report.py --pdf`).
-- [ ] Export `03_AI_Evidence.pdf` with the full answers.
+- [x] Export `03_AI_Evidence.pdf` with the full answers
+      (`py -3 tools/build_ai_evidence.py`, 10 exchanges, 12 pages).
 - [x] Update `04_Demo.txt` with the real URL, commit ID and date.
 - [ ] Do **not** include passwords, hosting credentials, e-mail passwords or
       private repository links.

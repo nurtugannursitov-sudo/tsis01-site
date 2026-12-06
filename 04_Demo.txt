@@ -8,14 +8,18 @@ PUBLIC URL
 
 FINAL COMMIT ID
   252448ff2bcd0ed336b34c512ed6c7b5645cc3f8  (short: 252448f)
-  Release tag: v1.0 — the same commit.
-  It is the release commit with all site code; commits after it change
-  documentation and evidence only (the generated public/ files are identical).
+  Release tag: v1.0 — the same commit, deployed on 29–30 November.
+  The site files were updated once after the release: e1ffb2f (T4, the
+  author's portrait in the home hero), uploaded on 2026-12-06. Everything
+  committed afterwards is documentation, evidence and the report; the
+  website files themselves did not change again.
 
 LAUNCH DATE
   2026-11-29 — first public deployment.
   2026-11-30 — redeployed with the gateway fix (the language chooser no longer
   flashes before the automatic redirect).
+  2026-12-06 — redeployed with the portrait; the seven screenshots in
+  docs/evidence/ were re-captured from this version.
 
 TEST CREDENTIALS
   None. The site has no authentication, no accounts and no private area,
@@ -34,13 +38,21 @@ HOW TO VERIFY LOCALLY
   3. cd public && py -3 -m http.server 8123
   4. Open http://127.0.0.1:8123/
 
+SUBMISSION FILES
+  01_Report.pdf       — 50 pages, assembled from docs/ by tools/build_report.py
+  02_Source           — https://github.com/nurtugannursitov-sudo/NNA1
+  03_AI_Evidence.pdf  — 12 pages, 10 verbatim prompt/response pairs from the
+                        OpenCode session, exported by tools/build_ai_evidence.py
+  04_Demo.txt         — this file
+
 KNOWN LIMITATIONS
   - The manual usability test with a second person is still pending
     (docs/04_Test_Plan.md, TC-18).
   - Firefox and Safari were not available on the author's machine;
     Chrome 158 and Edge 158 were used (TC-17).
-  - HTTP is not redirected to HTTPS yet: the free host answers http:// with 200
-    and the "force HTTPS" option is set in the hosting panel
+  - HTTP is not redirected to HTTPS yet: the free host still answers http://
+    with 200. The rule is prepared in public/.htaccess (and the "force HTTPS"
+    option exists in the hosting panel); it takes one upload or one switch
     (docs/06_Launch.md, check 10 and §7).
   - InfinityFree answers non-browser clients with a JavaScript challenge, so
     automated checks must open the site in a real browser.

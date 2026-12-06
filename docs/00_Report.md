@@ -1400,9 +1400,10 @@ hosting-panel switch or uploading that one file:
 
 The full prompts, the summaries of what the assistant produced, the problems
 found in its output and the verification of every fix are kept in
-`docs/ai/AI_LOG.md` (21 exchanges, E01–E21). The complete request/response
-pairs for at least six exchanges are exported separately as
-`03_AI_Evidence.pdf`; this part lists the exchanges and the review decisions.
+`docs/ai/AI_LOG.md` (22 exchanges, E01–E22). The complete request/response
+pairs for ten exchanges are exported verbatim as
+`03_AI_Evidence.pdf` by `py -3 tools/build_ai_evidence.py`; this part lists the
+exchanges and the review decisions.
 
 ## E.1 Exchange index
 
@@ -1428,6 +1429,7 @@ pairs for at least six exchanges are exported separately as
 | E18 | 2026-11-30 | Review / compliance | Requirement-by-requirement audit before submission |
 | E19 | 2026-11-30 | Review / evidence integrity | Clarifying the phone test and the checkpoints |
 | E20 | 2026-12-03 | Documentation / submission packaging | Assembling the single submission report |
+| E21 | 2026-12-06 | T7 evidence export, T8 launch verification | Replacing the hero monogram with the author's photograph |
 
 ## E.2 Review decisions
 
@@ -1530,7 +1532,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | Requirement | Status | Evidence |
 |---|---|---|
 | AI assistant generated the first version from requirements and design | MET | `docs/ai/AI_LOG.md` E01 (brief) → E02 (architecture) → E03–E04 (content model, design) |
-| Exact initial prompt and the first usable output saved | PARTIAL | The prompt is verbatim in E01–E02; the outputs are summarised in the log, and the full text must be pasted into `03_AI_Evidence.pdf` (open item 3 in §8) |
+| Exact initial prompt and the first usable output saved | MET | The initial prompt is verbatim in E01–E02 of `docs/ai/AI_LOG.md`; ten full request/response pairs, including the first working output, are exported verbatim in `03_AI_Evidence.pdf` (`docs/ai/03_AI_Evidence.md`) |
 | Semantic HTML, maintainable CSS, appropriate JavaScript | MET | `header/nav/main/footer`, one `h1`, landmarks; tokens in `:root`; one IIFE in `main.js`, progressive enhancement only |
 | Content separate from presentation | MET | All user-facing text in `content/content.json`; `tools/build.py` renders 17 pages |
 | Repository with meaningful commits | MET | Imperative, single-purpose commits in Git; release tag `v1.0` |
@@ -1612,9 +1614,9 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 
 | Item | Status | Note |
 |---|---|---|
-| `01_Report.pdf` | **OPEN** | Content exists in `docs/01`–`docs/08`; the PDF has to be assembled and exported |
+| `01_Report.pdf` | MET | Assembled by `py -3 tools/build_report.py --pdf`, 50 pages, committed at the repository root |
 | `02_Source` or repository link | MET | <https://github.com/nurtugannursitov-sudo/NNA1> — source, README, `AGENTS.md`, diagram source (Mermaid in Markdown), `LICENSE` |
-| `03_AI_Evidence.pdf` | **OPEN** | `docs/ai/AI_LOG.md` has the prompts and summaries; the full answers must be pasted in (≥ 6 exchanges) |
+| `03_AI_Evidence.pdf` | MET | Ten full request/response pairs exported from the session database by `py -3 tools/build_ai_evidence.py` (12 pages, `docs/ai/03_AI_Evidence.md`); phone number redacted |
 | `04_Demo.txt` | MET | Public URL, commit `252448f`, launch date, no credentials needed, known limitations |
 | No passwords for personal/hosting/e-mail accounts or private repositories | MET | Nothing of that kind is in the repository or in `04_Demo.txt` |
 
@@ -1655,18 +1657,15 @@ date and outcome there and here.
    author's phone; no second person was available for the remaining part. If
    anyone is free before 06.12.2026, the five-task script in
    `docs/04_Test_Plan.md` §8 takes two minutes.
-2. **`03_AI_Evidence.pdf`** — paste ≥ 6 full request/response pairs from the
-   OpenCode session next to E01–E18 and add the evaluation.
-3. **`01_Report.pdf`** — assemble `docs/00`–`docs/08` into the required order
-   (requirements, backlog, ethics, design, diagrams, traceability, tests,
-   launch, reflection).
-4. **HTTP→HTTPS redirect** — switch on "force HTTPS" in the InfinityFree panel,
-   then re-run check 10 in `docs/06_Launch.md`.
-5. **Checkpoint entries** — recorded as "not held — self-review" in
+2. **HTTP→HTTPS redirect** — the rule is in `public/.htaccess`; upload that
+   file or switch on "force HTTPS" in the InfinityFree panel, then re-run check
+   10 in `docs/06_Launch.md`.
+3. **Checkpoint entries** — recorded as "not held — self-review" in
    `docs/01_Requirements.md` §10; update only if a meeting actually happens.
 
-Items 4 and 5 are a hosting setting and a table that is already filled; items
-1–3 are the remaining work before 06.12.2026 23:59:59.
+Done since the previous revision: `01_Report.pdf` (50 pages) and
+`03_AI_Evidence.pdf` (10 exchanges, 12 pages) are both exported and committed,
+the portrait is live, and the launch screenshots were re-captured.
 
 ---
 
@@ -1720,15 +1719,17 @@ required by the assignment.
 
 ## 3. `03_AI_Evidence.pdf`
 
-- Source: `docs/ai/AI_LOG.md` — 18 exchanges (E01–E18), each with the exact
+- Source: `docs/ai/AI_LOG.md` — 22 exchanges (E01–E22), each with the exact
   user prompt, what the assistant produced, what was wrong, how it was
   verified.
+- The exported file `03_AI_Evidence.pdf` (12 pages) holds **ten** full
+  prompt/response pairs taken from the session database of the tool, covering
+  the brief, the assignment PDF, the build, a scope correction, deployment,
+  HTTPS, a defect report, testing and the portrait. Only the phone number is
+  redacted. `docs/ai/03_AI_Evidence.md` is the editable source and
+  `py -3 tools/build_ai_evidence.py` regenerates both files.
 - It also contains the Task 7 review table (accepted / corrected / rejected
-  suggestions).
-- The assignment asks for **full** assistant answers. The log keeps the exact
-  prompts and a faithful summary of every answer; when exporting, paste the
-  full response text for at least six exchanges (planning, implementation,
-  testing, debugging, refactoring, review) next to their log entries.
+  suggestions) — see Part 7 of the report.
 
 ## 4. `04_Demo.txt`
 
@@ -1756,9 +1757,10 @@ required by the assignment.
 - [x] Fill the supervision checkpoint table in `docs/01_Requirements.md` §10
       (recorded as "not held — self-review", with what changed at each stage).
 - [x] Export `01_Report.pdf` from the generated `docs/00_Report.md`
-      (committed at the repository root, 48 pages, rebuilt by
+      (committed at the repository root, 50 pages, rebuilt by
       `py -3 tools/build_report.py --pdf`).
-- [ ] Export `03_AI_Evidence.pdf` with the full answers.
+- [x] Export `03_AI_Evidence.pdf` with the full answers
+      (`py -3 tools/build_ai_evidence.py`, 10 exchanges, 12 pages).
 - [x] Update `04_Demo.txt` with the real URL, commit ID and date.
 - [ ] Do **not** include passwords, hosting credentials, e-mail passwords or
       private repository links.

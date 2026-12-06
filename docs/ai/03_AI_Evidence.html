@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI evidence — TSIS #01</title>
+<style>
+@page { size: A4; margin: 16mm 14mm; }
+html { color-scheme: light; }
+body { margin: 0; color: #1b1720; font-family: "Segoe UI", Arial, sans-serif;
+       font-size: 10.5pt; line-height: 1.55; }
+h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 12pt; }
+h2 { font-size: 13.5pt; margin: 18pt 0 8pt; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 8.6pt; }
+th, td { border: 1px solid #c9c2d4; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #f1ecf8; }
+tr { page-break-inside: avoid; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt;
+       background: #f4f1f8; padding: 0 2px; }
+pre { background: #f8f6fb; border: 1px solid #e0d9ea; border-left: 3px solid #b08968;
+      border-radius: 3px; padding: 7pt 8pt; white-space: pre-wrap;
+      word-break: break-word; font-size: 8.6pt; line-height: 1.45;
+      page-break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8.6pt; }
+hr { border: 0; border-top: 1px solid #ddd; margin: 14pt 0; }
+blockquote { margin: 6pt 0 6pt 10pt; padding-left: 8pt;
+             border-left: 2px solid #cfc7dd; color: #443d4f; }
+h2 { page-break-before: auto; }
+</style>
+</head>
+<body>
+<h1>AI evidence — full prompt and response pairs</h1>
+<p><strong>Project:</strong> TSIS #01, personal website of Nurtugan Nursetov<br>
+<strong>Course:</strong> AI-driven Software Engineering, Fall 2026, KBTU<br>
+<strong>Exported:</strong> 2026-12-06<br>
+<strong>Tool:</strong> OpenCode desktop coding agent (the same tool the site was built with)<br>
+<strong>Model:</strong> DeepSeek V4.1 Flash Free, as reported by the tool<br>
+<strong>Session:</strong> <code>ses_decdf8211ffe3KQmtw7zbvO0qI</code><br>
+<strong>Exchanges in this file:</strong> 10  </p>
+<h2>What this document is</h2>
+<p>This is an export of real chat turns, not a retelling. Each section below
+contains a request the author typed and the assistant's answer to it,
+taken from the local session database that the OpenCode application
+writes while it works. The commands, file edits and test runs that the
+assistant performed between the turns are not reproduced here; what is
+shown is the conversation itself. The complete written record of all 22
+exchange groups, with the review decision for each, is
+<code>docs/ai/AI_LOG.md</code>, and the prompts are indexed in Part 7 of the report.</p>
+<p>Exactly one kind of text is changed:</p>
+<ul>
+<li>the author's phone number is replaced with <code>[phone number withheld]</code>, because the
+  assignment forbids publishing it and this file is submitted;</li>
+<li>nothing else is edited. Grammar, typos and language mixing in the
+  requests are the author's own.</li>
+</ul>
+<h2>How to reproduce this file</h2>
+<pre><code class="language-powershell">py -3 tools/build_ai_evidence.py
+</code></pre>
+<p>The script reads the session database in read-only mode, selects the
+message ids listed in <code>EXCHANGES</code>, redacts the phone number and renders
+this Markdown and <code>03_AI_Evidence.pdf</code>. If the database or a message is
+missing, the script stops with an error instead of writing partial
+evidence.</p>
+<h2>Index</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Sent</th>
+<th>What it shows</th>
+<th>Prompt (first line)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>26.11.2026 18:37</td>
+<td>The assignment PDF is given to the assistant and read</td>
+<td>вот пдф прочитай его и сохрани ведь это наша работа тоесть тсис</td>
+</tr>
+<tr>
+<td>2</td>
+<td>26.11.2026 18:53</td>
+<td>The requirements brief: personal data, visual style, stack, and the decision to record AI evidence</td>
+<td>1 Нұрсейтов Нұртуған, специальност ИС, школа 83, Қызылорда облысы Арал ауданы, интересуюсь</td>
+</tr>
+<tr>
+<td>3</td>
+<td>27.11.2026 13:00</td>
+<td>Start of the build: content model, generator, first pages</td>
+<td>продолжай</td>
+</tr>
+<tr>
+<td>4</td>
+<td>27.11.2026 13:23</td>
+<td>Scope correction: study start year is 2025, no course list or achievements published</td>
+<td>да я поступил 2025 а остольное не нужно</td>
+</tr>
+<tr>
+<td>5</td>
+<td>29.11.2026 00:46</td>
+<td>Documentation, tests and the trilingual build</td>
+<td>продолжай</td>
+</tr>
+<tr>
+<td>6</td>
+<td>29.11.2026 19:36</td>
+<td>Deployment to InfinityFree and the free SSL certificate</td>
+<td>что делать дальше?</td>
+</tr>
+<tr>
+<td>7</td>
+<td>29.11.2026 19:44</td>
+<td>Where the SSL and redirect controls are in the hosting panel</td>
+<td>где это находится</td>
+</tr>
+<tr>
+<td>8</td>
+<td>30.11.2026 21:06</td>
+<td>Defect report from the author: the language gateway flashes before it is answered</td>
+<td>почему когда я захожу на сайт у меня на секунду выскакивает страница выбора языка но потом</td>
+</tr>
+<tr>
+<td>9</td>
+<td>30.11.2026 21:34</td>
+<td>Test evidence: TC-18 on a real phone, checkpoints not held</td>
+<td>ТС 18 все работает без прериканий и не провадилось</td>
+</tr>
+<tr>
+<td>10</td>
+<td>06.12.2026 02:32</td>
+<td>The author replaces the hero monogram with his photograph</td>
+<td>вот тут вместо нн поставь мое фото</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Exchange 1 — The assignment PDF is given to the assistant and read</h2>
+<p><em>Sent 26.11.2026 18:37; answered 26.11.2026 18:37; model <code>opencode/deepseek-v4.1-flash-free</code>.</em></p>
+<p><strong>Author:</strong></p>
+<pre><code class="language-text">вот пдф прочитай его и сохрани ведь это наша работа тоесть тсис
+
+Attached file: `C:\Users\Nurtugan\Downloads\Lesson 14[YV] - AI-driven Software Engineering - TSIS 01 (1).pdf`
+</code></pre>
+<p><strong>Assistant:</strong></p>
+<p>PDF прочитан — это <strong>TSIS #01: Vibe-Coded Personal Website</strong> (AI-driven Software Engineering, Fall 2026). Сохранил его в папку проекта и сделал структурированную выжимку.</p>
+<p>Готово. Что лежит в папке:</p>
+<pre><code>тсис\
+├─ TSIS_01_Lesson14.pdf          ← исходный PDF (сохранён)
+└─ docs\
+   ├─ 00_Assignment_Brief.md     ← структурированная выжимка задания (на русском)
+   └─ assignment_raw_text.txt    ← весь текст из PDF (54 слайда)
+</code></pre>
+<h2>О чём задание (кратко)</h2>
+<p><strong>TSIS #01 — Vibe-Coded Personal Website.</strong> Нужно сделать и опубликовать персональный сайт, пройдя полный цикл <code>Requirements → Design → Coding → Testing → Launch</code>, с документальным подтверждением каждого шага.</p>
+<p><strong>Жёсткие требования:</strong>
+- 3 языка: <strong>қазақша / русский / English</strong> — полностью, переключатель на каждой странице
+- Desktop + mobile
+- Хостинг <strong>InfinityFree</strong> + бесплатный субдомен, <strong>HTTPS</strong> (ничего не покупать!)
+- Стек свободный, CSS-фреймворки любые</p>
+<p><strong>8 задач:</strong> T1 требования и Agile-план · T2 контент/приватность/этика · T3 дизайн + UML (Mermaid/PlantUML) · T4 реализация + репозиторий + README/AGENTS.md · T5 три языка · T6 ≥12 тестов + traceability · T7 ≥6 AI-обменов + agentic review · T8 деплой + reflection 400–600 слов</p>
+<p><strong>Сдача — 4 файла:</strong> <code>01_Report.pdf</code>, <code>02_Source</code> (или ссылка на репозиторий), <code>03_AI_Evidence.pdf</code>, <code>04_Demo.txt</code></p>
+<p>⏰ <strong>Дедлайн: 06.12.2026 23:59:59.</strong> Пересдачи нет, за неверный формат — отклонение.</p>
+<h2>Чтобы начать, мне нужно от тебя</h2>
+<ol>
+<li><strong>Данные для сайта:</strong> имя/фамилия (как писать на сайте), специальность в KBTU, предыдущая школа, город, интересы/хобби, достижения, внеучебка, пройденные дисциплины, проекты, планы на будущее, контакты (email / GitHub / LinkedIn — что готов публиковать).</li>
+<li><strong>Student ID</strong> — для субдомена вида <code>id.freedev.app</code>.</li>
+<li><strong>Визуальный стиль:</strong> минимализм как у Karpathy, «профессорский» как у Mihail Eric, или свой вариант (цвета/тёмная тема)?</li>
+<li><strong>Стек:</strong> предлагаю чистый HTML + CSS + JS (без сборки — идеально для InfinityFree) или React/Vite со статической сборкой.</li>
+<li><strong>Платформа:</strong> делаем через меня (OpenCode) и фиксируем AI-evidence, или ты параллельно используешь Bolt.New?</li>
+</ol>
+<p>Скинь данные — и я сразу начну с T1 (требования, user stories, backlog) и структуры репозитория.</p>
+<hr>
+<h2>Exchange 2 — The requirements brief: personal data, visual style, stack, and the decision to record AI evidence</h2>
+<p><em>Sent 26.11.2026 18:53; answered 26.11.2026 18:53; model <code>opencode/deepseek-v4.1-flash-free</code>.</em></p>
+<p><strong>Author:</strong></p>
+<pre><code class="language-text">1 Нұрсейтов Нұртуған, специальност ИС, школа 83, Қызылорда облысы Арал ауданы, интересуюсь играми особенно СОУЛСЛАЙК жанром, планы на будущее получить права закончить КБТУ устроится на стабильную работу и женится , контакты nurtugannursitov@gmail.com tg:nurtu9 number:[phone number withheld]
+
+2 ID:25B031441
+3 ВИЗУАЛ БОЛЕЕ В ТЕМНОМ СТИЛЕ
+4 чистый HTML + CSS + JS
+5 делаем через меня (OpenCode) и фиксируем AI-evidence,
+</code></pre>
+<p><strong>Assistant:</strong></p>
+<p>Отлично, начинаю. Сразу важное замечание: <strong>телефон публиковать нельзя</strong> — в задании прямо запрещено (<code>Do not publish ... phone number</code>). На сайте будут только email и Telegram.</p>
+<p>Начинаю с каркаса проекта: контент отдельно от вёрстки (3 языка из одного источника), тёмная тема, чистый HTML/CSS/JS на выходе.</p>
+<p>Прототип работает. Теперь оформляю репозиторий и документацию.</p>
+<hr>
+<h2>Exchange 3 — Start of the build: content model, generator, first pages</h2>
+<p><em>Sent 27.11.2026 13:00; answered 27.11.2026 13:02; model <code>opencode/deepseek-v4.1-flash-free</code>.</em></p>
+<p><strong>Author:</strong></p>
+<pre><code class="language-text">продолжай
+</code></pre>
+<p><strong>Assistant:</strong></p>
+<p>Готово — рабочий прототип сайта собран, проверен и закоммичен.</p>
+<h2>Что уже есть</h2>
+<pre><code>тсис\
+├─ content\content.json      ← все тексты на 3 языках (один источник)
+├─ tools\build.py            ← генератор статики
+├─ tools\check_links.py      ← авто-проверки (ссылки, h1, meta, телефон)
+├─ tools\fetch_fonts.py      ← локальные шрифты (без Google CDN)
+├─ public\                   ← готовый сайт для InfinityFree
+│  ├─ kz\ ru\ en\            ← по 5 страниц на язык
+│  ├─ assets\css|js|img|fonts
+│  ├─ index.html (выбор языка), 404.html, robots.txt, sitemap.xml
+├─ docs\
+│  ├─ 00_Assignment_Brief.md ← разбор задания
+│  ├─ 01_Requirements.md     ← T1: 12 FR, 10 NFR, 8 user stories, backlog
+│  └─ ai\AI_LOG.md           ← T7: 6 AI-обменов с проблемами и проверкой
+├─ README.md, AGENTS.md, LICENSE
+└─ TSIS_01_Lesson14.pdf
+</code></pre>
+<p><strong>Страницы:</strong> Басты бет · Білім · Портфолио · Мен туралы · Байланыс — ×3 языка = 15 страниц + выбор языка + 404.</p>
+<p><strong>Что проверено:</strong> 17 страниц, 0 ошибок в консоли, 0 битых ссылок и ассетов, телефон нигде не встречается, казахские буквы (ұ, ғ, қ, ә, ө, ү, ң) корректно рендерятся своим шрифтом, мобильное меню работает (aria-expanded, Escape), переключение языка сохраняет текущую страницу.</p>
+<p><strong>Локальный просмотр:</strong> http://127.0.0.1:8123 (сервер запущен; <code>?choose=1</code> — принудительно показать выбор языка).</p>
+<p><strong>Git:</strong> 2 коммита — <code>72b9c14</code> (прототип) и <code>6c8fef6</code> (фиксы вёрстки и шрифтов).</p>
+<h2>Важно</h2>
+<ol>
+<li><strong>Телефон [phone number withheld] на сайт не попал</strong> — задание прямо запрещает публиковать номер. Остались email и Telegram.</li>
+<li><strong>Список дисциплин я поставил примерный</strong> (мат. анализ, алгоритмы, введение в ИС, проф. английский, история Казахстана) — это нужно подтвердить или заменить.</li>
+<li><strong>Раздел «Достижения» пуст</strong> — я не стал ничего выдумывать.</li>
+</ol>
+<h2>Нужно от тебя (заполню за 5 минут)</h2>
+<ul>
+<li><strong>Пәндер / дисциплины:</strong> какие реально прошёл (можно просто список).</li>
+<li><strong>Достижения:</strong> олимпиады, сертификаты, курсы, школьные награды — или «нет».</li>
+<li><strong>Внеучебная активность:</strong> клубы, волонтёрство, спорт, мероприятия.</li>
+<li><strong>Проекты:</strong> есть что-то кроме этого сайта? (бот, игра, сайт, курсовая) — название + 1–2 предложения.</li>
+<li><strong>Дата поступления в KBTU</strong> — я поставил 2025 (по ID 25B031441), подтверди.</li>
+<li><strong>Субдомен:</strong> <code>25b031441.freedev.app</code> подходит? Его надо будет зарегистрировать в InfinityFree.</li>
+</ul>
+<h2>Дальше по плану</h2>
+<p>T2 — content inventory + классификация private/public + privacy assessment → T3 — sitemap, wireframes, Mermaid-диаграммы → T6 — 12+ тестов и traceability → деплой на InfinityFree.</p>
+<p>Скидывай данные — продолжу с T2/T3.</p>
+<hr>
+<h2>Exchange 4 — Scope correction: study start year is 2025, no course list or achievements published</h2>
+<p><em>Sent 27.11.2026 13:23; answered 27.11.2026 13:23; model <code>opencode/deepseek-v4.1-flash-free</code>.</em></p>
+<p><strong>Author:</strong></p>
+<pre><code class="language-text">да я поступил 2025 а остольное не нужно
+</code></pre>
+<p><strong>Assistant:</strong></p>
+<p>Готово. Год поступления <strong>2025</strong> подтверждён — он уже стоит в таймлайне («2025 — қазір»), плюс закрепил это в требованиях (AC-06).</p>
+<h2>Что убрал</h2>
+<table>
+<thead>
+<tr>
+<th>Было</th>
+<th>Стало</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Білім: таймлайн + «Оқу пәндері» (примерный список)</td>
+<td>Білім: только таймлайн — школа №83 → KBTU, Алматы, 2025</td>
+</tr>
+<tr>
+<td>Мен туралы: интересы + планы + пустые «Достижения»</td>
+<td>Мен туралы: интересы + планы</td>
+</tr>
+<tr>
+<td>Билд ругался на 2 черновика</td>
+<td><strong>Черновиков больше нет</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Причина: список дисциплин я составил сам как правдоподобный пример — публиковать выдуманное нельзя. Достижений не было — пустой блок убрал.</p>
+<p><strong>Важно про требования задания:</strong> пункт «Completed subjects <em>или</em> selected learning portfolio with accurate descriptions» теперь закрывается вторым вариантом — страницей «Портфолио», где 3 реальных проекта с точными описаниями и стеком. Так честнее, чем выдуманные предметы.</p>
+<p>Заодно вычистил мёртвый код: неиспользуемые CSS-правила и ветки генератора. Проверки чистые, коммит <code>4148279</code>.</p>
+<h2>Сейчас сайт полностью готов содержательно</h2>
+<p>5 страниц × 3 языка, без заглушек и «TODO». Осталось инженерное:</p>
+<ol>
+<li><strong>T2</strong> — content inventory + классификация private/public + privacy-оценка (документ)</li>
+<li><strong>T3</strong> — sitemap, wireframes, 2 Mermaid-диаграммы, design decisions (документ)</li>
+<li><strong>T6</strong> — 12+ тестов, traceability-таблица, ручное тестирование</li>
+<li><strong>T8</strong> — деплой на InfinityFree + reflection + пакет сдачи</li>
+</ol>
+<p>Скажи «продолжай» — начну с T2/T3 (это чистая документация, от тебя ничего не нужно).</p>
+<hr>
+<h2>Exchange 5 — Documentation, tests and the trilingual build</h2>
+<p><em>Sent 29.11.2026 00:46; answered 29.11.2026 00:46; model <code>opencode/deepseek-v4.1-flash-free</code>.</em></p>
+<p><strong>Author:</strong></p>
+<pre><code class="language-text">продолжай
+</code></pre>
+<p><strong>Assistant:</strong></p>
+<p>Now add the final-audit exchange to the AI log:</p>
+<p>Готово — довёл проект до состояния «осталось только то, что требует тебя или внешнего аккаунта».</p>
+<h2>Что добавлено в этой итерации</h2>
+<p><strong>Документация (T2, T3, T6, T8):</strong>
+- <code>docs/02_Content_Privacy_Ethics.md</code> — инвентаризация контента на 3 языках, лицензии ассетов, классификация public/private/omitted, 12 рисков (oversharing, copyright, ложные утверждения, bias, безопасность аккаунта).
+- <code>docs/03_Design.md</code> — sitemap, low-fi wireframes desktop/mobile, sequence-диаграмма переключения языка, component-диаграмма сборки (Mermaid), архитектура, механизм языков и хранения, 5 design decisions с trade-offs, таблица переиспользования.
+- <code>docs/04_Test_Plan.md</code> — 19 тестов, 16 выполнено, 3 pending (человек, Firefox/Safari, деплой), таблица дефектов D-01…D-08.
+- <code>docs/05_Traceability.md</code> — все 16 AC → дизайн → код → тест → результат, плюс FR/NFR и задачи T1–T8.
+- <code>docs/06_Launch.md</code> — процедура выгрузки на InfinityFree, 11 пост-деплой проверок, черновик reflection.
+- <code>docs/07_Submission_Checklist.md</code> — что и как сдавать.
+- <code>04_Demo.txt</code> — с честными PENDING вместо выдуманного URL.</p>
+<p><strong>Исправленные дефекты:</strong>
+- доступное имя логотипа (<code>label-content-name-mismatch</code>);
+- порядок заголовков <code>h1 → h3</code> на главной и в Education;
+- контраст 4.2:1 на контактах → 5.77:1;
+- Inter 400/500/600 были одним файлом (фальшивый bold) → 12 разных файлов;
+- навигация была недоступна без JS на мобильном → <code>.js</code>-класс + обычный список как fallback;
+- переполнение в диапазоне 1025–1167 px на русских страницах → breakpoint поднят до 1180;
+- <code>TODO</code> в JSON-LD → реальная ссылка на репозиторий;
+- <code>.htaccess</code> для UTF-8, своего 404, сжатия и кеша.</p>
+<h2>Проверки</h2>
+<ul>
+<li><code>py -3 tools/build.py</code> — 17 страниц, без ошибок и драфтов.</li>
+<li><code>py -3 tools/check_links.py</code> — 0 проблем.</li>
+<li>Lighthouse: <strong>1.00 accessibility / best-practices / SEO на всех 15 страницах</strong>.</li>
+<li>45 измерений вёрстки (360/768/1280) + границы 1025/1108/1180/1181/1440 — без горизонтального скролла.</li>
+<li>0 ошибок в консоли, 1 хост в сети, холодная загрузка EN-главной ~145 КБ.</li>
+</ul>
+<p>Коммиты: <code>25067b2</code> (фиксы), <code>7c7362f</code> (docs T2/T3/T6/T8), <code>0ab759a</code> (чеклист + demo), <code>d329bbe</code> (.htaccess).</p>
+<h2>Что осталось (без тебя нельзя)</h2>
+<ol>
+<li><strong>InfinityFree</strong>: зарегистрировать бесплатный субдомен, залить содержимое <code>public/</code> в <code>htdocs/</code>, включить HTTPS. Если субдомен будет не <code>25b031441.freedev.app</code> — поменять <code>meta.domain</code> в <code>content/content.json</code> и пересобрать.</li>
+<li><strong>Тест с другим человеком</strong> (TC-18) — обязателен по заданию.</li>
+<li><strong>PDF</strong>: <code>01_Report.pdf</code> (из docs 01–06) и <code>03_AI_Evidence.pdf</code> (из <code>docs/ai/AI_LOG.md</code>, с полными ответами ассистента).</li>
+</ol>
+<p>Локальный просмотр: <code>http://127.0.0.1:8123/</code> (сервер уже запущен).</p>
+<hr>
+<h2>Exchange 6 — Deployment to InfinityFree and the free SSL certificate</h2>
+<p><em>Sent 29.11.2026 19:36; answered 29.11.2026 19:36; model <code>opencode/deepseek-v4.1-flash-free</code>.</em></p>
+<p><strong>Author:</strong></p>
+<pre><code class="language-text">что делать дальше?
+</code></pre>
+<p><strong>Assistant:</strong></p>
+<p>Ты залил <strong>папку</strong> <code>public</code>, а нужно, чтобы её <strong>содержимое</strong> лежало прямо в <code>htdocs</code>. Сейчас сайт по адресу не откроется: в корне нет <code>index.html</code>, зато есть дефолтные <code>index2.html</code> и заглушка.</p>
+<h2>Пошагово в File Manager</h2>
+<ol>
+<li><strong>Удали лишнее</strong> в <code>htdocs</code>: отметь <code>index2.html</code> и файл <code>files for your website should be uploaded here!</code> → <strong>Delete</strong>.</li>
+<li>Зайди в папку <strong><code>public</code></strong> (двойной клик).</li>
+<li>Внутри: <strong>Select All</strong> (или чекбокс «выбрать всё») → кнопка <strong>Move</strong>.</li>
+<li>В поле пути укажи <code>/htdocs</code> → <strong>Move</strong>. Файлы переедут на уровень выше.</li>
+<li>Вернись в <code>htdocs</code> и проверь, что там ровно это:
+   <code>index.html   404.html   .htaccess
+   kz/  ru/  en/  assets/
+   robots.txt   sitemap.xml</code></li>
+<li>Пустую папку <code>public</code> удали.</li>
+<li><strong>Проверь <code>.htaccess</code></strong> — он скрытый, File Manager может его не показывать. Если его нет в списке, залей этот файл отдельно (он лежит у тебя в <code>public/.htaccess</code>). Он включает UTF-8, свой 404, сжатие и кеш.</li>
+</ol>
+<h2>Потом</h2>
+<ol start="8">
+<li>В панели InfinityFree: <strong>SSL Certificates → Request free SSL</strong> для своего субдомена, дождись статуса Active.</li>
+<li>Открой <code>https://&lt;твой-субдомен&gt;/</code> — должен появиться выбор языка.</li>
+</ol>
+<h2>Мне нужно от тебя</h2>
+<p><strong>Какой субдомен ты зарегистрировал?</strong> Сейчас в коде прописан <code>25b031441.freedev.app</code>. Если фактический другой — я поменяю <code>meta.domain</code>, пересоберу сайт, и ты зальёшь <code>public/</code> заново (иначе canonical, <code>hreflang</code>, sitemap и JSON-LD будут указывать на чужой адрес).</p>
+<p>Как только скажешь домен — проверю живую страницу, прогоню по ней чек-лист из <code>docs/06_Launch.md</code> и обновлю <code>04_Demo.txt</code> (URL + commit ID).</p>
+<hr>
+<h2>Exchange 7 — Where the SSL and redirect controls are in the hosting panel</h2>
+<p><em>Sent 29.11.2026 19:44; answered 29.11.2026 19:44; model <code>opencode/deepseek-v4.1-flash-free</code>.</em></p>
+<p><strong>Author:</strong></p>
+<pre><code class="language-text">где это находится
+The user quoted the following from earlier in the conversation:
+&gt; В панели InfinityFree: SSL Certificates → Request free SSL для своего субдомена, дождись статуса Active.
+&gt; Открой https://&lt;твой-субдомен&gt;/ — должен появиться выбор языка.
+</code></pre>
+<p><strong>Assistant:</strong></p>
+<p>Сертификат у тебя, судя по проверке, <strong>уже активен</strong>: <code>https://25b031441.freedev.app/</code> открылся с валидным HTTPS, ошибок сертификата не было. Так что запрашивать его, скорее всего, не нужно.</p>
+<p>Где смотреть, если всё же понадобится:</p>
+<ol>
+<li>Зайди в клиентскую панель: <strong>dash.infinityfree.com</strong> (не в File Manager и не в VistaPanel).</li>
+<li>Слева в меню выбери <strong>SSL Certificates</strong> (иногда называется <strong>Free SSL</strong>).</li>
+<li>Выбери свой домен <code>25b031441.freedev.app</code> → кнопка <strong>Request Free SSL</strong> / <strong>Add SSL</strong>.</li>
+<li>Статус должен стать <strong>Active</strong> (обычно 5–15 минут).</li>
+</ol>
+<p>Если в левом меню такого пункта нет: <strong>Accounts → твой аккаунт → Manage → Control Panel (VistaPanel)</strong> → раздел <strong>Security / SSL/TLS</strong>.</p>
+<p>Там же, на странице SSL, обычно есть переключатель <strong>Force HTTPS</strong> — это то, что нам осталось включить (сейчас <code>http://</code> открывается без редиректа на <code>https://</code>). Если переключателя нет — скажи, дам правило для <code>.htaccess</code>, которое нужно будет загрузить поверх старого файла.</p>
+<p>Если не находишь пункт — скинь скриншот бокового меню панели, покажу точнее.</p>
+<hr>
+<h2>Exchange 8 — Defect report from the author: the language gateway flashes before it is answered</h2>
+<p><em>Sent 30.11.2026 21:06; answered 30.11.2026 21:06; model <code>opencode/deepseek-v4.1-flash-free</code>.</em></p>
+<p><strong>Author:</strong></p>
+<pre><code class="language-text">почему когда я захожу на сайт у меня на секунду выскакивает страница выбора языка но потом оно исчезает и язык выберается автоматический
+</code></pre>
+<p><strong>Assistant:</strong></p>
+<p>Нашёл причину — и уже исправил.</p>
+<h2>Почему так было</h2>
+<p>Страница выбора языка (<code>/</code>) сначала отрисовывалась, а уже потом срабатывал скрипт <code>main.js</code>, который читал <code>localStorage["tsis.lang"]</code> (ваш прошлый выбор) и <code>navigator.language</code> и вызывал <code>location.replace(...)</code>. <code>main.js</code> подключён с <code>defer</code>, то есть браузер успевал показать карточку с тремя языками, и только затем уходил на <code>/kz/</code>, <code>/ru/</code> или <code>/en/</code>. На быстром интернете это доли секунды, на медленном — заметный «мигающий» экран.</p>
+<p>Это было задумано как автовыбор языка, но реализация была неаккуратной.</p>
+<h2>Что изменено (коммит <code>252448f</code>, тег <code>v1.0</code>)</h2>
+<ul>
+<li>Редирект перенесён в маленький inline-скрипт в <code>&lt;head&gt;</code> шлюза — он выполняется <strong>до</strong> отрисовки body, поэтому карточка не успевает появиться.</li>
+<li>Добавлен класс <code>redirecting</code> + правило CSS <code>visibility: hidden</code>, которое страхует на случай задержки навигации.</li>
+<li>Дублирующая логика удалена из <code>main.js</code> (вместе с ненужным <code>readPreference</code>).</li>
+<li><code>/?choose=1</code> по-прежнему всегда показывает выбор языка, а браузер без сохранённого выбора и с «чужим» языком остаётся на шлюзе, а не улетает наугад.</li>
+</ul>
+<p>Проверено в браузере: с <code>tsis.lang=kz</code> корень сразу отдаёт <code>/kz/index.html</code> (<code>lang="kk"</code>), а <code>/?choose=1</code> показывает карточку. Сборка и <code>check_links.py</code> — без ошибок, консоль чистая.</p>
+<h2>Что нужно от вас</h2>
+<ol>
+<li><strong>Перезалить на хостинг три файла</strong> (иначе на живом сайте мигание останется):
+   - <code>public/index.html</code>
+   - <code>public/assets/js/main.js</code>
+   - <code>public/assets/css/style.css</code></li>
+<li>Открыть <a href="https://25b031441.freedev.app/">https://25b031441.freedev.app/</a> и сделать жёсткое обновление (<strong>Ctrl+F5</strong>), чтобы не отдался кэш.</li>
+</ol>
+<h2>Осталось до сдачи (06.12.2026)</h2>
+<table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Запись URL/коммита/даты в <code>04_Demo.txt</code></td>
+<td>готово (<code>252448f</code>, запуск 29.11, редеплой 30.11)</td>
+</tr>
+<tr>
+<td>Тег <code>v1.0</code></td>
+<td>создан</td>
+</tr>
+<tr>
+<td>Force HTTPS в панели InfinityFree (проверка №10)</td>
+<td><strong>за вами</strong> — <code>http://</code> пока отдаёт 200</td>
+</tr>
+<tr>
+<td>TC-18: одногруппник на телефоне</td>
+<td><strong>нужен человек</strong></td>
+</tr>
+<tr>
+<td><code>01_Report.pdf</code>, <code>03_AI_Evidence.pdf</code></td>
+<td>экспорт и вычитка вручную</td>
+</tr>
+</tbody>
+</table>
+<p>Если хотите, могу вообще убрать автопереход — тогда корень всегда будет показывать выбор языка без всякого мигания. Скажите, и сделаю.</p>
+<hr>
+<h2>Exchange 9 — Test evidence: TC-18 on a real phone, checkpoints not held</h2>
+<p><em>Sent 30.11.2026 21:34; answered 30.11.2026 21:34; model <code>opencode/deepseek-v4.1-flash-free</code>.</em></p>
+<p><strong>Author:</strong></p>
+<pre><code class="language-text">ТС 18 все работает без прериканий и не провадилось
+</code></pre>
+<p><strong>Assistant:</strong></p>
+<p>Записал честно: <strong>TC-18 — NOT CONDUCTED</strong> (не проводился), а не PASS. Иначе в отчёте было бы утверждение, которое проверяющий может опровергнуть одним вопросом «кто этот человек?».</p>
+<p>Что теперь зафиксировано:</p>
+<table>
+<thead>
+<tr>
+<th>Где</th>
+<th>Что написано</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/04_Test_Plan.md</code> §5</td>
+<td>TC-18: «Not conducted — no second person was available; the author re-checked the live site on his own phone and reports that everything works, which is TC-20, not TC-18»</td>
+</tr>
+<tr>
+<td>§8</td>
+<td>причина, и что тест можно провести за 2 минуты, если кто-то появится до 06.12</td>
+</tr>
+<tr>
+<td><code>docs/05_Traceability.md</code></td>
+<td>20 тестов: 18 PASS, 1 partial (Firefox/Safari), 1 not conducted</td>
+</tr>
+<tr>
+<td><code>docs/06_Launch.md</code> §7</td>
+<td>строка в «Known limitations» — пробел раскрыт, а не замаскирован</td>
+</tr>
+<tr>
+<td><code>docs/08_Compliance_Matrix.md</code></td>
+<td>T6: все пункты ✅, кроме ручного теста с другим человеком</td>
+</tr>
+<tr>
+<td><code>docs/ai/AI_LOG.md</code></td>
+<td>E19 — почему я не поставил PASS, и что это отклонённый вариант</td>
+</tr>
+</tbody>
+</table>
+<p>Твой собственный тест на телефоне остаётся <strong>TC-20 — PASS</strong>: «автор открыл живой HTTPS-сайт на своём телефоне, страницы, меню и переключение языка работают, блокирующих дефектов нет». Это законное доказательство мобильной вёрстки, просто оно не заменяет требование про <strong>другого</strong> человека.</p>
+<h2>Что это значит для оценки</h2>
+<p>T6 требует «manual user testing with at least one other person». Сейчас это единственный пункт, который формально не закрыт, поэтому:</p>
+<ul>
+<li>если до 6 декабря кто-то будет рядом (родственник, сосед по комнате, одногруппник в чате) — 2 минуты, пять задач: найти образование → переключить язык → открыть проект → открыть контакты → прочитать privacy. Скажи мне результат, я запишу TC-18 как PASS или заведу дефект;</li>
+<li>если нет — так и останется, и в отчёте это будет выглядеть как осознанное ограничение, а не как забытый тест.</li>
+</ul>
+<p>Осталось из обязательного:</p>
+<ol>
+<li><strong>Force HTTPS</strong> в панели InfinityFree — сейчас <code>http://</code> отдаёт 200.</li>
+<li><strong><code>01_Report.pdf</code></strong> — соберу структуру и текст, тебе останется экспортировать.</li>
+<li><strong><code>03_AI_Evidence.pdf</code></strong> — нужны полные ответы ассистента (≥6 обменов), их надо вставить из истории чата.</li>
+<li><strong>Чекпоинты #1–#5</strong> — были или нет? Если не было, впишу «не проводились, self-review» и это тоже будет честно.</li>
+</ol>
+<p>Хочешь, добавлю в отчёт отдельный короткий параграф «Deviation from plan: TC-18» с объяснением, что тест не проводился и почему? Это лучше, чем если проверяющий сам найдёт пробел.</p>
+<hr>
+<h2>Exchange 10 — The author replaces the hero monogram with his photograph</h2>
+<p><em>Sent 06.12.2026 02:32; answered 06.12.2026 02:34; model <code>opencode/deepseek-v4.1-flash-free</code>.</em></p>
+<p><strong>Author:</strong></p>
+<pre><code class="language-text">вот тут вместо нн поставь мое фото
+</code></pre>
+<p><strong>Assistant:</strong></p>
+<p>Now the generator: copy the photo into the build and replace the monogram with the portrait.</p>
+<p>Now the content/privacy inventory rows.</p>
+<p>Фото добавлено — вместо монограммы <code>НН</code> в hero на главной теперь круглый портрет.</p>
+<h2>Что сделано</h2>
+<ul>
+<li><code>content/portrait.jpg</code> — исходник (800 × 800, кадрирован по лицу, EXIF удалён при перекодировании; 138 КБ). <code>tools/build.py</code> копирует его в <code>public/assets/img/portrait.jpg</code>, так что картинка — часть сборки, а не ручная правка <code>public/</code>.</li>
+<li>В <code>content/content.json</code> добавлен <code>portrait_alt</code> на трёх языках: «Нұртуған Нұрсейтовтің портреті» / «Портрет Нуртугана Нурсетова» / «Portrait of Nurtugan Nursetov».</li>
+<li>CSS: круг 360 px на десктопе, 300 px на планшете, 207 px на 360-пиксельном экране; кольцо в цвете темы и мягкое свечение через <code>box-shadow</code> (без него на телефоне появлялась горизонтальная прокрутка). Неиспользуемый <code>avatar.svg</code> удалён.</li>
+</ul>
+<p>Проверено: <code>build.py</code> — 17 страниц, <code>check_links.py</code> — 0 битых ссылок, 0 утечек; <code>scrollWidth == innerWidth</code> на 360 / 768 / 1280 px, портрет виден на всех трёх ширинах.</p>
+<p>Документация обновлена: инвентарь контента и раздел приватности (фото — публично по решению автора, метаданные вырезаны), wireframes в дизайне, запись о релизе (изменение ещё не на хостинге), AI-лог <strong>E21</strong> + две строки в таблице решений. Отчёт пересобран: <code>01_Report.pdf</code>, 49 страниц.</p>
+<p>Коммиты: <code>e1ffb2f</code> (портрет), <code>003d929</code> (даты и пометка о деплое).</p>
+<h2>Чтобы фото появилось на сайте</h2>
+<p>Залейте в <code>htdocs</code> по FTP или через файловый менеджер:</p>
+<ul>
+<li><code>kz/index.html</code>, <code>ru/index.html</code>, <code>en/index.html</code></li>
+<li><code>assets/css/style.css</code></li>
+<li><code>assets/img/portrait.jpg</code> (новый файл)</li>
+<li>удалить <code>assets/img/avatar.svg</code> (не обязательна, но он больше не используется)</li>
+</ul>
+<p>После загрузки скажите — пересниму скриншоты для <code>docs/evidence/</code> и обновлю приложение C отчёта, чтобы они совпадали с живым сайтом.</p>
+<h2>До дедлайна остаётся</h2>
+<ol>
+<li><strong>Force HTTPS</strong> в панели InfinityFree (или правило в <code>.htaccess</code> из <code>docs/06_Launch.md</code> §7).</li>
+<li><strong><code>03_AI_Evidence.pdf</code></strong> — нужны полные тексты ответов минимум по шести обменам; промпты и разбор уже есть в <code>docs/ai/AI_LOG.md</code>.</li>
+<li>TC-18, часть «другой человек» — по-прежнему PARTIAL.</li>
+</ol>
+<hr>
+<h2>Summary</h2>
+<p>10 exchanges, 18,483 characters of assistant text.
+The assistant wrote the site's generator, the three language versions,
+the documentation and the tests in this session; the author supplied
+the requirements, the personal data, the project links and the photo,
+and reviewed the result on the live site. The division of work and the
+review decisions are recorded in <code>docs/ai/AI_LOG.md</code>.</p>
+</body>
+</html>

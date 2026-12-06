@@ -530,6 +530,39 @@ Rules for this log:
 
 ---
 
+## E22 — Exporting the AI evidence and checking the live deployment
+
+- **Date:** 2026-12-06
+- **Stage:** T7 evidence export, T8 launch verification
+- **User prompt (verbatim):** "все я загрузил"
+- **What the assistant produced:** `tools/build_ai_evidence.py`, which reads
+  the OpenCode session database read-only, takes ten prompts with the
+  assistant's text answers, redacts the phone number and writes
+  `docs/ai/03_AI_Evidence.md` plus `03_AI_Evidence.pdf` (12 pages). The same
+  turn confirmed on the live site that the portrait is being served
+  (`<img class="hero-photo" src="../assets/img/portrait.jpg">`), re-captured
+  the seven launch screenshots, and added the HTTP→HTTPS rule to
+  `public/.htaccess`.
+- **Problems found and corrected:**
+  1. the evidence PDF was first rendered without writing the HTML file, so
+     Chrome reported `ERR_FILE_NOT_FOUND` — the call was reordered and the
+     build now fails loudly instead of writing an empty PDF;
+  2. the screenshot pass initially used a cross-site iframe of the live site;
+     the host's anti-bot challenge left the frames blank, so the phone evidence
+     is rendered from the identical local build through the existing harness;
+  3. a raw-socket check showed `http://` still answers `200` with the
+     anti-bot page, i.e. no server-side redirect — recorded instead of assumed
+     fixed.
+- **Verification:** `build.py` (17 pages) and `check_links.py` (0 broken
+  references) pass; the evidence PDF has 12 pages and no phone number; the
+  report was rebuilt (50 pages); all three languages show the portrait at 360,
+  768 and 1280 px with `scrollWidth == innerWidth`.
+- **Rejected option:** writing the evidence PDF by hand from the log
+  summaries. The assignment asks for full answers, and a generated export
+  cannot drift from the database or be accused of paraphrasing.
+
+---
+
 ## Pending exchanges (to be added)
 
 - Manual test with a second person (assignment T6) — requires a human.

@@ -29,6 +29,7 @@ Teacher-Supervised Individual Study #01 for **AI-driven Software Engineering**
 | `docs/08_Compliance_Matrix.md` | Every assignment bullet → evidence → status |
 | `docs/evidence/` | Seven screenshots of the live site plus the capture notes |
 | `docs/ai/AI_LOG.md` | AI-use record: prompts, outputs, problems, verification |
+| `docs/ai/03_AI_Evidence.md` | Exported transcript for `03_AI_Evidence.pdf` |
 
 `public/` is generated output. Do not edit it by hand — change
 `content/content.json` or `tools/build.py` and rebuild.
@@ -57,6 +58,17 @@ assessed task in submission order (cover, contents, T1–T3, traceability,
 tests, launch, AI workflow, compliance audit, checklist, screenshots). Export
 it to PDF with Typora, the VS Code "Markdown PDF" extension or Pandoc; the
 Mermaid diagrams stay editable text and the screenshots are linked relatively.
+
+## AI evidence
+
+```powershell
+py -3 tools/build_ai_evidence.py
+```
+
+Reads the OpenCode session database (read-only), exports ten full
+prompt/response pairs to `docs/ai/03_AI_Evidence.md` and prints
+`03_AI_Evidence.pdf`. The author's phone number is redacted; nothing else is
+edited.
 
 ## Local preview
 

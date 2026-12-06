@@ -3638,9 +3638,10 @@ hosting-panel switch or uploading that one file:</p>
 <strong>Period:</strong> 26 November — 3 December 2026</p>
 <p>The full prompts, the summaries of what the assistant produced, the problems
 found in its output and the verification of every fix are kept in
-<code>docs/ai/AI_LOG.md</code> (21 exchanges, E01–E21). The complete request/response
-pairs for at least six exchanges are exported separately as
-<code>03_AI_Evidence.pdf</code>; this part lists the exchanges and the review decisions.</p>
+<code>docs/ai/AI_LOG.md</code> (22 exchanges, E01–E22). The complete request/response
+pairs for ten exchanges are exported verbatim as
+<code>03_AI_Evidence.pdf</code> by <code>py -3 tools/build_ai_evidence.py</code>; this part lists the
+exchanges and the review decisions.</p>
 <h2>E.1 Exchange index</h2>
 <table>
 <thead>
@@ -3771,6 +3772,12 @@ pairs for at least six exchanges are exported separately as
 <td>2026-12-03</td>
 <td>Documentation / submission packaging</td>
 <td>Assembling the single submission report</td>
+</tr>
+<tr>
+<td>E21</td>
+<td>2026-12-06</td>
+<td>T7 evidence export, T8 launch verification</td>
+<td>Replacing the hero monogram with the author's photograph</td>
 </tr>
 </tbody>
 </table>
@@ -4100,8 +4107,8 @@ done; <strong>N/A</strong> — the requirement does not apply and the reason is 
 </tr>
 <tr>
 <td>Exact initial prompt and the first usable output saved</td>
-<td>PARTIAL</td>
-<td>The prompt is verbatim in E01–E02; the outputs are summarised in the log, and the full text must be pasted into <code>03_AI_Evidence.pdf</code> (open item 3 in §8)</td>
+<td>MET</td>
+<td>The initial prompt is verbatim in E01–E02 of <code>docs/ai/AI_LOG.md</code>; ten full request/response pairs, including the first working output, are exported verbatim in <code>03_AI_Evidence.pdf</code> (<code>docs/ai/03_AI_Evidence.md</code>)</td>
 </tr>
 <tr>
 <td>Semantic HTML, maintainable CSS, appropriate JavaScript</td>
@@ -4378,8 +4385,8 @@ done; <strong>N/A</strong> — the requirement does not apply and the reason is 
 <tbody>
 <tr>
 <td><code>01_Report.pdf</code></td>
-<td><strong>OPEN</strong></td>
-<td>Content exists in <code>docs/01</code>–<code>docs/08</code>; the PDF has to be assembled and exported</td>
+<td>MET</td>
+<td>Assembled by <code>py -3 tools/build_report.py --pdf</code>, 50 pages, committed at the repository root</td>
 </tr>
 <tr>
 <td><code>02_Source</code> or repository link</td>
@@ -4388,8 +4395,8 @@ done; <strong>N/A</strong> — the requirement does not apply and the reason is 
 </tr>
 <tr>
 <td><code>03_AI_Evidence.pdf</code></td>
-<td><strong>OPEN</strong></td>
-<td><code>docs/ai/AI_LOG.md</code> has the prompts and summaries; the full answers must be pasted in (≥ 6 exchanges)</td>
+<td>MET</td>
+<td>Ten full request/response pairs exported from the session database by <code>py -3 tools/build_ai_evidence.py</code> (12 pages, <code>docs/ai/03_AI_Evidence.md</code>); phone number redacted</td>
 </tr>
 <tr>
 <td><code>04_Demo.txt</code></td>
@@ -4490,18 +4497,15 @@ date and outcome there and here.</p>
    author's phone; no second person was available for the remaining part. If
    anyone is free before 06.12.2026, the five-task script in
    <code>docs/04_Test_Plan.md</code> §8 takes two minutes.</li>
-<li><strong><code>03_AI_Evidence.pdf</code></strong> — paste ≥ 6 full request/response pairs from the
-   OpenCode session next to E01–E18 and add the evaluation.</li>
-<li><strong><code>01_Report.pdf</code></strong> — assemble <code>docs/00</code>–<code>docs/08</code> into the required order
-   (requirements, backlog, ethics, design, diagrams, traceability, tests,
-   launch, reflection).</li>
-<li><strong>HTTP→HTTPS redirect</strong> — switch on "force HTTPS" in the InfinityFree panel,
-   then re-run check 10 in <code>docs/06_Launch.md</code>.</li>
+<li><strong>HTTP→HTTPS redirect</strong> — the rule is in <code>public/.htaccess</code>; upload that
+   file or switch on "force HTTPS" in the InfinityFree panel, then re-run check
+   10 in <code>docs/06_Launch.md</code>.</li>
 <li><strong>Checkpoint entries</strong> — recorded as "not held — self-review" in
    <code>docs/01_Requirements.md</code> §10; update only if a meeting actually happens.</li>
 </ol>
-<p>Items 4 and 5 are a hosting setting and a table that is already filled; items
-1–3 are the remaining work before 06.12.2026 23:59:59.</p>
+<p>Done since the previous revision: <code>01_Report.pdf</code> (50 pages) and
+<code>03_AI_Evidence.pdf</code> (10 exchanges, 12 pages) are both exported and committed,
+the portrait is live, and the launch screenshots were re-captured.</p>
 <hr>
 <h1>Appendix B — Submission checklist</h1>
 <p>rejected.</p>
@@ -4585,15 +4589,17 @@ required by the assignment.</p>
 </ul>
 <h2>3. <code>03_AI_Evidence.pdf</code></h2>
 <ul>
-<li>Source: <code>docs/ai/AI_LOG.md</code> — 18 exchanges (E01–E18), each with the exact
+<li>Source: <code>docs/ai/AI_LOG.md</code> — 22 exchanges (E01–E22), each with the exact
   user prompt, what the assistant produced, what was wrong, how it was
   verified.</li>
+<li>The exported file <code>03_AI_Evidence.pdf</code> (12 pages) holds <strong>ten</strong> full
+  prompt/response pairs taken from the session database of the tool, covering
+  the brief, the assignment PDF, the build, a scope correction, deployment,
+  HTTPS, a defect report, testing and the portrait. Only the phone number is
+  redacted. <code>docs/ai/03_AI_Evidence.md</code> is the editable source and
+  <code>py -3 tools/build_ai_evidence.py</code> regenerates both files.</li>
 <li>It also contains the Task 7 review table (accepted / corrected / rejected
-  suggestions).</li>
-<li>The assignment asks for <strong>full</strong> assistant answers. The log keeps the exact
-  prompts and a faithful summary of every answer; when exporting, paste the
-  full response text for at least six exchanges (planning, implementation,
-  testing, debugging, refactoring, review) next to their log entries.</li>
+  suggestions) — see Part 7 of the report.</li>
 </ul>
 <h2>4. <code>04_Demo.txt</code></h2>
 <ul>
@@ -4620,9 +4626,10 @@ required by the assignment.</p>
 <li>[x] Fill the supervision checkpoint table in <code>docs/01_Requirements.md</code> §10
       (recorded as "not held — self-review", with what changed at each stage).</li>
 <li>[x] Export <code>01_Report.pdf</code> from the generated <code>docs/00_Report.md</code>
-      (committed at the repository root, 48 pages, rebuilt by
+      (committed at the repository root, 50 pages, rebuilt by
       <code>py -3 tools/build_report.py --pdf</code>).</li>
-<li>[ ] Export <code>03_AI_Evidence.pdf</code> with the full answers.</li>
+<li>[x] Export <code>03_AI_Evidence.pdf</code> with the full answers
+      (<code>py -3 tools/build_ai_evidence.py</code>, 10 exchanges, 12 pages).</li>
 <li>[x] Update <code>04_Demo.txt</code> with the real URL, commit ID and date.</li>
 <li>[ ] Do <strong>not</strong> include passwords, hosting credentials, e-mail passwords or
       private repository links.</li>
