@@ -428,11 +428,11 @@ same meaning and structure.
 | A-01 | Inter 400/500/600, latin + cyrillic + cyrillic-ext | `assets/fonts/inter-*.woff2` | Rasmus Andersson / Google Fonts | SIL Open Font License 1.1 | No — self-hosted |
 | A-02 | Cormorant Garamond 600, latin + cyrillic + cyrillic-ext | `assets/fonts/cormorant-600-*.woff2` | Christian Thalmann / Google Fonts | SIL Open Font License 1.1 | No — self-hosted |
 | A-03 | Favicon (monogram) | `assets/img/favicon.svg` | Created for this project | MIT (same as repository) | No |
-| A-04 | Avatar / hero sigil (monogram) | `assets/img/avatar.svg` | Created for this project | MIT | No |
+| A-04 | Avatar / hero sigil (monogram) | `assets/img/avatar.svg` | Created for this project | MIT | No — removed when the hero moved to A-08 |
 | A-05 | Interface icons (arrows, menu bars) | Inline SVG / text glyphs in HTML | Created for this project | MIT | No |
 | A-06 | Stylesheet | `assets/css/style.css`, `assets/css/fonts.css` | Created for this project | MIT | No |
 | A-07 | Script | `assets/js/main.js` | Created for this project | MIT | No |
-| A-08 | Photographs of the author | — | — | — | **Not used** |
+| A-08 | Portrait photograph of the author | `content/portrait.jpg` → `assets/img/portrait.jpg` | The author (own studio photo) | Published with the author's permission, not MIT | No — self-hosted, 138 KB JPEG |
 
 No stock photos, no icon packs, no third-party CSS or JS libraries are used.
 
@@ -463,7 +463,7 @@ silently add a tracker or a hot-linked image.
 | Home address | Omitted | Never requested, never stored | Direct physical-safety risk |
 | Grades, GPA, transcripts | Omitted | Not collected | Forbidden by the assignment; also meaningless without context |
 | Passport / ID document, birth date | Omitted | Not collected | Identity-theft risk |
-| Photographs of the author | Omitted | Not used at all | Not needed for the assignment; a monogram is used instead |
+| Photographs of the author | Public (author's decision) | One headshot on the home hero, supplied by the author | He asked for it to be added; a formal studio portrait reveals nothing beyond his face, and the file is re-encoded so its EXIF data (device, date, GPS) is dropped |
 | Family members, friends, teachers | Omitted | Not mentioned by name | Third parties have not consented |
 | Health, religion, ethnicity, politics | Omitted | Not collected | Sensitive data with no purpose on a study site |
 | Cookies, analytics, IP logs | Not collected | No cookies, no analytics, no third-party scripts | Privacy statement on the Contact page says so explicitly |
@@ -480,7 +480,7 @@ after the mitigation was implemented and verified.
 | ID | Risk | Example | Likelihood | Impact | Mitigation | Residual |
 |---|---|---|---|---|---|---|
 | P-01 | Oversharing | Publishing the phone number or home address | Medium | High | Classification in §6; phone pattern check in `check_links.py`; author review | Low |
-| P-02 | Accidental leak through metadata | EXIF GPS in a photo, author name in a PDF | Low | High | No photos or documents are published at all | Low |
+| P-02 | Accidental leak through metadata | EXIF GPS in a photo, author name in a PDF | Low | High | The one published photo was re-encoded from the original, which drops EXIF (device, date, GPS); no documents are published | Low |
 | P-03 | Third-party data without consent | Naming classmates, teachers or family | Low | High | No third party is named anywhere | Low |
 | P-04 | Silent tracking | Google Fonts, analytics, embedded video | Medium | Medium | Fonts self-hosted; no `<iframe>`, no external script; link checker rejects unknown hosts | Low |
 | P-05 | Copyright | Using a stock photo or an icon pack without a licence | Low | Medium | Only self-created SVG and OFL-licensed fonts; licences listed in §4 | Low |
@@ -582,8 +582,8 @@ not the only route.
 │                                                                      │
 │   01 · Personal site                       ┌───────────────────────┐ │
 │   Nurtugan Nursetov                        │                       │ │
-│   Information Systems student · KBTU       │      monogram         │ │
-│   ─────────────────────────                │      (SVG sigil)      │ │
+│   Information Systems student · KBTU       │   portrait photo      │ │
+│   ─────────────────────────                │   (circle, 360 px)    │ │
 │   Short introduction, two lines.           │                       │ │
 │                                            └───────────────────────┘ │
 │   [ View portfolio → ]   [ Contact me ]                              │
@@ -618,7 +618,7 @@ not the only route.
 │  three to four lines.         │
 │                               │
 │  ┌─────────────────────────┐  │
-│  │   monogram (SVG sigil)  │  │  order: -1, above the text
+│  │   portrait photo        │  │  order: -1, above the text
 │  └─────────────────────────┘  │
 │                               │
 │  [ View portfolio → ]         │  full-width buttons
@@ -943,7 +943,9 @@ muted 7.0:1, dim 5.77:1, accent 8.8:1 — all above WCAG AA 4.5:1).
 
 Everything else — HTML templates, CSS, JavaScript, SVG monograms, diagrams
 and texts — was produced for this project and is MIT-licensed (see
-`LICENSE`).
+`LICENSE`). The studio photograph on the home page was supplied by the author
+and is published with his permission; it is not covered by the MIT licence and
+must not be reused.
 
 ## 8. Accessibility design
 
@@ -1309,9 +1311,10 @@ flash is visible. Re-checked on the live site on 30 November: with
 | Final commit ID | `252448ff2bcd0ed336b34c512ed6c7b5645cc3f8` (`252448f`) |
 | Release tag | `v1.0` (points at the release commit above) |
 | Launch date | 2026-11-29; redeployed 2026-11-30 with the gateway fix |
-| Commits after the release | documentation, the compliance matrix and the evidence screenshots only; `public/` is unchanged |
+| Commits after the release | documentation, the compliance matrix and the evidence screenshots only; `public/` is unchanged — until 2026-12-03, when the author asked for his photograph on the home hero (E21) |
+| Post-release change, not yet uploaded | `kz/index.html`, `ru/index.html`, `en/index.html`, `assets/css/style.css`, new `assets/img/portrait.jpg`, `avatar.svg` removed. The local build passes the same checks; the files still have to be copied to `htdocs` before the live site shows the portrait |
 | Hosting limitations observed | no SSH; the file manager is the only upload path; InfinityFree answers non-browser clients with a JavaScript challenge (`aes.js`), so automated HTTP checks must use a real browser; HTTP is not redirected to HTTPS by default |
-| Screenshots | `docs/evidence/` — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in `docs/evidence/README.md` |
+| Screenshots | `docs/evidence/` — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in `docs/evidence/README.md`. They show the 30 November deployment, i.e. the monogram, not the portrait added on 3 December |
 
 ## 6. Reflection
 
@@ -1395,7 +1398,7 @@ Optional rule for `public/.htaccess` (add, upload, then test both `http://` and
 
 The full prompts, the summaries of what the assistant produced, the problems
 found in its output and the verification of every fix are kept in
-`docs/ai/AI_LOG.md` (20 exchanges, E01–E20). The complete request/response
+`docs/ai/AI_LOG.md` (21 exchanges, E01–E21). The complete request/response
 pairs for at least six exchanges are exported separately as
 `03_AI_Evidence.pdf`; this part lists the exchanges and the review decisions.
 
@@ -1423,11 +1426,12 @@ pairs for at least six exchanges are exported separately as
 | E18 | 2026-11-30 | Review / compliance | Requirement-by-requirement audit before submission |
 | E19 | 2026-11-30 | Review / evidence integrity | Clarifying the phone test and the checkpoints |
 | E20 | 2026-12-03 | Documentation / submission packaging | Assembling the single submission report |
+| E21 | 2026-12-03 | Content change requested by the author | Replacing the hero monogram with the author's photograph |
 
 ## E.2 Review decisions
 
-The table below is the Task 7 record: four accepted suggestions, three
-corrected and three rejected, each with the evidence that supports the
+The table below is the Task 7 record: five accepted suggestions, three
+corrected and five rejected, each with the evidence that supports the
 decision.
 
 | # | Suggestion | Decision | Reason / evidence |
@@ -1443,6 +1447,8 @@ decision.
 | 9 | Generate `01_Report.pdf` from the Markdown sources with one script instead of assembling it by hand | **Accepted** | One command produces the report, so it cannot diverge from `docs/`; verified by rebuilding it after every documentation change (E20) |
 | 10 | Draw the sitemap as a `graph LR` with language subgraphs | **Rejected** | The renderer produced a 3 000–6 800 px vertical strip that is unreadable on A4; a three-column `graph TD` chain fits one page (E20) |
 | 11 | Print the diagrams at their intrinsic pixel size | **Corrected** | They came out about 60 mm wide and the labels were illegible; diagram images now span the text column (E20) |
+| 12 | Replace the `НН` hero monogram with the author's photograph | **Accepted** | The author asked for it and supplied the file; a real face supports the "professional identity" goal of the site (E21) |
+| 13 | Warm duotone filter on the portrait to match the dark theme | **Rejected** | It would stop looking like the person; natural colours with a circle frame were enough (E21) |
 
 ---
 

@@ -51,8 +51,8 @@ not the only route.
 │                                                                      │
 │   01 · Personal site                       ┌───────────────────────┐ │
 │   Nurtugan Nursetov                        │                       │ │
-│   Information Systems student · KBTU       │      monogram         │ │
-│   ─────────────────────────                │      (SVG sigil)      │ │
+│   Information Systems student · KBTU       │   portrait photo      │ │
+│   ─────────────────────────                │   (circle, 360 px)    │ │
 │   Short introduction, two lines.           │                       │ │
 │                                            └───────────────────────┘ │
 │   [ View portfolio → ]   [ Contact me ]                              │
@@ -87,7 +87,7 @@ not the only route.
 │  three to four lines.         │
 │                               │
 │  ┌─────────────────────────┐  │
-│  │   monogram (SVG sigil)  │  │  order: -1, above the text
+│  │   portrait photo        │  │  order: -1, above the text
 │  └─────────────────────────┘  │
 │                               │
 │  [ View portfolio → ]         │  full-width buttons
@@ -404,7 +404,9 @@ muted 7.0:1, dim 5.77:1, accent 8.8:1 — all above WCAG AA 4.5:1).
 
 Everything else — HTML templates, CSS, JavaScript, SVG monograms, diagrams
 and texts — was produced for this project and is MIT-licensed (see
-`LICENSE`).
+`LICENSE`). The studio photograph on the home page was supplied by the author
+and is published with his permission; it is not covered by the MIT licence and
+must not be reused.
 
 ## 8. Accessibility design
 

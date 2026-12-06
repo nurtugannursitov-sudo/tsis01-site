@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_FILE = ROOT / "content" / "content.json"
+PORTRAIT_FILE = ROOT / "content" / "portrait.jpg"
 OUT = ROOT / "public"
 ASSETS = OUT / "assets"
 
@@ -217,22 +218,10 @@ def page_home(lang: dict) -> str:
           <a class="btn btn-ghost" href="contact.html">{esc(data["cta_secondary"])}</a>
         </div>
       </div>
-      <div class="hero-sigil" aria-hidden="true">
-        <svg viewBox="0 0 320 320" role="presentation" focusable="false">
-          <defs>
-            <radialGradient id="ember" cx="50%" cy="45%" r="55%">
-              <stop offset="0%" stop-color="#f0b878" stop-opacity=".55"/>
-              <stop offset="60%" stop-color="#c2703f" stop-opacity=".12"/>
-              <stop offset="100%" stop-color="#c2703f" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="160" cy="160" r="150" fill="url(#ember)"/>
-          <circle cx="160" cy="160" r="112" fill="none" stroke="#3a3143" stroke-width="1"/>
-          <circle cx="160" cy="160" r="88" fill="none" stroke="#2b2433" stroke-width="1" stroke-dasharray="2 7"/>
-          <circle cx="160" cy="160" r="58" fill="#141119" stroke="#4a3f56" stroke-width="1"/>
-          <text x="160" y="176" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif"
-                font-size="52" fill="#e9c9a0" letter-spacing="2">{esc(lang["initials"])}</text>
-        </svg>
+      <div class="hero-sigil hero-sigil--photo">
+        <img class="hero-photo" src="../assets/img/portrait.jpg"
+             alt="{esc(data.get("portrait_alt", lang["meta_name"]))}"
+             width="800" height="800" decoding="async">
       </div>
     </section>
 
@@ -565,6 +554,13 @@ def build() -> int:
 
     if not OUT.exists():
         OUT.mkdir(parents=True)
+
+    if PORTRAIT_FILE.exists():
+        portrait_out = ASSETS / "img" / "portrait.jpg"
+        portrait_out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(PORTRAIT_FILE, portrait_out)
+    else:
+        todo.append("content/portrait.jpg (hero portrait)")
 
     for lang in langs:
         lang_dir = OUT / lang["prefix"]

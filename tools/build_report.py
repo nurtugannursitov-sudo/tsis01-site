@@ -112,7 +112,7 @@ AI_SECTION = """# Part 7 — AI workflow and agentic review (T7)
 
 The full prompts, the summaries of what the assistant produced, the problems
 found in its output and the verification of every fix are kept in
-`docs/ai/AI_LOG.md` (20 exchanges, E01–E20). The complete request/response
+`docs/ai/AI_LOG.md` (21 exchanges, E01–E21). The complete request/response
 pairs for at least six exchanges are exported separately as
 `03_AI_Evidence.pdf`; this part lists the exchanges and the review decisions.
 
@@ -122,8 +122,8 @@ pairs for at least six exchanges are exported separately as
 
 ## E.2 Review decisions
 
-The table below is the Task 7 record: four accepted suggestions, three
-corrected and three rejected, each with the evidence that supports the
+The table below is the Task 7 record: five accepted suggestions, three
+corrected and five rejected, each with the evidence that supports the
 decision.
 
 {review_table}

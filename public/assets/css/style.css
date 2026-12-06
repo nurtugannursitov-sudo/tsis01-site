@@ -472,6 +472,26 @@ ol {
   filter: drop-shadow(0 0 60px rgba(224, 168, 106, 0.14));
 }
 
+.hero-sigil--photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  filter: none;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid rgba(233, 201, 160, 0.38);
+  box-shadow:
+    0 0 0 10px rgba(255, 255, 255, 0.03),
+    0 0 90px 6px rgba(224, 168, 106, 0.16),
+    0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy > * {
     animation: rise 0.7s var(--ease) both;
@@ -1099,7 +1119,7 @@ ol {
   }
 
   .hero-sigil {
-    width: min(54%, 200px);
+    width: min(64%, 240px);
   }
 
   .cards,

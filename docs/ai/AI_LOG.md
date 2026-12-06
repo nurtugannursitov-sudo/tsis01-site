@@ -472,6 +472,40 @@ Rules for this log:
 
 ---
 
+## E21 — Replacing the hero monogram with the author's photograph
+
+- **Date:** 2026-12-03
+- **Stage:** Content change requested by the author
+- **User prompt (verbatim):** "добавь это мое фото в сайт" and then, with a
+  screenshot of the live Russian home page: "вот тут вместо нн поставь мое
+  фото".
+- **What the assistant produced:** the author's file was cropped to a square
+  and re-encoded to 800 × 800 (`content/portrait.jpg`, 138 KB), `build.py` now
+  copies it to `public/assets/img/portrait.jpg`, and the home hero shows it in
+  a 360 px circle with the ember ring instead of the `НН` monogram. The
+  `alt` text was added in all three languages (`portrait_alt` in
+  `content.json`). The unused `avatar.svg` was deleted.
+- **Problems found and corrected:**
+  1. the first crop kept too much shoulder and background — the square was
+     shifted and tightened (0.86 of the width, 6 % from the left);
+  2. the mobile circle was 168 px at 360 px width, too small — raised to
+     `min(64%, 240px)` (207 px at 360 px);
+  3. a decorative `::before` glow extended outside the circle and created a
+     horizontal scrollbar on phones — replaced with a `box-shadow`, which does
+     not affect layout. Verified: `scrollWidth == innerWidth` at 360, 768 and
+     1280 px.
+- **Privacy:** the photo is the author's own studio portrait, published at his
+  request; re-encoding drops EXIF (device, date, GPS). No address, document or
+  third party is visible. `docs/02` §4/§6/§7 were updated.
+- **Rejected option:** converting the photo to a warm duotone so it matches the
+  dark theme. It would stop looking like the person; the natural colours were
+  kept and the circle frame does the integration.
+- **Verification:** `build.py` and `check_links.py` pass; the page was rendered
+  at 1280, 768 and 360 px and inspected; the image is served from the site
+  itself (no external host).
+
+---
+
 ## Review decisions (Task 7)
 
 | # | Suggestion | Decision | Reason / evidence |
@@ -487,6 +521,8 @@ Rules for this log:
 | 9 | Generate `01_Report.pdf` from the Markdown sources with one script instead of assembling it by hand | **Accepted** | One command produces the report, so it cannot diverge from `docs/`; verified by rebuilding it after every documentation change (E20) |
 | 10 | Draw the sitemap as a `graph LR` with language subgraphs | **Rejected** | The renderer produced a 3 000–6 800 px vertical strip that is unreadable on A4; a three-column `graph TD` chain fits one page (E20) |
 | 11 | Print the diagrams at their intrinsic pixel size | **Corrected** | They came out about 60 mm wide and the labels were illegible; diagram images now span the text column (E20) |
+| 12 | Replace the `НН` hero monogram with the author's photograph | **Accepted** | The author asked for it and supplied the file; a real face supports the "professional identity" goal of the site (E21) |
+| 13 | Warm duotone filter on the portrait to match the dark theme | **Rejected** | It would stop looking like the person; natural colours with a circle frame were enough (E21) |
 
 ---
 

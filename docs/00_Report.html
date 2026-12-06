@@ -1353,7 +1353,7 @@ same meaning and structure.</p>
 <td><code>assets/img/avatar.svg</code></td>
 <td>Created for this project</td>
 <td>MIT</td>
-<td>No</td>
+<td>No — removed when the hero moved to A-08</td>
 </tr>
 <tr>
 <td>A-05</td>
@@ -1381,11 +1381,11 @@ same meaning and structure.</p>
 </tr>
 <tr>
 <td>A-08</td>
-<td>Photographs of the author</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-<td><strong>Not used</strong></td>
+<td>Portrait photograph of the author</td>
+<td><code>content/portrait.jpg</code> → <code>assets/img/portrait.jpg</code></td>
+<td>The author (own studio photo)</td>
+<td>Published with the author's permission, not MIT</td>
+<td>No — self-hosted, 138 KB JPEG</td>
 </tr>
 </tbody>
 </table>
@@ -1508,9 +1508,9 @@ silently add a tracker or a hot-linked image.</p>
 </tr>
 <tr>
 <td>Photographs of the author</td>
-<td>Omitted</td>
-<td>Not used at all</td>
-<td>Not needed for the assignment; a monogram is used instead</td>
+<td>Public (author's decision)</td>
+<td>One headshot on the home hero, supplied by the author</td>
+<td>He asked for it to be added; a formal studio portrait reveals nothing beyond his face, and the file is re-encoded so its EXIF data (device, date, GPS) is dropped</td>
 </tr>
 <tr>
 <td>Family members, friends, teachers</td>
@@ -1566,7 +1566,7 @@ after the mitigation was implemented and verified.</p>
 <td>EXIF GPS in a photo, author name in a PDF</td>
 <td>Low</td>
 <td>High</td>
-<td>No photos or documents are published at all</td>
+<td>The one published photo was re-encoded from the original, which drops EXIF (device, date, GPS); no documents are published</td>
 <td>Low</td>
 </tr>
 <tr>
@@ -1798,8 +1798,8 @@ not the only route.</p>
 │                                                                      │
 │   01 · Personal site                       ┌───────────────────────┐ │
 │   Nurtugan Nursetov                        │                       │ │
-│   Information Systems student · KBTU       │      monogram         │ │
-│   ─────────────────────────                │      (SVG sigil)      │ │
+│   Information Systems student · KBTU       │   portrait photo      │ │
+│   ─────────────────────────                │   (circle, 360 px)    │ │
 │   Short introduction, two lines.           │                       │ │
 │                                            └───────────────────────┘ │
 │   [ View portfolio → ]   [ Contact me ]                              │
@@ -1831,7 +1831,7 @@ not the only route.</p>
 │  three to four lines.         │
 │                               │
 │  ┌─────────────────────────┐  │
-│  │   monogram (SVG sigil)  │  │  order: -1, above the text
+│  │   portrait photo        │  │  order: -1, above the text
 │  └─────────────────────────┘  │
 │                               │
 │  [ View portfolio → ]         │  full-width buttons
@@ -2247,7 +2247,9 @@ muted 7.0:1, dim 5.77:1, accent 8.8:1 — all above WCAG AA 4.5:1).</p>
 </table>
 <p>Everything else — HTML templates, CSS, JavaScript, SVG monograms, diagrams
 and texts — was produced for this project and is MIT-licensed (see
-<code>LICENSE</code>).</p>
+<code>LICENSE</code>). The studio photograph on the home page was supplied by the author
+and is published with his permission; it is not covered by the MIT licence and
+must not be reused.</p>
 <h2>8. Accessibility design</h2>
 <ul>
 <li>Landmarks: <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>; one <code>h1</code> per page and a
@@ -3520,7 +3522,11 @@ flash is visible. Re-checked on the live site on 30 November: with
 </tr>
 <tr>
 <td>Commits after the release</td>
-<td>documentation, the compliance matrix and the evidence screenshots only; <code>public/</code> is unchanged</td>
+<td>documentation, the compliance matrix and the evidence screenshots only; <code>public/</code> is unchanged — until 2026-12-03, when the author asked for his photograph on the home hero (E21)</td>
+</tr>
+<tr>
+<td>Post-release change, not yet uploaded</td>
+<td><code>kz/index.html</code>, <code>ru/index.html</code>, <code>en/index.html</code>, <code>assets/css/style.css</code>, new <code>assets/img/portrait.jpg</code>, <code>avatar.svg</code> removed. The local build passes the same checks; the files still have to be copied to <code>htdocs</code> before the live site shows the portrait</td>
 </tr>
 <tr>
 <td>Hosting limitations observed</td>
@@ -3528,7 +3534,7 @@ flash is visible. Re-checked on the live site on 30 November: with
 </tr>
 <tr>
 <td>Screenshots</td>
-<td><code>docs/evidence/</code> — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in <code>docs/evidence/README.md</code></td>
+<td><code>docs/evidence/</code> — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in <code>docs/evidence/README.md</code>. They show the 30 November deployment, i.e. the monogram, not the portrait added on 3 December</td>
 </tr>
 </tbody>
 </table>
@@ -3633,7 +3639,7 @@ pending and is recorded as pending, not as done.</p>
 <strong>Period:</strong> 26 November — 3 December 2026</p>
 <p>The full prompts, the summaries of what the assistant produced, the problems
 found in its output and the verification of every fix are kept in
-<code>docs/ai/AI_LOG.md</code> (20 exchanges, E01–E20). The complete request/response
+<code>docs/ai/AI_LOG.md</code> (21 exchanges, E01–E21). The complete request/response
 pairs for at least six exchanges are exported separately as
 <code>03_AI_Evidence.pdf</code>; this part lists the exchanges and the review decisions.</p>
 <h2>E.1 Exchange index</h2>
@@ -3767,11 +3773,17 @@ pairs for at least six exchanges are exported separately as
 <td>Documentation / submission packaging</td>
 <td>Assembling the single submission report</td>
 </tr>
+<tr>
+<td>E21</td>
+<td>2026-12-03</td>
+<td>Content change requested by the author</td>
+<td>Replacing the hero monogram with the author's photograph</td>
+</tr>
 </tbody>
 </table>
 <h2>E.2 Review decisions</h2>
-<p>The table below is the Task 7 record: four accepted suggestions, three
-corrected and three rejected, each with the evidence that supports the
+<p>The table below is the Task 7 record: five accepted suggestions, three
+corrected and five rejected, each with the evidence that supports the
 decision.</p>
 <table>
 <thead>
@@ -3848,6 +3860,18 @@ decision.</p>
 <td>Print the diagrams at their intrinsic pixel size</td>
 <td><strong>Corrected</strong></td>
 <td>They came out about 60 mm wide and the labels were illegible; diagram images now span the text column (E20)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Replace the <code>НН</code> hero monogram with the author's photograph</td>
+<td><strong>Accepted</strong></td>
+<td>The author asked for it and supplied the file; a real face supports the "professional identity" goal of the site (E21)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Warm duotone filter on the portrait to match the dark theme</td>
+<td><strong>Rejected</strong></td>
+<td>It would stop looking like the person; natural colours with a circle frame were enough (E21)</td>
 </tr>
 </tbody>
 </table>

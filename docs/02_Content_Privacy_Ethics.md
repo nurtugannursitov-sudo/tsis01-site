@@ -61,11 +61,11 @@ same meaning and structure.
 | A-01 | Inter 400/500/600, latin + cyrillic + cyrillic-ext | `assets/fonts/inter-*.woff2` | Rasmus Andersson / Google Fonts | SIL Open Font License 1.1 | No — self-hosted |
 | A-02 | Cormorant Garamond 600, latin + cyrillic + cyrillic-ext | `assets/fonts/cormorant-600-*.woff2` | Christian Thalmann / Google Fonts | SIL Open Font License 1.1 | No — self-hosted |
 | A-03 | Favicon (monogram) | `assets/img/favicon.svg` | Created for this project | MIT (same as repository) | No |
-| A-04 | Avatar / hero sigil (monogram) | `assets/img/avatar.svg` | Created for this project | MIT | No |
+| A-04 | Avatar / hero sigil (monogram) | `assets/img/avatar.svg` | Created for this project | MIT | No — removed when the hero moved to A-08 |
 | A-05 | Interface icons (arrows, menu bars) | Inline SVG / text glyphs in HTML | Created for this project | MIT | No |
 | A-06 | Stylesheet | `assets/css/style.css`, `assets/css/fonts.css` | Created for this project | MIT | No |
 | A-07 | Script | `assets/js/main.js` | Created for this project | MIT | No |
-| A-08 | Photographs of the author | — | — | — | **Not used** |
+| A-08 | Portrait photograph of the author | `content/portrait.jpg` → `assets/img/portrait.jpg` | The author (own studio photo) | Published with the author's permission, not MIT | No — self-hosted, 138 KB JPEG |
 
 No stock photos, no icon packs, no third-party CSS or JS libraries are used.
 
@@ -96,7 +96,7 @@ silently add a tracker or a hot-linked image.
 | Home address | Omitted | Never requested, never stored | Direct physical-safety risk |
 | Grades, GPA, transcripts | Omitted | Not collected | Forbidden by the assignment; also meaningless without context |
 | Passport / ID document, birth date | Omitted | Not collected | Identity-theft risk |
-| Photographs of the author | Omitted | Not used at all | Not needed for the assignment; a monogram is used instead |
+| Photographs of the author | Public (author's decision) | One headshot on the home hero, supplied by the author | He asked for it to be added; a formal studio portrait reveals nothing beyond his face, and the file is re-encoded so its EXIF data (device, date, GPS) is dropped |
 | Family members, friends, teachers | Omitted | Not mentioned by name | Third parties have not consented |
 | Health, religion, ethnicity, politics | Omitted | Not collected | Sensitive data with no purpose on a study site |
 | Cookies, analytics, IP logs | Not collected | No cookies, no analytics, no third-party scripts | Privacy statement on the Contact page says so explicitly |
@@ -113,7 +113,7 @@ after the mitigation was implemented and verified.
 | ID | Risk | Example | Likelihood | Impact | Mitigation | Residual |
 |---|---|---|---|---|---|---|
 | P-01 | Oversharing | Publishing the phone number or home address | Medium | High | Classification in §6; phone pattern check in `check_links.py`; author review | Low |
-| P-02 | Accidental leak through metadata | EXIF GPS in a photo, author name in a PDF | Low | High | No photos or documents are published at all | Low |
+| P-02 | Accidental leak through metadata | EXIF GPS in a photo, author name in a PDF | Low | High | The one published photo was re-encoded from the original, which drops EXIF (device, date, GPS); no documents are published | Low |
 | P-03 | Third-party data without consent | Naming classmates, teachers or family | Low | High | No third party is named anywhere | Low |
 | P-04 | Silent tracking | Google Fonts, analytics, embedded video | Medium | Medium | Fonts self-hosted; no `<iframe>`, no external script; link checker rejects unknown hosts | Low |
 | P-05 | Copyright | Using a stock photo or an icon pack without a licence | Low | Medium | Only self-created SVG and OFL-licensed fonts; licences listed in §4 | Low |
