@@ -13,3 +13,6 @@ public/_*.html
 # Editor and OS files
 .vscode/
 .idea/
+
+# Submission archive built by hand from this tree
+02_Source.zip
