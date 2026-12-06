@@ -9,10 +9,11 @@ PUBLIC URL
 FINAL COMMIT ID
   0d55bec37dfe37a5f871da3c0699f90af5df120c  (short: 0d55bec)
   Release tag: v1.0 — the same commit, deployed on 29–30 November.
-  The site files were updated once after the release: c78a7ee (T4, the
-  author's portrait in the home hero), uploaded on 2026-12-06. Everything
-  committed afterwards is documentation, evidence and the report; the
-  website files themselves did not change again.
+  Site files changed twice after the release: c78a7ee (T4, the author's
+  portrait in the home hero), uploaded on 2026-12-06, and 9442283 (the
+  repository link in the structured data of the three home pages), pending
+  upload. Everything else committed afterwards is documentation, evidence
+  and the report.
   Repository: https://github.com/nurtugannursitov-sudo/tsis01-site
 
 LAUNCH DATE
