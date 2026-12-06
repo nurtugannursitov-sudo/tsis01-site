@@ -503,6 +503,10 @@ Rules for this log:
 - **Verification:** `build.py` and `check_links.py` pass; the page was rendered
   at 1280, 768 and 360 px and inspected; the image is served from the site
   itself (no external host).
+- **Deployment:** the author uploaded the changed files to `htdocs` on
+  2026-12-06; the live `/ru/index.html` was fetched again and serves
+  `<img class="hero-photo" src="../assets/img/portrait.jpg">`. The evidence
+  screenshots in `docs/evidence/` were re-captured from the updated site.
 
 ---
 

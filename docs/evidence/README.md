@@ -1,13 +1,16 @@
 # Launch evidence — screenshots
 
-Captured on **30 November 2026** from the deployed site
+Captured on **6 December 2026** from the deployed site
 <https://25b031441.freedev.app/> with headless Chrome 158
-(`--headless=new`, `--virtual-time-budget=8000`, `--hide-scrollbars`).
+(`--headless=new`, `--virtual-time-budget=12000`, `--hide-scrollbars`,
+`--force-prefers-reduced-motion`).
 No image was edited; only the browser window size differs between shots.
+The set replaces the 30 November captures, which showed the monogram before the
+author's photograph was added to the home hero.
 
 | File | Page | Viewport | What it proves |
 |---|---|---|---|
-| `01-home-en.png` | `/en/index.html` | 1280 × 1000 | Desktop layout, header navigation, language switcher with `ENG` marked, hero and cards |
+| `01-home-en.png` | `/en/index.html` | 1280 × 1000 | Desktop layout, header navigation, language switcher with `ENG` marked, the author's portrait in the hero and the cards |
 | `02-education-kz.png` | `/kz/education.html` | 1280 × 1000 | Kazakh tree with correct glyphs (ә, ғ, қ, ң, ө, ү, һ, і), timeline of school → KBTU |
 | `03-portfolio-ru.png` | `/ru/portfolio.html` | 1280 × 1000 | Russian tree, project cards with technology tags, skills |
 | `04-contact-en.png` | `/en/contact.html` | 1280 × 1000 | Contact channels and the privacy statement |

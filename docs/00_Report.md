@@ -1308,13 +1308,12 @@ flash is visible. Re-checked on the live site on 30 November: with
 | Field | Value |
 |---|---|
 | Public URL | <https://25b031441.freedev.app/> |
-| Final commit ID | `252448ff2bcd0ed336b34c512ed6c7b5645cc3f8` (`252448f`) |
-| Release tag | `v1.0` (points at the release commit above) |
+| Release commit | `252448ff2bcd0ed336b34c512ed6c7b5645cc3f8` (`252448f`), tagged `v1.0` |
 | Launch date | 2026-11-29; redeployed 2026-11-30 with the gateway fix |
-| Commits after the release | documentation, the compliance matrix and the evidence screenshots only; `public/` is unchanged — until December 2026, when the author asked for his photograph on the home hero (E21) |
-| Post-release change, not yet uploaded | `kz/index.html`, `ru/index.html`, `en/index.html`, `assets/css/style.css`, new `assets/img/portrait.jpg`, `avatar.svg` removed. The local build passes the same checks; the files still have to be copied to `htdocs` before the live site shows the portrait |
+| Latest deployment | 2026-12-06 — `public/` from `e1ffb2f` (hero portrait) uploaded to `htdocs`: `kz/index.html`, `ru/index.html`, `en/index.html`, `assets/css/style.css`, new `assets/img/portrait.jpg`, `avatar.svg` removed. Checked live: `/ru/index.html` serves `<img class="hero-photo" src="../assets/img/portrait.jpg">` and the photograph renders |
+| Commits after the release | documentation, the compliance matrix, the report and the evidence screenshots; `public/` changed once, for the portrait (E21) |
 | Hosting limitations observed | no SSH; the file manager is the only upload path; InfinityFree answers non-browser clients with a JavaScript challenge (`aes.js`), so automated HTTP checks must use a real browser; HTTP is not redirected to HTTPS by default |
-| Screenshots | `docs/evidence/` — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in `docs/evidence/README.md`. They show the 30 November deployment, i.e. the monogram, not the portrait added on 3 December |
+| Screenshots | `docs/evidence/` — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in `docs/evidence/README.md`. Re-captured on 2026-12-06 from the updated deployment, so they show the portrait rather than the monogram of the 30 November build |
 
 ## 6. Reflection
 
