@@ -74,9 +74,10 @@ flash is visible. Re-checked on the live site on 30 November: with
 | Field | Value |
 |---|---|
 | Public URL | <https://25b031441.freedev.app/> |
-| Release commit | `252448ff2bcd0ed336b34c512ed6c7b5645cc3f8` (`252448f`), tagged `v1.0` |
+| Release commit | `0d55bec37dfe37a5f871da3c0699f90af5df120c` (`0d55bec`), tagged `v1.0` |
 | Launch date | 2026-11-29; redeployed 2026-11-30 with the gateway fix |
-| Latest deployment | 2026-12-06 — `public/` from `e1ffb2f` (hero portrait) uploaded to `htdocs`: `kz/index.html`, `ru/index.html`, `en/index.html`, `assets/css/style.css`, new `assets/img/portrait.jpg`, `avatar.svg` removed. Checked live: `/ru/index.html` serves `<img class="hero-photo" src="../assets/img/portrait.jpg">` and the photograph renders |
+| Latest deployment | 2026-12-06 - `public/` from `c78a7ee` (hero portrait) uploaded to `htdocs`: `kz/index.html`, `ru/index.html`, `en/index.html`, `assets/css/style.css`, new `assets/img/portrait.jpg`, `avatar.svg` removed. Checked live: `/ru/index.html` serves `<img class="hero-photo" src="../assets/img/portrait.jpg">` and the photograph renders |
+| Repository | <https://github.com/nurtugannursitov-sudo/tsis01-site> — full history, tag `v1.0`. The hashes changed when the history was first exported from the local repository to GitHub, so the short ids written down before 6 December (`252448f`, `e1ffb2f`, …) map to the current ones (`0d55bec`, `c78a7ee`, …); the mapping table is in `docs/ai/AI_LOG.md` E23 |
 | Commits after the release | documentation, the compliance matrix, the report and the evidence screenshots; `public/` changed once, for the portrait (E21) |
 | Hosting limitations observed | no SSH; the file manager is the only upload path; InfinityFree answers non-browser clients with a JavaScript challenge (`aes.js`), so automated HTTP checks must use a real browser; HTTP is not redirected to HTTPS by default |
 | Screenshots | `docs/evidence/` — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in `docs/evidence/README.md`. Re-captured on 2026-12-06 from the updated deployment, so they show the portrait rather than the monogram of the 30 November build |

@@ -3,7 +3,7 @@
 **Project:** Personal website (AI-driven Software Engineering, Fall 2026)
 **Author:** Nurtugan Nursetov, 25B031441, KBTU, Information Systems
 **Audited:** 30 November 2026 against `docs/assignment_raw_text.txt`
-**Public URL:** <https://25b031441.freedev.app/> (release `v1.0`, commit `252448f`)
+**Public URL:** <https://25b031441.freedev.app/> (release `v1.0`, commit `0d55bec`)
 
 Statuses: **MET** — requirement satisfied and verifiable in the repository;
 **PARTIAL** — the main part is done, a named sub-item is not; **OPEN** — not
@@ -132,7 +132,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | InfinityFree account and free subdomain created | MET | `docs/06_Launch.md` §5 |
 | Release uploaded through the File Manager and HTTPS used | MET | §1–§3 (upload, certificate, root cause of the nested-folder issue) |
 | Public URL tested: every language, navigation path, asset, form, mobile layout | MET | §4, 11 checks; TC-19; no forms to test (documented) |
-| Release tagged or archived | MET | Tag `v1.0` (commit `252448f`); release archive prepared from `public/` |
+| Release tagged or archived | MET | Tag `v1.0` (commit `0d55bec`); release archive prepared from `public/` |
 | Public URL, final commit identifier, launch date, screenshots, hosting limitations recorded | MET | URL, commit and date in `docs/06_Launch.md` §5 and `04_Demo.txt`; seven screenshots in `docs/evidence/`; limitations in §7 |
 | 400–600 word reflection: what changed, what was verified, limitations, next improvement | MET | `docs/06_Launch.md` §6 (544 words) |
 
@@ -158,9 +158,9 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | Item | Status | Note |
 |---|---|---|
 | `01_Report.pdf` | MET | Assembled by `py -3 tools/build_report.py --pdf`, 50 pages, committed at the repository root |
-| `02_Source` or repository link | MET | <https://github.com/nurtugannursitov-sudo/NNA1> — source, README, `AGENTS.md`, diagram source (Mermaid in Markdown), `LICENSE` |
+| `02_Source` or repository link | MET | <https://github.com/nurtugannursitov-sudo/tsis01-site> — source, README, `AGENTS.md`, diagram source (Mermaid in Markdown), `LICENSE`, full history with tag `v1.0` |
 | `03_AI_Evidence.pdf` | MET | Ten full request/response pairs exported from the session database by `py -3 tools/build_ai_evidence.py` (12 pages, `docs/ai/03_AI_Evidence.md`); phone number redacted |
-| `04_Demo.txt` | MET | Public URL, commit `252448f`, launch date, no credentials needed, known limitations |
+| `04_Demo.txt` | MET | Public URL, commit `0d55bec`, launch date, no credentials needed, known limitations |
 | No passwords for personal/hosting/e-mail accounts or private repositories | MET | Nothing of that kind is in the repository or in `04_Demo.txt` |
 
 ---

@@ -53,8 +53,8 @@ COVER = """# Personal website — TSIS #01
 | Student ID | 25B031441 |
 | Programme | Information Systems, KBTU |
 | Public URL | <https://25b031441.freedev.app/> |
-| Repository | <https://github.com/nurtugannursitov-sudo/NNA1> |
-| Release | tag `v1.0`, commit `252448f` |
+| Repository | <https://github.com/nurtugannursitov-sudo/tsis01-site> |
+| Release | tag `v1.0`, commit `0d55bec` |
 | Launch date | 29 November 2026 (redeployed 30 November with the gateway fix) |
 | Stack | plain HTML5, CSS3, vanilla JavaScript; Python 3 only for the build |
 | Languages | Kazakh (`lang="kk"`), Russian (`lang="ru"`), English (`lang="en"`) |
@@ -112,7 +112,7 @@ AI_SECTION = """# Part 7 — AI workflow and agentic review (T7)
 
 The full prompts, the summaries of what the assistant produced, the problems
 found in its output and the verification of every fix are kept in
-`docs/ai/AI_LOG.md` (22 exchanges, E01–E22). The complete request/response
+`docs/ai/AI_LOG.md` (23 exchanges, E01–E23). The complete request/response
 pairs for ten exchanges are exported verbatim as
 `03_AI_Evidence.pdf` by `py -3 tools/build_ai_evidence.py`; this part lists the
 exchanges and the review decisions.

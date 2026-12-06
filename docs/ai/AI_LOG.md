@@ -563,6 +563,39 @@ Rules for this log:
 
 ---
 
+## E23 — Publishing the source to its own GitHub repository
+
+- **Date:** 2026-12-06
+- **Stage:** T4/T8 source delivery
+- **User prompt (verbatim):** the link `https://github.com/nurtugannursitov-sudo/tsis01-site`
+  in answer to "как сдаём исходники?" and the choice "Новый репозиторий под сайт"
+- **What the assistant produced:** checked that the repository named in the
+  report, `NNA1`, is a different coursework repository with no site code and
+  that the local Git had no remote, created the remote `origin`, rewrote the
+  author e-mail in all 22 commits to the GitHub noreply address (the push was
+  rejected with `GH007: Your push would publish a private email address`),
+  re-created the annotated `v1.0` tag with the same identity and pushed
+  `master` to `main` with the tag.
+- **Problems found and corrected:**
+  1. the report claimed `NNA1` as the site's repository — false, corrected in
+     the cover, `docs/06`, `docs/07`, `docs/08`, `04_Demo.txt` and the
+     JSON-LD `sameAs` in `content/content.json`;
+  2. rewriting the author e-mail changed every hash, so the ids quoted in the
+     earlier documents were remapped (table below);
+  3. the first tag push was rejected for the same privacy rule — the tag
+     object carries its own tagger identity, so it had to be re-created.
+- **Hash mapping after the rewrite:** `252448f` → `0d55bec` (release),
+  `e1ffb2f` → `c78a7ee` (portrait), `003d929` → `160d5f3`, `3c5a7d8` → `7eb87c9`,
+  `e234201` → `c32107c`, `b61f49c` → `9689538`.
+- **Verification:** `git ls-remote origin` lists `refs/heads/main` and
+  `refs/tags/v1.0`; `build.py`, `check_links.py` and both PDF builds pass after
+  the link changes.
+- **Rejected option:** pushing the site into `NNA1` (force-push over the other
+  course's history, or a loose subfolder). A separate repository keeps the
+  history and the tag meaningful.
+
+---
+
 ## Pending exchanges (to be added)
 
 - Manual test with a second person (assignment T6) — requires a human.

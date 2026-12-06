@@ -40,7 +40,7 @@ required by the assignment.
 
 ## 2. `02_Source` / repository link
 
-- Repository: `https://github.com/nurtugannursitov-sudo/NNA1`
+- Repository: `https://github.com/nurtugannursitov-sudo/tsis01-site`
 - Contents: `content/`, `tools/`, `public/`, `docs/`, `README.md`,
   `AGENTS.md`, `LICENSE`, `04_Demo.txt`.
 - The repository is public; no credentials are stored in it.
@@ -49,7 +49,7 @@ required by the assignment.
 
 ## 3. `03_AI_Evidence.pdf`
 
-- Source: `docs/ai/AI_LOG.md` — 22 exchanges (E01–E22), each with the exact
+- Source: `docs/ai/AI_LOG.md` — 23 exchanges (E01–E23), each with the exact
   user prompt, what the assistant produced, what was wrong, how it was
   verified.
 - The exported file `03_AI_Evidence.pdf` (12 pages) holds **ten** full
@@ -65,7 +65,7 @@ required by the assignment.
 
 - File: `04_Demo.txt` in the repository root.
 - Public URL, final commit ID and launch date are filled in: the release commit
-  is `252448f` and the `v1.0` tag points at it.
+  is `0d55bec` and the `v1.0` tag points at it.
 - No test credentials are needed: the site has no authentication.
 - After every redeployment, re-upload `index.html`, `assets/js/main.js` and
   `assets/css/style.css` — the gateway fix lives in those three files.

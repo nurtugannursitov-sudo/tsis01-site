@@ -9,8 +9,8 @@
 | Student ID | 25B031441 |
 | Programme | Information Systems, KBTU |
 | Public URL | <https://25b031441.freedev.app/> |
-| Repository | <https://github.com/nurtugannursitov-sudo/NNA1> |
-| Release | tag `v1.0`, commit `252448f` |
+| Repository | <https://github.com/nurtugannursitov-sudo/tsis01-site> |
+| Release | tag `v1.0`, commit `0d55bec` |
 | Launch date | 29 November 2026 (redeployed 30 November with the gateway fix) |
 | Stack | plain HTML5, CSS3, vanilla JavaScript; Python 3 only for the build |
 | Languages | Kazakh (`lang="kk"`), Russian (`lang="ru"`), English (`lang="en"`) |
@@ -1308,9 +1308,10 @@ flash is visible. Re-checked on the live site on 30 November: with
 | Field | Value |
 |---|---|
 | Public URL | <https://25b031441.freedev.app/> |
-| Release commit | `252448ff2bcd0ed336b34c512ed6c7b5645cc3f8` (`252448f`), tagged `v1.0` |
+| Release commit | `0d55bec37dfe37a5f871da3c0699f90af5df120c` (`0d55bec`), tagged `v1.0` |
 | Launch date | 2026-11-29; redeployed 2026-11-30 with the gateway fix |
-| Latest deployment | 2026-12-06 — `public/` from `e1ffb2f` (hero portrait) uploaded to `htdocs`: `kz/index.html`, `ru/index.html`, `en/index.html`, `assets/css/style.css`, new `assets/img/portrait.jpg`, `avatar.svg` removed. Checked live: `/ru/index.html` serves `<img class="hero-photo" src="../assets/img/portrait.jpg">` and the photograph renders |
+| Latest deployment | 2026-12-06 - `public/` from `c78a7ee` (hero portrait) uploaded to `htdocs`: `kz/index.html`, `ru/index.html`, `en/index.html`, `assets/css/style.css`, new `assets/img/portrait.jpg`, `avatar.svg` removed. Checked live: `/ru/index.html` serves `<img class="hero-photo" src="../assets/img/portrait.jpg">` and the photograph renders |
+| Repository | <https://github.com/nurtugannursitov-sudo/tsis01-site> — full history, tag `v1.0`. The hashes changed when the history was first exported from the local repository to GitHub, so the short ids written down before 6 December (`252448f`, `e1ffb2f`, …) map to the current ones (`0d55bec`, `c78a7ee`, …); the mapping table is in `docs/ai/AI_LOG.md` E23 |
 | Commits after the release | documentation, the compliance matrix, the report and the evidence screenshots; `public/` changed once, for the portrait (E21) |
 | Hosting limitations observed | no SSH; the file manager is the only upload path; InfinityFree answers non-browser clients with a JavaScript challenge (`aes.js`), so automated HTTP checks must use a real browser; HTTP is not redirected to HTTPS by default |
 | Screenshots | `docs/evidence/` — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in `docs/evidence/README.md`. Re-captured on 2026-12-06 from the updated deployment, so they show the portrait rather than the monogram of the 30 November build |
@@ -1400,7 +1401,7 @@ hosting-panel switch or uploading that one file:
 
 The full prompts, the summaries of what the assistant produced, the problems
 found in its output and the verification of every fix are kept in
-`docs/ai/AI_LOG.md` (22 exchanges, E01–E22). The complete request/response
+`docs/ai/AI_LOG.md` (23 exchanges, E01–E23). The complete request/response
 pairs for ten exchanges are exported verbatim as
 `03_AI_Evidence.pdf` by `py -3 tools/build_ai_evidence.py`; this part lists the
 exchanges and the review decisions.
@@ -1430,6 +1431,7 @@ exchanges and the review decisions.
 | E19 | 2026-11-30 | Review / evidence integrity | Clarifying the phone test and the checkpoints |
 | E20 | 2026-12-03 | Documentation / submission packaging | Assembling the single submission report |
 | E21 | 2026-12-06 | T7 evidence export, T8 launch verification | Replacing the hero monogram with the author's photograph |
+| E23 | 2026-12-06 | T4/T8 source delivery | Publishing the source to its own GitHub repository |
 
 ## E.2 Review decisions
 
@@ -1460,7 +1462,7 @@ decision.
 
 # Appendix A — Requirement-by-requirement compliance audit
 
-**Public URL:** <https://25b031441.freedev.app/> (release `v1.0`, commit `252448f`)
+**Public URL:** <https://25b031441.freedev.app/> (release `v1.0`, commit `0d55bec`)
 
 Statuses: **MET** — requirement satisfied and verifiable in the repository;
 **PARTIAL** — the main part is done, a named sub-item is not; **OPEN** — not
@@ -1589,7 +1591,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | InfinityFree account and free subdomain created | MET | `docs/06_Launch.md` §5 |
 | Release uploaded through the File Manager and HTTPS used | MET | §1–§3 (upload, certificate, root cause of the nested-folder issue) |
 | Public URL tested: every language, navigation path, asset, form, mobile layout | MET | §4, 11 checks; TC-19; no forms to test (documented) |
-| Release tagged or archived | MET | Tag `v1.0` (commit `252448f`); release archive prepared from `public/` |
+| Release tagged or archived | MET | Tag `v1.0` (commit `0d55bec`); release archive prepared from `public/` |
 | Public URL, final commit identifier, launch date, screenshots, hosting limitations recorded | MET | URL, commit and date in `docs/06_Launch.md` §5 and `04_Demo.txt`; seven screenshots in `docs/evidence/`; limitations in §7 |
 | 400–600 word reflection: what changed, what was verified, limitations, next improvement | MET | `docs/06_Launch.md` §6 (544 words) |
 
@@ -1615,9 +1617,9 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | Item | Status | Note |
 |---|---|---|
 | `01_Report.pdf` | MET | Assembled by `py -3 tools/build_report.py --pdf`, 50 pages, committed at the repository root |
-| `02_Source` or repository link | MET | <https://github.com/nurtugannursitov-sudo/NNA1> — source, README, `AGENTS.md`, diagram source (Mermaid in Markdown), `LICENSE` |
+| `02_Source` or repository link | MET | <https://github.com/nurtugannursitov-sudo/tsis01-site> — source, README, `AGENTS.md`, diagram source (Mermaid in Markdown), `LICENSE`, full history with tag `v1.0` |
 | `03_AI_Evidence.pdf` | MET | Ten full request/response pairs exported from the session database by `py -3 tools/build_ai_evidence.py` (12 pages, `docs/ai/03_AI_Evidence.md`); phone number redacted |
-| `04_Demo.txt` | MET | Public URL, commit `252448f`, launch date, no credentials needed, known limitations |
+| `04_Demo.txt` | MET | Public URL, commit `0d55bec`, launch date, no credentials needed, known limitations |
 | No passwords for personal/hosting/e-mail accounts or private repositories | MET | Nothing of that kind is in the repository or in `04_Demo.txt` |
 
 ---
@@ -1710,7 +1712,7 @@ required by the assignment.
 
 ## 2. `02_Source` / repository link
 
-- Repository: `https://github.com/nurtugannursitov-sudo/NNA1`
+- Repository: `https://github.com/nurtugannursitov-sudo/tsis01-site`
 - Contents: `content/`, `tools/`, `public/`, `docs/`, `README.md`,
   `AGENTS.md`, `LICENSE`, `04_Demo.txt`.
 - The repository is public; no credentials are stored in it.
@@ -1719,7 +1721,7 @@ required by the assignment.
 
 ## 3. `03_AI_Evidence.pdf`
 
-- Source: `docs/ai/AI_LOG.md` — 22 exchanges (E01–E22), each with the exact
+- Source: `docs/ai/AI_LOG.md` — 23 exchanges (E01–E23), each with the exact
   user prompt, what the assistant produced, what was wrong, how it was
   verified.
 - The exported file `03_AI_Evidence.pdf` (12 pages) holds **ten** full
@@ -1735,7 +1737,7 @@ required by the assignment.
 
 - File: `04_Demo.txt` in the repository root.
 - Public URL, final commit ID and launch date are filled in: the release commit
-  is `252448f` and the `v1.0` tag points at it.
+  is `0d55bec` and the `v1.0` tag points at it.
 - No test credentials are needed: the site has no authentication.
 - After every redeployment, re-upload `index.html`, `assets/js/main.js` and
   `assets/css/style.css` — the gateway fix lives in those three files.

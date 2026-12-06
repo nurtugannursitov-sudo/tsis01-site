@@ -7,12 +7,13 @@ PUBLIC URL
   The root "/" is a language gateway; "/?choose=1" always shows it.
 
 FINAL COMMIT ID
-  252448ff2bcd0ed336b34c512ed6c7b5645cc3f8  (short: 252448f)
+  0d55bec37dfe37a5f871da3c0699f90af5df120c  (short: 0d55bec)
   Release tag: v1.0 — the same commit, deployed on 29–30 November.
-  The site files were updated once after the release: e1ffb2f (T4, the
+  The site files were updated once after the release: c78a7ee (T4, the
   author's portrait in the home hero), uploaded on 2026-12-06. Everything
   committed afterwards is documentation, evidence and the report; the
   website files themselves did not change again.
+  Repository: https://github.com/nurtugannursitov-sudo/tsis01-site
 
 LAUNCH DATE
   2026-11-29 — first public deployment.
@@ -40,7 +41,8 @@ HOW TO VERIFY LOCALLY
 
 SUBMISSION FILES
   01_Report.pdf       — 50 pages, assembled from docs/ by tools/build_report.py
-  02_Source           — https://github.com/nurtugannursitov-sudo/NNA1
+  02_Source           - https://github.com/nurtugannursitov-sudo/tsis01-site
+                        (archive copy: 02_Source.zip)
   03_AI_Evidence.pdf  — 12 pages, 10 verbatim prompt/response pairs from the
                         OpenCode session, exported by tools/build_ai_evidence.py
   04_Demo.txt         — this file
