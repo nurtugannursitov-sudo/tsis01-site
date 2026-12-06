@@ -474,7 +474,7 @@ Rules for this log:
 
 ## E21 — Replacing the hero monogram with the author's photograph
 
-- **Date:** 2026-12-03
+- **Date:** 2026-12-06 (the photograph was sent on 4 December)
 - **Stage:** Content change requested by the author
 - **User prompt (verbatim):** "добавь это мое фото в сайт" and then, with a
   screenshot of the live Russian home page: "вот тут вместо нн поставь мое

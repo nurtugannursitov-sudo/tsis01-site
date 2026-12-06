@@ -1311,7 +1311,7 @@ flash is visible. Re-checked on the live site on 30 November: with
 | Final commit ID | `252448ff2bcd0ed336b34c512ed6c7b5645cc3f8` (`252448f`) |
 | Release tag | `v1.0` (points at the release commit above) |
 | Launch date | 2026-11-29; redeployed 2026-11-30 with the gateway fix |
-| Commits after the release | documentation, the compliance matrix and the evidence screenshots only; `public/` is unchanged — until 2026-12-03, when the author asked for his photograph on the home hero (E21) |
+| Commits after the release | documentation, the compliance matrix and the evidence screenshots only; `public/` is unchanged — until December 2026, when the author asked for his photograph on the home hero (E21) |
 | Post-release change, not yet uploaded | `kz/index.html`, `ru/index.html`, `en/index.html`, `assets/css/style.css`, new `assets/img/portrait.jpg`, `avatar.svg` removed. The local build passes the same checks; the files still have to be copied to `htdocs` before the live site shows the portrait |
 | Hosting limitations observed | no SSH; the file manager is the only upload path; InfinityFree answers non-browser clients with a JavaScript challenge (`aes.js`), so automated HTTP checks must use a real browser; HTTP is not redirected to HTTPS by default |
 | Screenshots | `docs/evidence/` — seven files: desktop pages (home, education, portfolio, contact), gateway, 404 and a 390 px phone-width render; capture method and URLs in `docs/evidence/README.md`. They show the 30 November deployment, i.e. the monogram, not the portrait added on 3 December |
@@ -1426,7 +1426,6 @@ pairs for at least six exchanges are exported separately as
 | E18 | 2026-11-30 | Review / compliance | Requirement-by-requirement audit before submission |
 | E19 | 2026-11-30 | Review / evidence integrity | Clarifying the phone test and the checkpoints |
 | E20 | 2026-12-03 | Documentation / submission packaging | Assembling the single submission report |
-| E21 | 2026-12-03 | Content change requested by the author | Replacing the hero monogram with the author's photograph |
 
 ## E.2 Review decisions
 
