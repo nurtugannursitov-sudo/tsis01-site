@@ -135,7 +135,7 @@ pending and is recorded as pending, not as done.
 
 | Item | Impact | Action |
 |---|---|---|
-| HTTP is not redirected to HTTPS | A visitor can use an insecure URL | Enable "force HTTPS" in the hosting panel, or add the rewrite rule below and re-test |
+| HTTP is not redirected to HTTPS | A visitor can use an insecure URL | Checked on 2026-12-06: the server still answers `http://` with the page plus the anti-bot challenge, no redirect. The rule below is now in `public/.htaccess`; either upload it or switch on "force HTTPS" in the hosting panel, then re-test |
 | Manual test with a second person | Assignment T6 asks for one other person | The real-device test passed on the author's phone (TC-18); no second person was available, so the "another person" part is disclosed as uncovered instead of being claimed |
 | No supervision checkpoint meetings | T1 asks for changes after each checkpoint | Recorded as "not held — self-review" in `docs/01_Requirements.md` §10, with what changed at every stage |
 | Firefox and Safari not tested | NFR-07 partially verified | Smoke test in Firefox before submission |
@@ -143,11 +143,14 @@ pending and is recorded as pending, not as done.
 | No custom domain | Not required by the assignment | Not planned |
 
 Optional rule for `public/.htaccess` (add, upload, then test both `http://` and
-`https://`; remove it if the HTTPS version starts redirecting in a loop):
+`https://`; remove it if the HTTPS version starts redirecting in a loop). Since
+2026-12-06 this rule is already in `public/.htaccess`, so the fix is either the
+hosting-panel switch or uploading that one file:
 
 ```apache
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 </IfModule>

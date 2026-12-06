@@ -3591,7 +3591,7 @@ pending and is recorded as pending, not as done.</p>
 <tr>
 <td>HTTP is not redirected to HTTPS</td>
 <td>A visitor can use an insecure URL</td>
-<td>Enable "force HTTPS" in the hosting panel, or add the rewrite rule below and re-test</td>
+<td>Checked on 2026-12-06: the server still answers <code>http://</code> with the page plus the anti-bot challenge, no redirect. The rule below is now in <code>public/.htaccess</code>; either upload it or switch on "force HTTPS" in the hosting panel, then re-test</td>
 </tr>
 <tr>
 <td>Manual test with a second person</td>
@@ -3621,9 +3621,12 @@ pending and is recorded as pending, not as done.</p>
 </tbody>
 </table>
 <p>Optional rule for <code>public/.htaccess</code> (add, upload, then test both <code>http://</code> and
-<code>https://</code>; remove it if the HTTPS version starts redirecting in a loop):</p>
+<code>https://</code>; remove it if the HTTPS version starts redirecting in a loop). Since
+2026-12-06 this rule is already in <code>public/.htaccess</code>, so the fix is either the
+hosting-panel switch or uploading that one file:</p>
 <pre><code class="language-apache">&lt;IfModule mod_rewrite.c&gt;
   RewriteEngine On
+  RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 &lt;/IfModule&gt;

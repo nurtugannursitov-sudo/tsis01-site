@@ -7,6 +7,15 @@ AddDefaultCharset UTF-8
 # Use the site's own error page instead of the host's default.
 ErrorDocument 404 /404.html
 
+# Send every plain-HTTP request to HTTPS. The second condition covers the
+# host's reverse proxy, so an already-secure request is not redirected again.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 # Compress text assets (saves ~70 % of the CSS/HTML transfer).
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain
