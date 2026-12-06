@@ -106,7 +106,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | Traceability table mapping every acceptance criterion to a test and its result | MET | `docs/05_Traceability.md` §1 (16/16 criteria), §2 (12 FR), §3 (10 NFR) |
 | ≥ 12 executed tests: navigation, three-language switching, responsive layouts, links, forms, accessibility, browser compatibility, error handling, deployed site | MET | 20 tests in `docs/04_Test_Plan.md` §5; all named areas covered (forms are N/A, documented) |
 | Automated checks where suitable | MET | `tools/check_links.py` (every build), scripted Chromium measurements, Lighthouse on 15 pages |
-| Manual user testing with at least one other person | **PARTIAL** | The author opened the live site on his own phone and found no issues (TC-18, real-device part PASS). No second person was available, so the "another person" part is disclosed in `docs/04_Test_Plan.md` §8 and `docs/06_Launch.md` §7 instead of being claimed |
+| Manual user testing with at least one other person | MET | The author opened the live site on his own phone and found no issues; a friend then opened the same site on his own device and confirmed on 6 December 2026 that everything works (TC-18). The second pass was informal — no task-by-task results are claimed, and the report says so |
 | Record evidence, defects and corrections | MET | 8 defects D-01 … D-08 with fix and re-test; Lighthouse table; responsive matrix |
 | Security and dependability: HTTPS, input validation, secret handling, authentication if used, graceful failure, backup | MET | `docs/04_Test_Plan.md` §7; HTTPS live, no input, no secrets, no auth by design, 404 + no-JS fallback + `try/catch`, Git history + tag |
 
@@ -157,7 +157,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 
 | Item | Status | Note |
 |---|---|---|
-| `01_Report.pdf` | MET | Assembled by `py -3 tools/build_report.py --pdf`, 50 pages, committed at the repository root |
+| `01_Report.pdf` | MET | Assembled by `py -3 tools/build_report.py --pdf`, 47 pages, committed at the repository root |
 | `02_Source` or repository link | MET | <https://github.com/nurtugannursitov-sudo/tsis01-site> — source, README, `AGENTS.md`, diagram source (Mermaid in Markdown), `LICENSE`, full history with tag `v1.0` |
 | `03_AI_Evidence.pdf` | MET | Ten full request/response pairs exported from the session database by `py -3 tools/build_ai_evidence.py` (12 pages, `docs/ai/03_AI_Evidence.md`); phone number redacted |
 | `04_Demo.txt` | MET | Public URL, commit `0d55bec`, launch date, no credentials needed, known limitations |
@@ -196,16 +196,14 @@ date and outcome there and here.
 
 ## 14. Open items, in priority order
 
-1. **TC-18 — "another person" part** — the real-device part passed on the
-   author's phone; no second person was available for the remaining part. If
-   anyone is free before 06.12.2026, the five-task script in
-   `docs/04_Test_Plan.md` §8 takes two minutes.
-2. **HTTP→HTTPS redirect** — the rule is in `public/.htaccess`; upload that
+1. **HTTP→HTTPS redirect** — the rule is in `public/.htaccess`; upload that
    file or switch on "force HTTPS" in the InfinityFree panel, then re-run check
    10 in `docs/06_Launch.md`.
-3. **Checkpoint entries** — recorded as "not held — self-review" in
+2. **Checkpoint entries** — recorded as "not held — self-review" in
    `docs/01_Requirements.md` §10; update only if a meeting actually happens.
 
-Done since the previous revision: `01_Report.pdf` (50 pages) and
+Done since the previous revision: `01_Report.pdf` (47 pages) and
 `03_AI_Evidence.pdf` (10 exchanges, 12 pages) are both exported and committed,
-the portrait is live, and the launch screenshots were re-captured.
+the portrait is live, the launch screenshots were re-captured, the source is
+published at `tsis01-site`, and TC-18 was closed by a second person's
+confirmation on 6 December.

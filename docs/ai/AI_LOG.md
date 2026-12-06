@@ -596,6 +596,28 @@ Rules for this log:
 
 ---
 
+## E24 — Closing TC-18 with a second person's confirmation
+
+- **Date:** 2026-12-06
+- **Stage:** T6 manual testing
+- **User prompt (verbatim):** "я сказал другу проверить сайт и он сказал что
+  все работает"
+- **What the assistant produced:** updated TC-18 in `docs/04_Test_Plan.md`
+  from PARTIAL to PASS with a precise record — the author's own phone pass plus
+  a friend's pass on the live site, explicitly marked as an informal
+  confirmation; the test summary changed from 17 PASS / 2 PARTIAL to 18 PASS /
+  1 PARTIAL (the remaining one is TC-17, Firefox and Safari); the same change
+  was applied to the requirements backlog, the traceability counts, the
+  compliance matrix, the launch limitations, the checklist and `04_Demo.txt`.
+- **What was deliberately not done:** ticking the five scripted tasks (find
+  education, switch language, open a project, contact, read privacy) as if the
+  friend had performed them. Nobody recorded those steps, so the report says
+  what actually happened.
+- **Verification:** `build.py`, `check_links.py` and `build_report.py --pdf`
+  pass; the report was rebuilt and the test table shows 18 PASS / 1 PARTIAL.
+
+---
+
 ## Pending exchanges (to be added)
 
 - Manual test with a second person (assignment T6) — requires a human.

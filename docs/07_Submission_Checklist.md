@@ -49,7 +49,7 @@ required by the assignment.
 
 ## 3. `03_AI_Evidence.pdf`
 
-- Source: `docs/ai/AI_LOG.md` — 23 exchanges (E01–E23), each with the exact
+- Source: `docs/ai/AI_LOG.md` — 24 exchanges (E01–E24), each with the exact
   user prompt, what the assistant produced, what was wrong, how it was
   verified.
 - The exported file `03_AI_Evidence.pdf` (12 pages) holds **ten** full
@@ -81,13 +81,14 @@ required by the assignment.
 - [ ] Run the remaining post-deployment checks in `docs/06_Launch.md` §4 (item 10).
 - [x] Capture the T8 screenshots (gateway, desktop pages, phone-width render,
       404) into `docs/evidence/`; listed in `docs/06_Launch.md` §5.
-- [ ] Run the "another person" part of TC-18 if someone is available before
-      06.12 — the real-device part already passed on the author's phone.
-      Five tasks, two minutes; record the result in `docs/04_Test_Plan.md`.
+- [x] Run the "another person" part of TC-18 — a friend opened the live site on
+      6 December 2026 and confirmed that everything works; recorded in
+      `docs/04_Test_Plan.md` as an informal confirmation without task-level
+      results.
 - [x] Fill the supervision checkpoint table in `docs/01_Requirements.md` §10
       (recorded as "not held — self-review", with what changed at each stage).
 - [x] Export `01_Report.pdf` from the generated `docs/00_Report.md`
-      (committed at the repository root, 50 pages, rebuilt by
+      (committed at the repository root, 47 pages, rebuilt by
       `py -3 tools/build_report.py --pdf`).
 - [x] Export `03_AI_Evidence.pdf` with the full answers
       (`py -3 tools/build_ai_evidence.py`, 10 exchanges, 12 pages).
@@ -99,6 +100,6 @@ required by the assignment.
 
 ## Current state in one line
 
-The site is **live over HTTPS**, all automated and live checks pass, and the
-documentation is complete; **the second-person part of TC-18, the HTTP→HTTPS
-redirect and the two PDF exports** are the only remaining items.
+The site is **live over HTTPS**, all automated and live checks pass, both PDFs
+are exported, and the documentation is complete; **the HTTP→HTTPS redirect** is
+the only remaining item.

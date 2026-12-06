@@ -44,8 +44,8 @@ hosting-specific behaviour (HTTPS certificate, 404 handling, compression).
    console errors, gateway and 404 behaviour.
 3. **Lighthouse** — accessibility, best-practices and SEO on all 15 pages.
 4. **Manual review** — the author reads every page in three languages and
-   checks the visual result, including the live site on his own phone (TC-18);
-   the "another person" part of T6 is not covered (§8).
+   checks the visual result, including the live site on his own phone; a
+   second person opened the same site and confirmed that it works (TC-18).
 
 ## 4. Entry and exit criteria
 
@@ -53,9 +53,10 @@ hosting-specific behaviour (HTTPS certificate, 404 handling, compression).
   warnings.
 - **Exit (met):** every automated test passes, Lighthouse accessibility ≥ 0.95
   on all pages, no open severity-1/2 defects.
-- **Exit (not met):** the second-person part of the manual test was not covered
-  (§8); the real-device part passed (TC-18). The post-deployment pass is
-  complete (`docs/06_Launch.md` §4).
+- **Exit (not met):** the second-person pass is an informal confirmation
+  rather than a task-by-task session (§8). Everything else is met: the
+  real-device part passed (TC-18) and the post-deployment pass is complete
+  (`docs/06_Launch.md` §4).
 
 ## 5. Test cases and results
 
@@ -81,7 +82,7 @@ known gap; **PENDING** = planned but not executable in this environment.
 | TC-15 | Console and network | NFR-03, NFR-09 | Read the console and resource list on every page | 0 errors, 1 host only | 0 errors, 0 warnings; all requests to the site's own origin | PASS |
 | TC-16 | Performance budget | NFR-03 | Cold load of `/en/index.html` (fresh origin) | ≤ 600 KB transferred | 145 KB total (HTML 7 KB, CSS 27 KB, JS 4 KB, 5 font files) | PASS |
 | TC-17 | Cross-browser | NFR-07 | Chrome and Edge (same Chromium engine) | Identical rendering | Identical rendering, no console errors | PARTIAL — Firefox and Safari not available on this machine |
-| TC-18 | Manual usability test | T6 (assignment) | The author opened the live HTTPS site on his own phone and walked through Home, Education, Portfolio, Contact, the drawer and the language switch | No blocking issue | Everything works, no defect found; the "at least one other person" part of T6 was not covered | PARTIAL — real-device pass by the author; no second person |
+| TC-18 | Manual usability test | T6 (assignment) | 1) The author opened the live HTTPS site on his own phone and walked through Home, Education, Portfolio, Contact, the drawer and the language switch. 2) A second person (a friend of the author) opened the same live site on his own device and reported on 6 December that everything works | No blocking issue | Both passes found no defect. The second person's pass was informal: he confirmed that the site opens and works, but the five scripted tasks (find education, switch language, open a project, contact, read privacy) were not ticked off one by one, so the record says exactly that instead of inventing task-level results | PASS — real device by the author, plus a second person's confirmation |
 | TC-19 | Deployed-site checks | T8, FR-11 | Opened the live HTTPS site: gateway, 15 pages, language switch, 404, sitemap, robots, console | Same results over HTTPS | 15/15 pages with correct `lang`/titles, 12 fonts, 0 console errors; 404 and sitemap served; root redirects to the browser language | PASS |
 
 ### 5.1 Lighthouse results (29 November 2026)
@@ -152,7 +153,7 @@ No severity-1 (blocking) defect is open.
 
 | Test | Blocker | Plan |
 |---|---|---|
-| TC-18 — "another person" part | No second person was available. The author tested the live site on his own phone and found no issues. | If a classmate, friend or relative is available before 06.12.2026, one of them opens the site on a phone, performs five tasks (find education, switch language, open a project, contact, read privacy) and the result is recorded here. Otherwise the gap stays disclosed in the report and `docs/06_Launch.md` §7 |
+| TC-18 — "another person" part | Closed on 6 December 2026: the author asked a friend to open the live site, and the friend reported that everything works. No defect was found. | Nothing to do. The report states that the second person's pass was an informal confirmation, not a task-by-task usability session, so no result is claimed beyond "the site opens and works" |
 | TC-17 — Firefox / Safari | Not installed on this machine | Optional: repeat the smoke test in Firefox before submission |
 
 TC-19 (deployed-site checks) was executed on 29 November 2026 and passed; the

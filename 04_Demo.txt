@@ -41,7 +41,7 @@ HOW TO VERIFY LOCALLY
   4. Open http://127.0.0.1:8123/
 
 SUBMISSION FILES
-  01_Report.pdf       — 50 pages, assembled from docs/ by tools/build_report.py
+  01_Report.pdf       — 47 pages, assembled from docs/ by tools/build_report.py
   02_Source           - https://github.com/nurtugannursitov-sudo/tsis01-site
                         (archive copy: 02_Source.zip)
   03_AI_Evidence.pdf  — 12 pages, 10 verbatim prompt/response pairs from the
@@ -49,7 +49,9 @@ SUBMISSION FILES
   04_Demo.txt         — this file
 
 KNOWN LIMITATIONS
-  - The manual usability test with a second person is still pending
+  - The usability test with a second person was closed on 6 December 2026: a
+    friend opened the live site and reported that everything works. It was an
+    informal confirmation, so the report does not claim task-by-task results
     (docs/04_Test_Plan.md, TC-18).
   - Firefox and Safari were not available on the author's machine;
     Chrome 158 and Edge 158 were used (TC-17).

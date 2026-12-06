@@ -112,7 +112,7 @@ AI_SECTION = """# Part 7 — AI workflow and agentic review (T7)
 
 The full prompts, the summaries of what the assistant produced, the problems
 found in its output and the verification of every fix are kept in
-`docs/ai/AI_LOG.md` (23 exchanges, E01–E23). The complete request/response
+`docs/ai/AI_LOG.md` (24 exchanges, E01–E24). The complete request/response
 pairs for ten exchanges are exported verbatim as
 `03_AI_Evidence.pdf` by `py -3 tools/build_ai_evidence.py`; this part lists the
 exchanges and the review decisions.

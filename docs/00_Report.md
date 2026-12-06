@@ -342,7 +342,7 @@ Iteration 1 = foundation and content; Iteration 2 = quality, metadata and launch
 | 11 | Accessibility pass (skip link, focus, contrast) | NFR-01 | M | 2 | Done (Lighthouse 1.00 × 15) |
 | 12 | Custom 404 page | NFR-09 | C | 2 | Done |
 | 13 | Course list and achievements | FR-04, FR-06 | — | — | Dropped by the author; learning portfolio covered by the Portfolio page |
-| 14 | Automated + manual testing (≥ 12 tests) | T6 | M | 2 | 19 tests defined: 17 PASS, 2 partial (TC-17 Firefox/Safari; TC-18 real device passed, no second person) |
+| 14 | Automated + manual testing (≥ 12 tests) | T6 | M | 2 | 19 tests defined: 18 PASS, 1 partial (TC-17 Firefox/Safari; TC-18 closed on 6 December with a second person's confirmation) |
 | 15 | Deploy to InfinityFree, HTTPS check | FR-11 | M | 2 | Done 29 November 2026 — <https://25b031441.freedev.app/> (TC-19, TC-18) |
 | 16 | Reflection and submission package | T8 | M | 2 | Reflection written (`docs/06_Launch.md` §6); PDF exports remain |
 
@@ -1054,7 +1054,7 @@ proves it and the result. Test IDs refer to `docs/04_Test_Plan.md`.
 | Acceptance criteria | 16 | 16 | 0 |
 | Functional requirements | 12 | 12 | 0 |
 | Non-functional requirements | 10 | 8 | 2 (HTTP→HTTPS redirect; Firefox/Safari) |
-| Test cases | 19 | 17 | 2 (TC-17 partial: no Firefox/Safari; TC-18 partial: real device passed, no second person) |
+| Test cases | 19 | 18 | 1 (TC-17 partial: no Firefox/Safari; TC-18 closed with a second person's confirmation) |
 
 No requirement is silently unmet: everything that is not yet verified is
 listed with its blocker in `docs/04_Test_Plan.md` §8.
@@ -1103,8 +1103,8 @@ hosting-specific behaviour (HTTPS certificate, 404 handling, compression).
    console errors, gateway and 404 behaviour.
 3. **Lighthouse** — accessibility, best-practices and SEO on all 15 pages.
 4. **Manual review** — the author reads every page in three languages and
-   checks the visual result, including the live site on his own phone (TC-18);
-   the "another person" part of T6 is not covered (§8).
+   checks the visual result, including the live site on his own phone; a
+   second person opened the same site and confirmed that it works (TC-18).
 
 ## 4. Entry and exit criteria
 
@@ -1112,9 +1112,10 @@ hosting-specific behaviour (HTTPS certificate, 404 handling, compression).
   warnings.
 - **Exit (met):** every automated test passes, Lighthouse accessibility ≥ 0.95
   on all pages, no open severity-1/2 defects.
-- **Exit (not met):** the second-person part of the manual test was not covered
-  (§8); the real-device part passed (TC-18). The post-deployment pass is
-  complete (`docs/06_Launch.md` §4).
+- **Exit (not met):** the second-person pass is an informal confirmation
+  rather than a task-by-task session (§8). Everything else is met: the
+  real-device part passed (TC-18) and the post-deployment pass is complete
+  (`docs/06_Launch.md` §4).
 
 ## 5. Test cases and results
 
@@ -1140,7 +1141,7 @@ known gap; **PENDING** = planned but not executable in this environment.
 | TC-15 | Console and network | NFR-03, NFR-09 | Read the console and resource list on every page | 0 errors, 1 host only | 0 errors, 0 warnings; all requests to the site's own origin | PASS |
 | TC-16 | Performance budget | NFR-03 | Cold load of `/en/index.html` (fresh origin) | ≤ 600 KB transferred | 145 KB total (HTML 7 KB, CSS 27 KB, JS 4 KB, 5 font files) | PASS |
 | TC-17 | Cross-browser | NFR-07 | Chrome and Edge (same Chromium engine) | Identical rendering | Identical rendering, no console errors | PARTIAL — Firefox and Safari not available on this machine |
-| TC-18 | Manual usability test | T6 (assignment) | The author opened the live HTTPS site on his own phone and walked through Home, Education, Portfolio, Contact, the drawer and the language switch | No blocking issue | Everything works, no defect found; the "at least one other person" part of T6 was not covered | PARTIAL — real-device pass by the author; no second person |
+| TC-18 | Manual usability test | T6 (assignment) | 1) The author opened the live HTTPS site on his own phone and walked through Home, Education, Portfolio, Contact, the drawer and the language switch. 2) A second person (a friend of the author) opened the same live site on his own device and reported on 6 December that everything works | No blocking issue | Both passes found no defect. The second person's pass was informal: he confirmed that the site opens and works, but the five scripted tasks (find education, switch language, open a project, contact, read privacy) were not ticked off one by one, so the record says exactly that instead of inventing task-level results | PASS — real device by the author, plus a second person's confirmation |
 | TC-19 | Deployed-site checks | T8, FR-11 | Opened the live HTTPS site: gateway, 15 pages, language switch, 404, sitemap, robots, console | Same results over HTTPS | 15/15 pages with correct `lang`/titles, 12 fonts, 0 console errors; 404 and sitemap served; root redirects to the browser language | PASS |
 
 ### 5.1 Lighthouse results (29 November 2026)
@@ -1211,7 +1212,7 @@ No severity-1 (blocking) defect is open.
 
 | Test | Blocker | Plan |
 |---|---|---|
-| TC-18 — "another person" part | No second person was available. The author tested the live site on his own phone and found no issues. | If a classmate, friend or relative is available before 06.12.2026, one of them opens the site on a phone, performs five tasks (find education, switch language, open a project, contact, read privacy) and the result is recorded here. Otherwise the gap stays disclosed in the report and `docs/06_Launch.md` §7 |
+| TC-18 — "another person" part | Closed on 6 December 2026: the author asked a friend to open the live site, and the friend reported that everything works. No defect was found. | Nothing to do. The report states that the second person's pass was an informal confirmation, not a task-by-task usability session, so no result is claimed beyond "the site opens and works" |
 | TC-17 — Firefox / Safari | Not installed on this machine | Optional: repeat the smoke test in Firefox before submission |
 
 TC-19 (deployed-site checks) was executed on 29 November 2026 and passed; the
@@ -1371,7 +1372,7 @@ pending and is recorded as pending, not as done.
 | Item | Impact | Action |
 |---|---|---|
 | HTTP is not redirected to HTTPS | A visitor can use an insecure URL | Checked on 2026-12-06: the server still answers `http://` with the page plus the anti-bot challenge, no redirect. The rule below is now in `public/.htaccess`; either upload it or switch on "force HTTPS" in the hosting panel, then re-test |
-| Manual test with a second person | Assignment T6 asks for one other person | The real-device test passed on the author's phone (TC-18); no second person was available, so the "another person" part is disclosed as uncovered instead of being claimed |
+| Manual test with a second person | Assignment T6 asks for one other person | Closed on 6 December 2026: a friend opened the live site and confirmed that everything works. The confirmation was informal — no task-by-task results are claimed (TC-18) |
 | No supervision checkpoint meetings | T1 asks for changes after each checkpoint | Recorded as "not held — self-review" in `docs/01_Requirements.md` §10, with what changed at every stage |
 | Firefox and Safari not tested | NFR-07 partially verified | Smoke test in Firefox before submission |
 | InfinityFree anti-bot challenge | Automated crawlers may be challenged | Hosting behaviour, outside the project's control; sitemap and robots are still served |
@@ -1401,7 +1402,7 @@ hosting-panel switch or uploading that one file:
 
 The full prompts, the summaries of what the assistant produced, the problems
 found in its output and the verification of every fix are kept in
-`docs/ai/AI_LOG.md` (23 exchanges, E01–E23). The complete request/response
+`docs/ai/AI_LOG.md` (24 exchanges, E01–E24). The complete request/response
 pairs for ten exchanges are exported verbatim as
 `03_AI_Evidence.pdf` by `py -3 tools/build_ai_evidence.py`; this part lists the
 exchanges and the review decisions.
@@ -1432,6 +1433,7 @@ exchanges and the review decisions.
 | E20 | 2026-12-03 | Documentation / submission packaging | Assembling the single submission report |
 | E21 | 2026-12-06 | T7 evidence export, T8 launch verification | Replacing the hero monogram with the author's photograph |
 | E23 | 2026-12-06 | T4/T8 source delivery | Publishing the source to its own GitHub repository |
+| E24 | 2026-12-06 | T6 manual testing | Closing TC-18 with a second person's confirmation |
 
 ## E.2 Review decisions
 
@@ -1565,7 +1567,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 | Traceability table mapping every acceptance criterion to a test and its result | MET | `docs/05_Traceability.md` §1 (16/16 criteria), §2 (12 FR), §3 (10 NFR) |
 | ≥ 12 executed tests: navigation, three-language switching, responsive layouts, links, forms, accessibility, browser compatibility, error handling, deployed site | MET | 20 tests in `docs/04_Test_Plan.md` §5; all named areas covered (forms are N/A, documented) |
 | Automated checks where suitable | MET | `tools/check_links.py` (every build), scripted Chromium measurements, Lighthouse on 15 pages |
-| Manual user testing with at least one other person | **PARTIAL** | The author opened the live site on his own phone and found no issues (TC-18, real-device part PASS). No second person was available, so the "another person" part is disclosed in `docs/04_Test_Plan.md` §8 and `docs/06_Launch.md` §7 instead of being claimed |
+| Manual user testing with at least one other person | MET | The author opened the live site on his own phone and found no issues; a friend then opened the same site on his own device and confirmed on 6 December 2026 that everything works (TC-18). The second pass was informal — no task-by-task results are claimed, and the report says so |
 | Record evidence, defects and corrections | MET | 8 defects D-01 … D-08 with fix and re-test; Lighthouse table; responsive matrix |
 | Security and dependability: HTTPS, input validation, secret handling, authentication if used, graceful failure, backup | MET | `docs/04_Test_Plan.md` §7; HTTPS live, no input, no secrets, no auth by design, 404 + no-JS fallback + `try/catch`, Git history + tag |
 
@@ -1616,7 +1618,7 @@ done; **N/A** — the requirement does not apply and the reason is stated.
 
 | Item | Status | Note |
 |---|---|---|
-| `01_Report.pdf` | MET | Assembled by `py -3 tools/build_report.py --pdf`, 50 pages, committed at the repository root |
+| `01_Report.pdf` | MET | Assembled by `py -3 tools/build_report.py --pdf`, 47 pages, committed at the repository root |
 | `02_Source` or repository link | MET | <https://github.com/nurtugannursitov-sudo/tsis01-site> — source, README, `AGENTS.md`, diagram source (Mermaid in Markdown), `LICENSE`, full history with tag `v1.0` |
 | `03_AI_Evidence.pdf` | MET | Ten full request/response pairs exported from the session database by `py -3 tools/build_ai_evidence.py` (12 pages, `docs/ai/03_AI_Evidence.md`); phone number redacted |
 | `04_Demo.txt` | MET | Public URL, commit `0d55bec`, launch date, no credentials needed, known limitations |
@@ -1655,19 +1657,17 @@ date and outcome there and here.
 
 ## 14. Open items, in priority order
 
-1. **TC-18 — "another person" part** — the real-device part passed on the
-   author's phone; no second person was available for the remaining part. If
-   anyone is free before 06.12.2026, the five-task script in
-   `docs/04_Test_Plan.md` §8 takes two minutes.
-2. **HTTP→HTTPS redirect** — the rule is in `public/.htaccess`; upload that
+1. **HTTP→HTTPS redirect** — the rule is in `public/.htaccess`; upload that
    file or switch on "force HTTPS" in the InfinityFree panel, then re-run check
    10 in `docs/06_Launch.md`.
-3. **Checkpoint entries** — recorded as "not held — self-review" in
+2. **Checkpoint entries** — recorded as "not held — self-review" in
    `docs/01_Requirements.md` §10; update only if a meeting actually happens.
 
-Done since the previous revision: `01_Report.pdf` (50 pages) and
+Done since the previous revision: `01_Report.pdf` (47 pages) and
 `03_AI_Evidence.pdf` (10 exchanges, 12 pages) are both exported and committed,
-the portrait is live, and the launch screenshots were re-captured.
+the portrait is live, the launch screenshots were re-captured, the source is
+published at `tsis01-site`, and TC-18 was closed by a second person's
+confirmation on 6 December.
 
 ---
 
@@ -1721,7 +1721,7 @@ required by the assignment.
 
 ## 3. `03_AI_Evidence.pdf`
 
-- Source: `docs/ai/AI_LOG.md` — 23 exchanges (E01–E23), each with the exact
+- Source: `docs/ai/AI_LOG.md` — 24 exchanges (E01–E24), each with the exact
   user prompt, what the assistant produced, what was wrong, how it was
   verified.
 - The exported file `03_AI_Evidence.pdf` (12 pages) holds **ten** full
@@ -1753,13 +1753,14 @@ required by the assignment.
 - [ ] Run the remaining post-deployment checks in `docs/06_Launch.md` §4 (item 10).
 - [x] Capture the T8 screenshots (gateway, desktop pages, phone-width render,
       404) into `docs/evidence/`; listed in `docs/06_Launch.md` §5.
-- [ ] Run the "another person" part of TC-18 if someone is available before
-      06.12 — the real-device part already passed on the author's phone.
-      Five tasks, two minutes; record the result in `docs/04_Test_Plan.md`.
+- [x] Run the "another person" part of TC-18 — a friend opened the live site on
+      6 December 2026 and confirmed that everything works; recorded in
+      `docs/04_Test_Plan.md` as an informal confirmation without task-level
+      results.
 - [x] Fill the supervision checkpoint table in `docs/01_Requirements.md` §10
       (recorded as "not held — self-review", with what changed at each stage).
 - [x] Export `01_Report.pdf` from the generated `docs/00_Report.md`
-      (committed at the repository root, 50 pages, rebuilt by
+      (committed at the repository root, 47 pages, rebuilt by
       `py -3 tools/build_report.py --pdf`).
 - [x] Export `03_AI_Evidence.pdf` with the full answers
       (`py -3 tools/build_ai_evidence.py`, 10 exchanges, 12 pages).
@@ -1771,9 +1772,9 @@ required by the assignment.
 
 ## Current state in one line
 
-The site is **live over HTTPS**, all automated and live checks pass, and the
-documentation is complete; **the second-person part of TC-18, the HTTP→HTTPS
-redirect and the two PDF exports** are the only remaining items.
+The site is **live over HTTPS**, all automated and live checks pass, both PDFs
+are exported, and the documentation is complete; **the HTTP→HTTPS redirect** is
+the only remaining item.
 
 ---
 

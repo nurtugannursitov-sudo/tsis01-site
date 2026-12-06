@@ -137,7 +137,7 @@ pending and is recorded as pending, not as done.
 | Item | Impact | Action |
 |---|---|---|
 | HTTP is not redirected to HTTPS | A visitor can use an insecure URL | Checked on 2026-12-06: the server still answers `http://` with the page plus the anti-bot challenge, no redirect. The rule below is now in `public/.htaccess`; either upload it or switch on "force HTTPS" in the hosting panel, then re-test |
-| Manual test with a second person | Assignment T6 asks for one other person | The real-device test passed on the author's phone (TC-18); no second person was available, so the "another person" part is disclosed as uncovered instead of being claimed |
+| Manual test with a second person | Assignment T6 asks for one other person | Closed on 6 December 2026: a friend opened the live site and confirmed that everything works. The confirmation was informal — no task-by-task results are claimed (TC-18) |
 | No supervision checkpoint meetings | T1 asks for changes after each checkpoint | Recorded as "not held — self-review" in `docs/01_Requirements.md` §10, with what changed at every stage |
 | Firefox and Safari not tested | NFR-07 partially verified | Smoke test in Firefox before submission |
 | InfinityFree anti-bot challenge | Automated crawlers may be challenged | Hosting behaviour, outside the project's control; sitemap and robots are still served |

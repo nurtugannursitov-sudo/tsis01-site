@@ -164,7 +164,7 @@ def markdown(items: list[dict]) -> str:
         "taken from the local session database that the OpenCode application",
         "writes while it works. The commands, file edits and test runs that the",
         "assistant performed between the turns are not reproduced here; what is",
-        "shown is the conversation itself. The complete written record of all 23",
+        "shown is the conversation itself. The complete written record of all 24",
         "exchange groups, with the review decision for each, is",
         "`docs/ai/AI_LOG.md`, and the prompts are indexed in Part 7 of the report.",
         "",
