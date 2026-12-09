@@ -16,3 +16,6 @@ public/_*.html
 
 # Submission archive built by hand from this tree
 02_Source.zip
+
+# Personal preparation notes, not part of the submission
+docs/09_Defense.md
